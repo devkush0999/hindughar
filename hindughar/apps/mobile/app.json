@@ -7,10 +7,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.hindughar.mobile.dev",
-      "associatedDomains": [
-        "applinks:hindughar.com",
-        "applinks:ayodhyawale.com"
-      ]
+      "associatedDomains": ["applinks:hindughar.com", "applinks:ayodhyawale.com"]
     },
     "android": {
       "package": "com.hindughar.mobile.dev",
@@ -18,10 +15,7 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ],
+          "category": ["BROWSABLE", "DEFAULT"],
           "data": [
             {
               "scheme": "https",
@@ -48,10 +42,7 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ],
+          "category": ["BROWSABLE", "DEFAULT"],
           "data": [
             {
               "scheme": "https",
@@ -72,8 +63,6 @@
         }
       ]
     },
-    "plugins": [
-      "expo-dev-client"
-    ]
+    "plugins": ["expo-dev-client", "expo-notifications"]
   }
 }

@@ -1,5 +1,5 @@
 import type { Temple } from '@hg/types';
-import { failure, type Transport } from '@hg/api-client';
+import { failure, isEventReport, leads, resolveSave, type Lead, type Transport } from '@hg/api-client';
 
 import type { PublicEvent } from '@hg/types';
 
@@ -60,12 +60,49 @@ const others: PublicEvent[] = [
 export function mockTransport(version = 2): Transport {
   const events = [...revisions.filter(row=>row.version===version), ...others];
   const suggestions = new Map<string,string>();
-  return async ({operation, path, query, body, signal}) => {
+  const saves = new Map<string,Lead | undefined>();
+  const cases = new Map<string,{identity:string;caseId:string}>();
+  return async ({operation, path, query, body, signal, key}) => {
     if (signal.aborted) return {error:{status:0,code:'ABORTED'}};
     const scoped = temples.filter(t=>query?.districtId===districtId &&
       (!query.localityId || query.localityId===t.localityId));
     const term = String(query?.q ?? '').normalize().trim().toLowerCase().replace(/\s+/g,' ');
     switch (operation) {
+      case 'listSaves': {
+        const items = events.filter(e=>saves.has(e.publicId)).map(e=>
+          resolveSave(e,pilotClock,saves.get(e.publicId)));
+        return {data:{items}};
+      }
+      case 'removeSave':
+      case 'setSave': {
+        const event = events.find(e=>e.publicId===path?.publicId);
+        if (!event) return {error:failure(404)};
+        if (!key) return {error:failure(422)};
+        if (operation==='removeSave') {
+          saves.delete(event.publicId);
+          return {data:{accepted:true}};
+        }
+        if (!body || typeof body!=='object') return {error:failure(422)};
+        const choice = 'leadHours' in body ? body.leadHours : undefined;
+        const lead = leads.find(n=>n===choice);
+        if (choice!==lead) return {error:failure(422)};
+        const row = resolveSave(event,pilotClock,lead);
+        if (event.state==='cancelled' || lead!==row.leadHours) return {error:failure(409)};
+        saves.set(event.publicId,lead);
+        return {data:row};
+      }
+      case 'reportIssue': {
+        if (!key || !isEventReport(body)) return {error:failure(422)};
+        const identity = JSON.stringify([body.publicId,body.observedVersion,body.category,body.details]);
+        const previous = cases.get(key);
+        if (previous && previous.identity!==identity) return {error:failure(409)};
+        const event = events.find(e=>e.publicId===body.publicId);
+        if (!event) return {error:failure(404)};
+        if (!previous && event.version!==body.observedVersion) return {error:failure(409)};
+        const caseId = previous?.caseId ?? uid(cases.size+500);
+        cases.set(key,{identity,caseId});
+        return {data:{caseId,status:'received'}};
+      }
       case 'suggestTemple': {
         if (!body || typeof body!=='object' || !('districtId' in body) || body.districtId!==districtId ||
           !('name' in body) || typeof body.name!=='string' || !body.name.trim() || body.name.length>100 ||
