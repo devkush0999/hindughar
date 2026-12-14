@@ -1,5 +1,5 @@
 import type { Temple } from '@hg/types';
-import { failure, isEventReport, leads, resolveSave, type Lead, type Transport } from '@hg/api-client';
+import { failure, sortedSaves, type Delivery, isEventReport, leads, resolveSave, type Lead, type Transport } from '@hg/api-client';
 
 import type { PublicEvent } from '@hg/types';
 
@@ -57,9 +57,23 @@ const others: PublicEvent[] = [
   {...notice(104,1,'सत्संग','2027-01-18','18:00'),state:'cancelled',version:2,reason:'कार्यक्रम रद्द हुआ'},
 ];
 
+function page<T>(rows:T[],query?:Record<string,unknown>) {
+  const start=Number(query?.cursor??0);
+  const limit=Number(query?.limit??20);
+  if(!Number.isSafeInteger(start)||start<0||!Number.isSafeInteger(limit)||limit<1)
+    return {error:failure(422)};
+  const end=start+limit;
+  return {data:{items:rows.slice(start,end),...(end<rows.length?{nextCursor:String(end)}:{})}};
+}
+
 export function mockTransport(version = 2): Transport {
   const events = [...revisions.filter(row=>row.version===version), ...others];
   const suggestions = new Map<string,string>();
+  let muted = false;
+  const deliveries: Delivery[] = events.filter(e=>e.state!=='confirmed').map((e,i)=>({
+    id:uid(700+i), kind:'change', publicId:e.publicId, revision:e.version, read:false,
+  }));
+  deliveries.push({id:uid(710),kind:'digest',read:true});
   const saves = new Map<string,Lead | undefined>();
   const cases = new Map<string,{identity:string;caseId:string}>();
   return async ({operation, path, query, body, signal, key}) => {
@@ -68,10 +82,29 @@ export function mockTransport(version = 2): Transport {
       (!query.localityId || query.localityId===t.localityId));
     const term = String(query?.q ?? '').normalize().trim().toLowerCase().replace(/\s+/g,' ');
     switch (operation) {
+      case 'getPreferences':
+        return {data:{muted,pushAvailable:false}};
+      case 'setMute':
+        if (!key || !body || typeof body!=='object' || !('muted' in body) || typeof body.muted!=='boolean')
+          return {error:failure(422)};
+        muted = body.muted;
+        return {data:{accepted:true}};
+      case 'familyUpdates':
+        return {data:{items:[{kind:'request',inviteId:uid(810)}]}};
+      case 'listUpdates':
+        return page(deliveries.map(item=>({...item})),query);
+      case 'markRead': {
+        const item=deliveries.find(row=>row.id===path?.deliveryId);
+        if(!item)return {error:failure(404)};
+        if(!key || !body || typeof body!=='object' || !('read' in body) || body.read!==true)
+          return {error:failure(422)};
+        item.read=true;
+        return {data:{accepted:true}};
+      }
       case 'listSaves': {
         const items = events.filter(e=>saves.has(e.publicId)).map(e=>
           resolveSave(e,pilotClock,saves.get(e.publicId)));
-        return {data:{items}};
+        return page(sortedSaves(items),query);
       }
       case 'removeSave':
       case 'setSave': {

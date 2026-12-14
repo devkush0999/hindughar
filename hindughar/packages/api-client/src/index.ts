@@ -18,3 +18,4 @@ export * from './store';
 export * from './transport';
 export * from './discovery';
 export * from './events';
+export * from './library';
