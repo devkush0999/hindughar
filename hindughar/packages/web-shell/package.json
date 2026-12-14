@@ -5,12 +5,15 @@
   "type": "module",
   "exports": "./src/index.tsx",
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@hg/api-client": "*",
-    "@hg/types": "*",
-    "@hg/translations": "*",
-    "@hg/validation": "*",
-    "@hg/mocks": "*",
     "@hg/design-tokens": "*",
+    "@hg/mocks": "*",
+    "@hg/translations": "*",
+    "@hg/types": "*",
+    "@hg/validation": "*",
+    "lucide-react": "^1.91.0",
     "react": "19.3.0"
   }
 }

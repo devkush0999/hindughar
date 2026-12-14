@@ -1,15 +1,23 @@
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState, useEffect } from 'react';
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { createPublicClient } from '@hg/api-client';
-import { colors } from '@hg/design-tokens';
+import ArrowRight from 'lucide-react-native/icons/arrow-right';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
+import Clock from 'lucide-react-native/icons/clock';
+import CircleX from 'lucide-react-native/icons/circle-x';
+import { elevation, icons, radius, space, statusTone, touchTarget } from '@hg/design-tokens';
 import { sampleTransport } from '@hg/mocks';
-import { formatTime, hindi } from '@hg/translations';
+import { createPublicClient } from '@hg/api-client';
 import type { PublicEvent } from '@hg/types';
+import { formatTime, hindi } from '@hg/translations';
+import { useTheme } from './theme';
+
+const stateIcons = { confirmed: CircleCheck, changed: Clock, cancelled: CircleX };
 
 export default function App() {
-  const [version, setVersion] = useState(2);
+  const [version, select] = useState(2);
+  const { palette, layout, mode, text } = useTheme();
   const [event, setEvent] = useState<PublicEvent>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -21,37 +29,57 @@ export default function App() {
     return () => { active = false; };
   }, [version]);
 
+  if (!event || event.version !== version) {
+    return <View style={{ flex: 1, backgroundColor: palette.paper, justifyContent: 'center' }}>
+      <Text style={{ ...text('body'), color: palette.ink }}>{failed ? hindi.error : '…'}</Text>
+    </View>;
+  }
+  const tone = statusTone(event.state, palette);
+  const Icon = stateIcons[event.state];
+  const active = event.state !== 'cancelled';
+
   return <SafeAreaProvider>
-    <StatusBar style="dark" />
-    <SafeAreaView style={styles.page}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.brand}>HinduGhar</Text>
-        <Text style={styles.label}>अयोध्या  ·  {hindi.demo}</Text>
-        <View style={styles.card} accessibilityLiveRegion="polite">
-          {failed ? <Text>{hindi.error}</Text> : event?.version === version ? <>
-            <Text style={styles.label}>{event.templeName} · {event.venue}</Text>
-            <Text accessibilityRole="header" style={styles.title}>{event.title}</Text>
-            <Text style={styles.status}>{hindi[event.state]}</Text>
-            {event.state === 'cancelled' ? <Text style={styles.label}>{event.reason}</Text> :
-              <Text style={styles.title}>{event.startsAt ? formatTime(event.startsAt) + ' IST' : hindi.unknown}</Text>}
-          </> : <Text>…</Text>}
+    <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: palette.paper }}>
+      <ScrollView contentContainerStyle={{
+        width: '100%', maxWidth: layout.maxContent, alignSelf: 'center',
+        padding: layout.gutter, gap: space.xl,
+      }}>
+        <Text style={{ ...text('heading'), fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+          fontWeight: '700', color: palette.primary }}>HinduGhar</Text>
+        <Text style={{ ...text('body'), color: palette.muted }}>अयोध्या · {hindi.demo}</Text>
+        <View accessibilityLiveRegion="polite" style={{
+          backgroundColor: palette.surface, padding: space.xl, gap: space.md, borderRadius: radius.card,
+          borderWidth: 1, borderColor: palette.outline, shadowColor: palette.shadow,
+          shadowOffset: { width: elevation.x, height: elevation.y }, shadowRadius: elevation.blur,
+          shadowOpacity: elevation.opacity, elevation: elevation.android,
+        }}>
+          <Text style={{ ...text('body'), color: palette.muted }}>{event.templeName} · {event.venue}</Text>
+          <Text accessibilityRole="header" style={{ ...text('title'), color: palette.ink }}>{event.title}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start',
+            backgroundColor: tone.backgroundColor, borderRadius: radius.control, gap: space.sm,
+            paddingVertical: space.sm, paddingHorizontal: space.md, maxWidth: '100%' }}>
+            <Icon {...icons} color={tone.color} accessible={false} />
+            <Text style={{ ...text('action'), color: tone.color, flexShrink: 1 }}>{hindi[event.state]}</Text>
+          </View>
+          {active && event.startsAt ?
+            <Text style={{ ...text('heading','en'), color: palette.ink, fontVariant: ['tabular-nums'] }}>
+              {formatTime(event.startsAt)} IST
+            </Text> :
+            <Text style={{ ...text('body'), color: palette.ink }}>{active ? hindi.unknown : event.reason}</Text>}
+          {event.state === 'changed' && event.previousStart &&
+            <Text style={{ ...text('body'), color: palette.muted }}>पहले {formatTime(event.previousStart)} IST था</Text>}
         </View>
-        <Pressable accessibilityRole="button" style={styles.action}
-          onPress={() => setVersion(current => current === 3 ? 1 : current + 1)}>
-          <Text style={styles.buttonText}>अगली स्थिति देखें</Text>
+        <Pressable accessibilityRole="button" onPress={() => select(version === 3 ? 1 : version + 1)}
+          style={({pressed}) => ({
+            minHeight: touchTarget, padding: space.md, alignItems: 'center', justifyContent: 'center',
+            flexDirection: 'row', gap: space.sm, backgroundColor: palette.primary,
+            borderRadius: radius.control, opacity: pressed ? 0.85 : 1,
+          })}>
+          <Text style={{ ...text('action'), color: palette.onPrimary, flexShrink: 1 }}>अगली स्थिति देखें</Text>
+          <ArrowRight {...icons} color={palette.onPrimary} accessible={false} />
         </Pressable>
       </ScrollView>
     </SafeAreaView>
   </SafeAreaProvider>;
 }
-const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.paper },
-  content: { padding: 22, gap: 20 },
-  brand: { color: colors.primary, fontSize: 30, fontWeight: '700' },
-  label: { color: colors.ink, fontSize: 16, lineHeight: 25 },
-  card: { backgroundColor: colors.surface, padding: 22, gap: 14, borderRadius: 16 },
-  title: { fontWeight: '700', color: colors.ink, fontSize: 26 },
-  status: { color: colors.changed, fontSize: 18 },
-  action: { backgroundColor: colors.primary, padding: 16, borderRadius: 14 },
-  buttonText: { textAlign: 'center', fontSize: 17, color: colors.surface }
-});

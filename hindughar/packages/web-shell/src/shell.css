@@ -1,10 +1,28 @@
-body { background:#fff9ef; margin:0; font: 17px/1.6 system-ui,sans-serif }
-main { margin:auto; max-width:52rem; padding:clamp(1rem,5vw,4rem) }
-header,nav { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
-header { justify-content:space-between; color:#772343; border-bottom:1px solid #dfcdbd; padding-bottom:22px }
-header strong { font: bold 28px Georgia,serif }
-section { border-radius:16px; padding:24px; background:white; border-left:6px solid #ffc363 }
-h2,p { margin:.5rem 0 }
-button { padding:12px 18px; cursor:pointer; border-radius:10px; color:#772343; background:white; border:1px solid #772343; font:inherit }
-button[aria-pressed=true] { color:white; background:#772343 }
-button:focus-visible { outline:3px solid #0d6055; outline-offset:3px }
+:root { color-scheme: light dark }
+body { margin:0 }
+main {
+  --family: 'DM Sans Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+  --gutter: var(--space-xl);
+  background:var(--paper); color:var(--ink); min-height:100vh; box-sizing:border-box;
+  padding:var(--space-section) max(var(--gutter), (100% - var(--max))/2);
+  font:var(--body); overflow-wrap:anywhere;
+}
+header, nav { display:flex; gap:var(--space-md); align-items:center; flex-wrap:wrap }
+header { justify-content:space-between; color:var(--primary); border-bottom:1px solid var(--outline); padding-bottom:var(--space-xl) }
+header strong { font: bold 1.75rem/1.35 Georgia,serif }
+section { margin-block:var(--space-xl); border-radius:var(--card); padding:var(--gutter); background:var(--surface); box-shadow:var(--lift); border:1px solid var(--outline) }
+h1, .time { font:var(--heading); font-variant-numeric:tabular-nums }
+h2 { font:var(--title) }
+h3, button, section strong { font:var(--action) }
+h2,p { margin:var(--space-sm) 0 }
+small { font:var(--caption); color:var(--muted) }
+section strong { display:inline-flex; gap:var(--space-sm); align-items:center; padding:var(--space-sm) var(--space-md); border-radius:var(--control) }
+svg { flex:none }
+.confirmed { background:var(--verifiedSurface); color:var(--verified) }
+.changed { background:var(--changedSurface); color:var(--changed) }
+.cancelled { background:var(--cancelledSurface); color:var(--cancelled) }
+button { min-height:var(--target); padding:var(--space-md) var(--space-lg); cursor:pointer; border-radius:var(--control); color:var(--primary); background:var(--surface); border:1px solid var(--primary) }
+button[aria-pressed=true] { color:var(--onPrimary); background:var(--primary) }
+button:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+@media (max-width:359px) { main { --gutter:var(--space-lg) } }
+@media (min-width:768px) { main { --gutter:var(--space-section) } }

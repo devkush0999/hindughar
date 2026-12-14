@@ -1,6 +1,6 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.1 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.2 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
 Three runnable development entry points share one fictional notice. Switch between revisions to check the original 18:00 time, the corrected 17:00 time and a cancellation with no active time. These screens verify the setup. Approved H01, production navigation, authentication and full API integration are scheduled separately.
 
@@ -30,11 +30,18 @@ npm run build:mobile
 - apps/mobile uses Expo SDK 58 and TypeScript. The development IDs are com.hindughar.mobile.dev. Select production IDs and signing separately.
 - apps/admin and apps/committee are independent Vite applications. packages/web-shell shares the demo only. Real staff and committee permissions must be enforced on the server.
 - packages/types models the getEvent preview. packages/api-client takes a transport and checks public identity and shape via packages/validation. packages/mocks holds synthetic revisions. No network credentials or live backend needed. The preview validator is intentionally limited. Phase 6.5 owns generated OpenAPI types and full integration.
-- packages/design-tokens and packages/translations contain starter values. Phase 6.2 will define the complete visual system. Do not publish these demo screens.
+- packages/design-tokens and packages/translations contain starter values. Phase 6.2 provides a shared design system for both themes. Do not publish these demo screens.
 - npm workspaces include only apps/* and packages/*. The existing research, prototypes and phase-4 validator keep independent dependency trees.
 
 ## Checks and next step
 
 The GitHub Actions workflow at repository root runs the checks on changes to application sources. No secrets, signing or publishing required. The Phase 6.1 local checks used Node 24, headless Chrome for both web apps at 360 px, and Expo exports for both mobile platforms. Device startup, accessibility, native signing and hosted CI execution remain unverified.
 
-Next, build the shared colors, typography, spacing and accessible interaction states against the [original approved Home](home-review/stitch-a.png).
+## Phase 6.2 · Design system
+
+Use [shared tokens](packages/design-tokens/src/index.ts) for spacing, radius, elevation, touch targets, typography and paired status colors. The [mobile theme](apps/mobile/theme.ts) follows the device setting. The [web adapter](packages/web-shell/src/theme.ts) maps those tokens to CSS variables using light-dark() on modern browsers. The original [H01](home-review/stitch-a.png) is the approved light reference. The dark palette is a proposed extension.
+
+- Hindi uses Noto Sans Devanagari at 500 and 700. DM Sans handles Latin labels and times. Both are packaged locally. Reserve serif type for the wordmark. Leave text scaling enabled. On native, select the script when calling text(role, language).
+- Use a status icon and explicit text together. Hide obsolete time on cancellation and label the previous time on changes. Prefer per-icon native imports to keep Metro exports small.
+- Use touch targets of at least 48 logical units. Keep controls flexible when text grows. Test focus, contrast, 320 px layouts and 200% text. Run npm run check and npm run build:mobile without a simulator.
+- Phase 6.2 verification covers contrast checks, static exports and browser interactions. Native appearance, screen readers and text rendering on real devices remain to be checked in a later device pass.

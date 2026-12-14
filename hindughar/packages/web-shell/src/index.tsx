@@ -1,23 +1,32 @@
 import { useState } from 'react';
-import { colors } from '@hg/design-tokens';
+import { Clock, CircleX, CircleCheck } from 'lucide-react';
+import { icons } from '@hg/design-tokens';
 import { revisions } from '@hg/mocks';
 import { hindi, formatTime } from '@hg/translations';
+import { variables } from './theme';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/noto-sans-devanagari';
 import './shell.css';
+
+const stateIcons = { confirmed: CircleCheck, changed: Clock, cancelled: CircleX };
 
 export function Workspace({role}: {role: 'admin' | 'committee'}) {
   const [selected, select] = useState(2);
   const event = revisions.find(row => row.version === selected);
   if (!event) return <p>{hindi.error}</p>;
-  return <main style={{color: colors.ink}}>
+  const Icon = stateIcons[event.state];
+  return <main style={variables}>
     <header><strong>HinduGhar</strong><span>{hindi.demo}</span></header>
     <h1>{role === 'admin' ? 'सूचना की जाँच' : 'समिति का सूचना पटल'}</h1>
     <p>{event.templeName} · अयोध्या</p>
-    <section aria-live="polite">
+    <section aria-live="polite" aria-atomic="true">
       <small>{event.publicId} / संशोधन {event.version}</small>
       <h2>{event.title}</h2>
-      <strong style={{color: colors.changed}}>{hindi[event.state]}</strong>
-      <p>{event.state === 'cancelled' ? event.reason :
-        event.startsAt ? formatTime(event.startsAt) + ' IST' : hindi.unknown}</p>
+      <strong className={event.state}><Icon {...icons} aria-hidden="true"/>{hindi[event.state]}</strong>
+      {event.state === 'cancelled' ? <p>{event.reason}</p> : <>
+        <p className="time">{event.startsAt ? formatTime(event.startsAt) + ' IST' : hindi.unknown}</p>
+        {event.previousStart && <p>पहले {formatTime(event.previousStart)} IST था</p>}
+      </>}
       <p>{event.source} · {event.venue}</p>
     </section>
     <h3>{role === 'admin' ? 'संशोधन इतिहास' : 'सूचना का पूर्वावलोकन'}</h3>
