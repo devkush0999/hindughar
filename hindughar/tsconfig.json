@@ -6,5 +6,5 @@
     "isolatedModules": true, "skipLibCheck": true, "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["admin-web/*/src", "admin-web/shared/*/src", "mobile/tests"]
+  "include": ["admin-web/site.ts", "admin-web/*/src", "admin-web/shared/*/src", "mobile/tests"]
 }

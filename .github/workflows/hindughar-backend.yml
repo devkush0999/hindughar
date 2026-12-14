@@ -1,0 +1,50 @@
+name: HinduGhar backend
+on:
+  workflow_dispatch:
+  push:
+    paths: ['hindughar/backend/**', 'hindughar/research/phase-3/**', '.github/workflows/hindughar-backend.yml']
+  pull_request:
+    paths: ['hindughar/backend/**', 'hindughar/research/phase-3/**', '.github/workflows/hindughar-backend.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: integration
+          POSTGRES_DB: hindughar
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: hindughar/backend
+    env:
+      HG_TEST_DATABASE_URL: postgres://postgres:integration@127.0.0.1:5432/hindughar?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: hindughar/backend/go.mod
+          cache-dependency-path: hindughar/backend/go.sum
+      - run: |
+          for migration in ../research/phase-3/migrations/*.sql; do
+            psql -X -v ON_ERROR_STOP=1 "$HG_TEST_DATABASE_URL" -f "$migration"
+          done
+          psql -X -v ON_ERROR_STOP=1 "$HG_TEST_DATABASE_URL" -f ../research/phase-3/tests/check.sql
+      - run: go test -race ./...
+      - run: go vet ./...
+      - name: Package Linux ARM64 release
+        run: |
+          mkdir -p dist/migrations
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o dist/api ./cmd/api
+          cp ../research/phase-3/migrations/*.sql dist/migrations/
+          cp deploy/hindughar-api.service deploy/hindughar.Caddyfile dist/
+          tar -C dist -czf hindughar-linux-arm64.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hindughar-linux-arm64
+          path: hindughar/backend/hindughar-linux-arm64.tar.gz

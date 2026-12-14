@@ -1,0 +1,20 @@
+[Unit]
+Description=HinduGhar API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=hindughar
+Group=hindughar
+EnvironmentFile=/etc/hindughar/api.env
+ExecStart=/opt/hindughar/bin/api
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=027
+
+[Install]
+WantedBy=multi-user.target

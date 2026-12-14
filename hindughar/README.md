@@ -24,6 +24,7 @@ npm run build:mobile
 
 | Command | Purpose |
 |---|---|
+| npm run web | Public site and both portals on http://localhost:5175 |
 | npm run admin | Staff demo on http://localhost:5173 |
 | npm run committee | Committee demo on http://localhost:5174 |
 | npm run android | Build and install a local Android development client with Android Studio SDK and an emulator or device |
@@ -146,3 +147,9 @@ Before rollout, replace demo session and family access screens, connect installa
 | P03 removal | Confirm the request, verify with a fresh OTP, submit, and check the pending reference. |
 
 The local simulator uses the published fictional credentials and sends no SMS. Tokens stay in memory and Redux holds the navigation session only. Session refresh runs in-process. Closing and reopening the app requires a new login. The mock receipt records a request without deleting data. Live transport, secure durable credentials, scoped permissions, provider configuration and physical-device QA are production integration work.
+
+## Deployment
+
+The [Vercel configuration](vercel.json) builds one site with the public home at /, the admin demo at /admin/ and the committee demo at /committee/. Import the GitHub repository with Root Directory set to `hindughar` and Node.js 24.x. The combined site uses fictional data. Staff authorization and the live API connection are separate implementation work.
+
+Run `npm run check:web` or `npm run check:mobile` from this directory. From `backend`, use `go test ./...`. The Backend workflow builds a Linux ARM64 release for the [Oracle deployment](backend/deploy/README.md).

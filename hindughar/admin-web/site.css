@@ -1,0 +1,25 @@
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 5%; max-width: 1260px; background: #fff9ef; color: #39212b; font: 1.1rem/1.65 'Noto Sans Devanagari Variable', sans-serif }
+header, nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem }
+header { padding: 1.6rem 0; border-bottom: 1px solid #ead9c8 }
+a, h1, h2, summary { color: #772343 }
+a { text-decoration: none; font-weight: 650; padding-block: .5rem }
+a:hover { text-decoration: underline }
+.brand { font: bold 2rem Georgia,serif }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5%; align-items: center; padding: 5rem 0 }
+.art { position: relative; overflow: hidden; aspect-ratio: 476/261; border-radius: 1.5rem }
+.art img { position: absolute; width: 112.185%; top: -103.065%; left: -6.093% }
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.28; margin: .6em 0 }
+h2, p { margin: .4rem 0 }
+.place { font-weight: 650; color: #995524 }
+.action { display: inline-block; margin-top: 1.2rem; padding: .8rem 1.4rem; border-radius: .8rem; background: #772343; color: white }
+.action span { color: #ffc363; padding-left: .7rem }
+#events { padding-bottom: 5rem }
+#notices { margin-top: 1.5rem }
+details { border-top: 1px solid #ead9c8; padding-bottom: .5rem }
+summary { cursor: pointer; padding: 1rem 0 .5rem; font-weight: 650 }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0 }
+  header { gap: .5rem }
+  nav { font-size: 1rem }
+}
