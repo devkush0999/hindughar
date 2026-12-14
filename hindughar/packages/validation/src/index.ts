@@ -14,3 +14,11 @@ export function isPublicEvent(value: unknown): value is PublicEvent {
     && ['confirmedAt','startsAt','previousStart'].every(k =>
       !(k in data) || (typeof data[k] === 'string' && Number.isFinite(Date.parse(data[k]))));
 }
+
+export function revisionFilter(query: string) {
+  const term = query.trim().toUpperCase();
+  return {
+    error: term && !validId(term) ? 'अंग्रेज़ी अक्षर, अंक, - या _ इस्तेमाल करें' : '',
+    matches: (event: PublicEvent) => event.publicId.toUpperCase().includes(term),
+  };
+}

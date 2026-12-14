@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { useColorScheme, useWindowDimensions } from 'react-native';
 import { useFonts } from 'expo-font';
 import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
@@ -11,7 +12,7 @@ const fonts = {
   en500: DMSans_500Medium, en700: DMSans_700Bold,
 };
 
-export function useTheme() {
+export function useAppTheme() {
   const mode = useColorScheme() === 'dark' ? 'dark' : 'light';
   const [ready] = useFonts(fonts);
   const { width } = useWindowDimensions();
@@ -21,4 +22,12 @@ export function useTheme() {
     return { fontSize, lineHeight, ...family };
   }
   return { mode, palette: themes[mode], layout: layout(width), text };
+}
+
+export const ThemeContext = createContext<ReturnType<typeof useAppTheme> | null>(null);
+
+export function useTheme() {
+  const theme = useContext(ThemeContext);
+  if (!theme) throw new Error('Missing ThemeContext provider');
+  return theme;
 }

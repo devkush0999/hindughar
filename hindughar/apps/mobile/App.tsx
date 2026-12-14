@@ -1,85 +1,80 @@
 import { useState, useEffect } from 'react';
-import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Platform, ScrollView } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import ArrowRight from 'lucide-react-native/icons/arrow-right';
-import CircleCheck from 'lucide-react-native/icons/circle-check';
-import Clock from 'lucide-react-native/icons/clock';
-import CircleX from 'lucide-react-native/icons/circle-x';
-import { elevation, icons, radius, space, statusTone, touchTarget } from '@hg/design-tokens';
-import { sampleTransport } from '@hg/mocks';
+import { space } from '@hg/design-tokens';
+import { sampleTransport, revisions } from '@hg/mocks';
 import { createPublicClient } from '@hg/api-client';
 import type { PublicEvent } from '@hg/types';
-import { formatTime, hindi } from '@hg/translations';
-import { useTheme } from './theme';
-
-const stateIcons = { confirmed: CircleCheck, changed: Clock, cancelled: CircleX };
+import { hindi } from '@hg/translations';
+import { revisionFilter } from '@hg/validation';
+import { ThemeContext, useAppTheme, useTheme } from './theme';
+import { Button, Feedback, Label, Loader, TextField } from './src/ui/controls';
+import { EventCard } from './src/ui/event';
+import { Overlay } from './src/ui/overlay';
 
 export default function App() {
+  const theme = useAppTheme();
+  return <SafeAreaProvider>
+    <ThemeContext.Provider value={theme}>
+      <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
+      <Preview />
+    </ThemeContext.Provider>
+  </SafeAreaProvider>;
+}
+
+function Preview() {
   const [version, select] = useState(2);
-  const { palette, layout, mode, text } = useTheme();
+  const [attempt, retry] = useState(0);
   const [event, setEvent] = useState<PublicEvent>();
   const [failed, setFailed] = useState(false);
+  const [panel, show] = useState<'history' | 'source' | null>(null);
+  const { palette, layout } = useTheme();
   useEffect(() => {
     let active = true;
-    setFailed(false);
     createPublicClient(sampleTransport(version)).getEvent('A100')
       .then(value => { if (active) setEvent(value); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [version]);
+  }, [version, attempt]);
 
-  if (!event || event.version !== version) {
-    return <View style={{ flex: 1, backgroundColor: palette.paper, justifyContent: 'center' }}>
-      <Text style={{ ...text('body'), color: palette.ink }}>{failed ? hindi.error : '…'}</Text>
-    </View>;
-  }
-  const tone = statusTone(event.state, palette);
-  const Icon = stateIcons[event.state];
-  const active = event.state !== 'cancelled';
+  return <SafeAreaView style={{flex:1, backgroundColor:palette.paper}}>
+    <ScrollView contentContainerStyle={{width:'100%', maxWidth:layout.maxContent,
+      alignSelf:'center', padding:layout.gutter, gap:space.xl}}>
+      <Label variant="heading" tone="primary" style={{
+        fontFamily:Platform.OS === 'ios' ? 'Georgia' : 'serif', fontWeight:'700',
+      }}>HinduGhar</Label>
+      <Label tone="muted">अयोध्या · {hindi.demo}</Label>
+      {failed ? <Feedback message={hindi.error} error action={{label:hindi.retry,
+        onPress:() => {setFailed(false); retry(n => n+1);}}}/> :
+        !event || event.version !== version ? <Loader label="सूचना आ रही है"/> : <>
+          <EventCard event={event}/>
+          <Button label="संशोधन इतिहास" onPress={() => show('history')}/>
+          <Button variant="secondary" label="सूचना का स्रोत" onPress={() => show('source')}/>
+          {panel === 'history' && <History version={version} onSelect={v => {select(v); show(null);}}
+            onClose={() => show(null)}/>}
+          {panel === 'source' && <Overlay open title="सूचना का स्रोत" placement="dialog" onClose={() => show(null)}>
+            <Label>{event.source} · {event.publicId} · संशोधन {event.version}</Label>
+            <Label tone="muted">{hindi.demo}</Label>
+          </Overlay>}
+        </>}
+    </ScrollView>
+  </SafeAreaView>;
+}
 
-  return <SafeAreaProvider>
-    <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.paper }}>
-      <ScrollView contentContainerStyle={{
-        width: '100%', maxWidth: layout.maxContent, alignSelf: 'center',
-        padding: layout.gutter, gap: space.xl,
-      }}>
-        <Text style={{ ...text('heading'), fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
-          fontWeight: '700', color: palette.primary }}>HinduGhar</Text>
-        <Text style={{ ...text('body'), color: palette.muted }}>अयोध्या · {hindi.demo}</Text>
-        <View accessibilityLiveRegion="polite" style={{
-          backgroundColor: palette.surface, padding: space.xl, gap: space.md, borderRadius: radius.card,
-          borderWidth: 1, borderColor: palette.outline, shadowColor: palette.shadow,
-          shadowOffset: { width: elevation.x, height: elevation.y }, shadowRadius: elevation.blur,
-          shadowOpacity: elevation.opacity, elevation: elevation.android,
-        }}>
-          <Text style={{ ...text('body'), color: palette.muted }}>{event.templeName} · {event.venue}</Text>
-          <Text accessibilityRole="header" style={{ ...text('title'), color: palette.ink }}>{event.title}</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start',
-            backgroundColor: tone.backgroundColor, borderRadius: radius.control, gap: space.sm,
-            paddingVertical: space.sm, paddingHorizontal: space.md, maxWidth: '100%' }}>
-            <Icon {...icons} color={tone.color} accessible={false} />
-            <Text style={{ ...text('action'), color: tone.color, flexShrink: 1 }}>{hindi[event.state]}</Text>
-          </View>
-          {active && event.startsAt ?
-            <Text style={{ ...text('heading','en'), color: palette.ink, fontVariant: ['tabular-nums'] }}>
-              {formatTime(event.startsAt)} IST
-            </Text> :
-            <Text style={{ ...text('body'), color: palette.ink }}>{active ? hindi.unknown : event.reason}</Text>}
-          {event.state === 'changed' && event.previousStart &&
-            <Text style={{ ...text('body'), color: palette.muted }}>पहले {formatTime(event.previousStart)} IST था</Text>}
-        </View>
-        <Pressable accessibilityRole="button" onPress={() => select(version === 3 ? 1 : version + 1)}
-          style={({pressed}) => ({
-            minHeight: touchTarget, padding: space.md, alignItems: 'center', justifyContent: 'center',
-            flexDirection: 'row', gap: space.sm, backgroundColor: palette.primary,
-            borderRadius: radius.control, opacity: pressed ? 0.85 : 1,
-          })}>
-          <Text style={{ ...text('action'), color: palette.onPrimary, flexShrink: 1 }}>अगली स्थिति देखें</Text>
-          <ArrowRight {...icons} color={palette.onPrimary} accessible={false} />
-        </Pressable>
-      </ScrollView>
-    </SafeAreaView>
-  </SafeAreaProvider>;
+function History({version, onSelect, onClose}: {
+  version: number; onSelect: (v:number) => void; onClose: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const filter = revisionFilter(query);
+  const matches = revisions.filter(filter.matches);
+  return <Overlay open title="संशोधन इतिहास" placement="sheet" onClose={onClose}>
+    <TextField label="कार्यक्रम आईडी" placeholder="A100" autoCapitalize="characters"
+      value={query} onChangeText={setQuery} error={filter.error} maxLength={80}/>
+    {!filter.error && (matches.length ? matches.map(row =>
+      <Button key={row.version} label={row.version + ' · ' + hindi[row.state]}
+        variant={version === row.version ? 'primary' : 'secondary'}
+        selected={version === row.version} onPress={() => onSelect(row.version)}/>
+    ) : <Feedback message="कोई सूचना नहीं मिली" action={{label:'खोज हटाएँ', onPress:() => setQuery('')}}/>)}
+  </Overlay>;
 }
