@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "name": "@hg/mocks",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@hg/types": "*"
+  }
+}

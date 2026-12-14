@@ -1,0 +1,27 @@
+name: HinduGhar frontend
+on:
+  push:
+    paths: ['hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
+  pull_request:
+    paths: ['hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hindughar
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: hindughar/.nvmrc
+          cache: npm
+          cache-dependency-path: hindughar/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:mobile

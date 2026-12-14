@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "HinduGhar Dev",
+    "slug": "hindughar-dev",
+    "scheme": "hindughar-dev",
+    "version": "0.1.0",
+    "userInterfaceStyle": "light",
+    "ios": { "bundleIdentifier": "com.hindughar.mobile.dev" },
+    "android": { "package": "com.hindughar.mobile.dev" },
+    "plugins": ["expo-dev-client"]
+  }
+}

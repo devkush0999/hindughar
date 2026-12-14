@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "name": "@hg/web-shell",
+  "type": "module",
+  "exports": "./src/index.tsx",
+  "dependencies": {
+    "@hg/api-client": "*",
+    "@hg/types": "*",
+    "@hg/translations": "*",
+    "@hg/validation": "*",
+    "@hg/mocks": "*",
+    "@hg/design-tokens": "*",
+    "react": "19.3.0"
+  }
+}

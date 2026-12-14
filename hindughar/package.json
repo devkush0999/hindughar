@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "name": "hindughar",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^24.3.0"
+  },
+  "scripts": {
+    "mobile": "npm run start -w @hg/mobile",
+    "android": "npm run android -w @hg/mobile",
+    "ios": "npm run ios -w @hg/mobile",
+    "admin": "npm run dev -w @hg/admin",
+    "committee": "npm run dev -w @hg/committee",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/mobile",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:web": "npm run build -w @hg/admin -w @hg/committee",
+    "build:mobile": "npm run bundle -w @hg/mobile",
+    "check": "npm run typecheck && npm test && npm run build:web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "~19.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3"
+  }
+}
