@@ -1,0 +1,1477 @@
+{
+  "listDistricts": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/districts",
+    "headers": {},
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "अयोध्या"
+        }
+      ]
+    }
+  },
+  "listLocalities": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/districts/00000000-0000-4000-8000-000000000001/localities",
+    "headers": {},
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "अयोध्या"
+        }
+      ]
+    }
+  },
+  "searchTemples": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/temples?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {},
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "अयोध्या",
+          "localityId": "00000000-0000-4000-8000-000000000001",
+          "districtId": "00000000-0000-4000-8000-000000000001",
+          "verified": false
+        }
+      ]
+    }
+  },
+  "getTemple": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/temples/00000000-0000-4000-8000-000000000001",
+    "headers": {},
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "अयोध्या",
+      "localityId": "00000000-0000-4000-8000-000000000001",
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "verified": false
+    }
+  },
+  "listEvents": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/events?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {},
+    "success": {
+      "items": [
+        {
+          "publicId": "A100",
+          "templeId": "00000000-0000-4000-8000-000000000001",
+          "templeName": "अयोध्या",
+          "version": 1,
+          "state": "confirmed",
+          "title": "भजन संध्या",
+          "venue": "मुख्य प्रांगण",
+          "category": "अयोध्या",
+          "localDay": "2027-01-16",
+          "source": "अयोध्या",
+          "confirmedAt": "2027-01-16T17:00:00+05:30",
+          "shareUrl": "https://hindughar.com/e/A100"
+        }
+      ]
+    }
+  },
+  "getEvent": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/public/events/A100",
+    "headers": {},
+    "success": {
+      "publicId": "A100",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "templeName": "अयोध्या",
+      "version": 1,
+      "state": "confirmed",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "अयोध्या",
+      "localDay": "2027-01-16",
+      "source": "अयोध्या",
+      "confirmedAt": "2027-01-15T10:00:00+05:30",
+      "shareUrl": "https://hindughar.com/e/A100"
+    }
+  },
+  "suggestTemple": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/public/suggestions",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "name": "अयोध्या",
+      "locality": "अयोध्या"
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "status": "received"
+    }
+  },
+  "reportIssue": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/public/reports",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "category": "time",
+      "details": "समिति ने समय बदला है",
+      "publicId": "A100",
+      "observedVersion": 1
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "status": "received"
+    }
+  },
+  "contactSupport": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/public/support",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "category": "general",
+      "details": "समिति ने समय बदला है"
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "status": "received"
+    }
+  },
+  "requestOtp": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/auth/challenges",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "phone": "+919999999999",
+      "purpose": "login"
+    },
+    "success": {
+      "challengeId": "00000000-0000-4000-8000-000000000001",
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "resendAfterSeconds": 60
+    }
+  },
+  "verifyOtp": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/auth/verify",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "challengeId": "00000000-0000-4000-8000-000000000001",
+      "code": "000000"
+    },
+    "success": {
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "accessToken": "demo-only-opaque-secret-never-use",
+      "refreshToken": "demo-only-opaque-secret-never-use"
+    }
+  },
+  "refreshSession": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/auth/refresh",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "refreshToken": "demo-only-opaque-secret-never-use"
+    },
+    "success": {
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "accessToken": "demo-only-opaque-secret-never-use",
+      "refreshToken": "demo-only-opaque-secret-never-use"
+    }
+  },
+  "getProfile": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/me",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "maskedPhone": "******9999",
+      "roles": [
+        "editor"
+      ]
+    }
+  },
+  "signOut": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/auth/logout",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "requestDeletion": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/deletion",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "confirm": true
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "status": "received"
+    }
+  },
+  "staffLogin": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/login",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use"
+    },
+    "body": {
+      "identityAssertion": "demo-endpoint"
+    },
+    "success": {
+      "expiresAt": "2027-01-16T18:00:00+05:30"
+    }
+  },
+  "staffLogout": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/logout",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "staffOverview": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/overview?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "pendingClaims": 0,
+      "openCases": 0
+    }
+  },
+  "listClaims": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/claims?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "templeId": "00000000-0000-4000-8000-000000000001",
+          "trustName": "Demo trust",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "reviewClaim": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/claims/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "claim": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "templeId": "00000000-0000-4000-8000-000000000001",
+        "trustName": "Demo trust",
+        "status": "pending"
+      },
+      "backupAccountId": "00000000-0000-4000-8000-000000000001",
+      "evidenceRef": "demo-evidence-key"
+    }
+  },
+  "decideClaim": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/claims/00000000-0000-4000-8000-000000000001/decisions",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "decision": "approve",
+      "reason": "समिति ने समय बदला है",
+      "callbackVerified": true,
+      "recheckAt": "2027-12-31T00:00:00Z"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "trustName": "Demo trust",
+      "status": "approved"
+    }
+  },
+  "staffCases": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/cases?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "items": [
+        {
+          "caseId": "00000000-0000-4000-8000-000000000001",
+          "kind": "report",
+          "status": "received",
+          "createdAt": "2027-01-16T17:00:00+05:30"
+        }
+      ]
+    }
+  },
+  "caseDetail": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/cases/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "case": {
+        "caseId": "00000000-0000-4000-8000-000000000001",
+        "kind": "report",
+        "status": "received",
+        "createdAt": "2027-01-16T17:00:00+05:30"
+      },
+      "redactedSummary": "सादर आमंत्रण"
+    }
+  },
+  "resolveCase": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/cases/00000000-0000-4000-8000-000000000001/decisions",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "action": "assign",
+      "reason": "समिति ने समय बदला है"
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "kind": "report",
+      "status": "assigned",
+      "createdAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "reviewDuplicate": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/cases/00000000-0000-4000-8000-000000000001/duplicate",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "canonicalId": "00000000-0000-4000-8000-000000000001",
+      "duplicateId": "00000000-0000-4000-8000-000000000002",
+      "action": "propose",
+      "reason": "समिति ने समय बदला है"
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "kind": "report",
+      "status": "received",
+      "createdAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "listStaffScopes": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/scopes?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "staffId": "00000000-0000-4000-8000-000000000001",
+          "districtId": "00000000-0000-4000-8000-000000000001",
+          "role": "reviewer",
+          "expiresAt": "2027-01-16T18:00:00+05:30"
+        }
+      ]
+    }
+  },
+  "grantStaffScope": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/scopes",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "staffId": "00000000-0000-4000-8000-000000000001",
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "role": "reviewer",
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "reason": "समिति ने समय बदला है"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "staffId": "00000000-0000-4000-8000-000000000001",
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "role": "reviewer",
+      "expiresAt": "2027-01-16T18:00:00+05:30"
+    }
+  },
+  "revokeStaffScope": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/scopes/00000000-0000-4000-8000-000000000001/revoke",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "reason": "समिति ने समय बदला है",
+      "confirm": true
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "staffAudit": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/audit?districtId=00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "1",
+          "action": "अयोध्या",
+          "reasonCode": "अयोध्या",
+          "at": "2027-01-16T17:00:00+05:30",
+          "subjectId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    }
+  },
+  "submitClaim": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/claims",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "trustName": "Demo trust",
+      "proofRef": "demo-evidence-key",
+      "backupPhone": "+919999999999"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "trustName": "Demo trust",
+      "status": "pending"
+    }
+  },
+  "myClaims": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/claims",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "templeId": "00000000-0000-4000-8000-000000000001",
+          "trustName": "Demo trust",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "resubmitClaim": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/committee/claims/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "trustName": "Demo trust",
+      "proofRef": "demo-evidence-key",
+      "backupPhone": "+919999999999"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "trustName": "Demo trust",
+      "status": "pending"
+    }
+  },
+  "myAssignments": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/assignments",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        "00000000-0000-4000-8000-000000000001"
+      ]
+    }
+  },
+  "listDelegates": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/delegates",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "accountId": "00000000-0000-4000-8000-000000000001",
+          "role": "editor",
+          "expiresAt": "2027-01-16T18:00:00+05:30"
+        }
+      ]
+    }
+  },
+  "grantDelegate": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/delegates",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "claimId": "00000000-0000-4000-8000-000000000001",
+      "role": "editor",
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "reason": "समिति ने समय बदला है"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "role": "editor",
+      "expiresAt": "2027-01-16T18:00:00+05:30"
+    }
+  },
+  "acceptDelegate": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/assignments/00000000-0000-4000-8000-000000000001/accept",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "confirm": true
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "revokeDelegate": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/delegates/00000000-0000-4000-8000-000000000001/revoke",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "reason": "समिति ने समय बदला है",
+      "confirm": true
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "committeeHistory": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/history",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "1",
+          "action": "अयोध्या",
+          "reasonCode": "अयोध्या",
+          "at": "2027-01-16T17:00:00+05:30",
+          "subjectId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    }
+  },
+  "committeeCases": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/reports",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "caseId": "00000000-0000-4000-8000-000000000001",
+          "kind": "report",
+          "status": "received",
+          "createdAt": "2027-01-16T17:00:00+05:30"
+        }
+      ]
+    }
+  },
+  "readReport": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/reports/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "case": {
+        "caseId": "00000000-0000-4000-8000-000000000001",
+        "kind": "report",
+        "status": "received",
+        "createdAt": "2027-01-16T17:00:00+05:30"
+      },
+      "details": "समिति ने समय बदला है"
+    }
+  },
+  "triageReport": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/reports/00000000-0000-4000-8000-000000000001/decisions",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "decision": "resolve",
+      "reason": "समिति ने समय बदला है",
+      "revision": 2
+    },
+    "success": {
+      "caseId": "00000000-0000-4000-8000-000000000001",
+      "kind": "report",
+      "status": "resolved",
+      "createdAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "listDrafts": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/drafts",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "version": 1,
+          "templeId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    }
+  },
+  "createDraft": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/drafts",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "music",
+      "localDay": "2027-01-16",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 1,
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "music",
+      "localDay": "2027-01-16",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "getDraft": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/drafts/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 1,
+      "templeId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "replaceDraft": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/committee/drafts/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "expectedRevision": 1,
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "music",
+      "localDay": "2027-01-16",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 2,
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "music",
+      "localDay": "2027-01-16",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "publishDraft": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/drafts/00000000-0000-4000-8000-000000000001/publish",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "expectedRevision": 1,
+      "confirm": true,
+      "timePending": false
+    },
+    "success": {
+      "publicId": "A100",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "templeName": "अयोध्या",
+      "version": 1,
+      "state": "confirmed",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "अयोध्या",
+      "localDay": "2027-01-16",
+      "source": "अयोध्या",
+      "confirmedAt": "2027-01-15T10:00:00+05:30",
+      "shareUrl": "https://hindughar.com/e/A100",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "correctEvent": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/events/A100/corrections",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "expectedRevision": 1,
+      "reason": "समिति ने समय बदला है",
+      "confirm": true,
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    },
+    "success": {
+      "publicId": "A100",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "templeName": "अयोध्या",
+      "version": 2,
+      "state": "changed",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "अयोध्या",
+      "localDay": "2027-01-16",
+      "source": "अयोध्या",
+      "confirmedAt": "2027-01-15T10:00:00+05:30",
+      "shareUrl": "https://hindughar.com/e/A100",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "previousStart": "2027-01-16T18:00:00+05:30",
+      "reason": "समिति ने समय बदला है"
+    }
+  },
+  "cancelEvent": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/events/A100/cancellations",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "expectedRevision": 1,
+      "reason": "समिति ने समय बदला है",
+      "confirm": true
+    },
+    "success": {
+      "publicId": "A100",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "templeName": "अयोध्या",
+      "version": 3,
+      "state": "cancelled",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "अयोध्या",
+      "localDay": "2027-01-16",
+      "source": "अयोध्या",
+      "confirmedAt": "2027-01-15T10:00:00+05:30",
+      "shareUrl": "https://hindughar.com/e/A100",
+      "reason": "समिति ने समय बदला है"
+    }
+  },
+  "createTemple": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/temples",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "localityId": "00000000-0000-4000-8000-000000000001",
+      "name": "अयोध्या"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "status": "pending"
+    }
+  },
+  "manageTemple": {
+    "method": "PUT",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/temples/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "name": "अयोध्या",
+      "aliases": [
+        "अयोध्या"
+      ],
+      "reason": "समिति ने समय बदला है"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "अयोध्या",
+      "localityId": "00000000-0000-4000-8000-000000000001",
+      "districtId": "00000000-0000-4000-8000-000000000001",
+      "verified": false
+    }
+  },
+  "createSpace": {
+    "method": "POST",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/temples/00000000-0000-4000-8000-000000000001/spaces",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-CSRF-Token": "demo-only-opaque-secret-never-use",
+      "Cookie": "hg_staff=<session>"
+    },
+    "body": {
+      "name": "अयोध्या"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "अयोध्या"
+    }
+  },
+  "listPendingAssignments": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/assignments/pending",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "accountId": "00000000-0000-4000-8000-000000000001",
+          "role": "editor",
+          "expiresAt": "2027-01-16T18:00:00+05:30"
+        }
+      ]
+    }
+  },
+  "lookupDelegate": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/claims/00000000-0000-4000-8000-000000000001/delegate-lookup",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "phone": "+919999999999"
+    },
+    "success": {
+      "accountId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "registerInstallation": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/installations",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "platform": "android"
+    },
+    "success": {
+      "installationId": "00000000-0000-4000-8000-000000000001",
+      "installationKey": "demo-only-opaque-secret-never-use"
+    }
+  },
+  "updateEndpoint": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/endpoint",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "body": {
+      "enabled": false
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "getPreferences": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/preferences",
+    "headers": {
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "muted": false,
+      "pushAvailable": false
+    }
+  },
+  "setMute": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/preferences",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "body": {
+      "muted": false
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "listFollows": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/follows",
+    "headers": {
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "items": []
+    }
+  },
+  "setFollow": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/follows/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "body": {
+      "mode": "silent"
+    },
+    "success": {
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "mode": "silent"
+    }
+  },
+  "unfollow": {
+    "method": "DELETE",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/follows/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "listSaves": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/saves",
+    "headers": {
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "items": []
+    }
+  },
+  "setSave": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/saves/A100",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "body": {
+      "leadHours": 1
+    },
+    "success": {
+      "publicId": "A100",
+      "leadHours": 1,
+      "triggerAt": "2027-01-16T16:00:00+05:30"
+    }
+  },
+  "removeSave": {
+    "method": "DELETE",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/saves/A100",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "listUpdates": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/updates",
+    "headers": {
+      "X-Installation-Key": "<device-key>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "1",
+          "kind": "change",
+          "read": false
+        }
+      ]
+    }
+  },
+  "markRead": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/installations/current/updates/1",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "X-Installation-Key": "<device-key>"
+    },
+    "body": {
+      "read": true
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "pilotMetrics": {
+    "method": "GET",
+    "url": "https://staff.hindughar.example.invalid/api/v1/staff/metrics?districtId=00000000-0000-4000-8000-000000000001&from=2027-01-16&to=2027-01-16",
+    "headers": {
+      "Cookie": "hg_staff=<session>"
+    },
+    "success": {
+      "suppressed": true
+    }
+  },
+  "listSpaces": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/temples/00000000-0000-4000-8000-000000000001/spaces",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "अयोध्या"
+        }
+      ]
+    }
+  },
+  "listInvites": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "generation": 1,
+          "mode": "private",
+          "state": "draft",
+          "spaceId": "00000000-0000-4000-8000-000000000001",
+          "startsAt": "2027-01-16T17:00:00+05:30",
+          "title": "भजन संध्या"
+        }
+      ]
+    }
+  },
+  "createInvitation": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "spaceId": "00000000-0000-4000-8000-000000000001",
+      "title": "भजन संध्या",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "bookingReference": "DEMO-REF",
+      "mode": "private",
+      "endsAt": "2027-01-16T18:00:00+05:30"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "generation": 1,
+      "mode": "private",
+      "state": "draft",
+      "spaceId": "00000000-0000-4000-8000-000000000001",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "title": "भजन संध्या"
+    }
+  },
+  "openInvitation": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "invitation": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "generation": 1,
+        "mode": "private",
+        "state": "draft",
+        "spaceId": "00000000-0000-4000-8000-000000000001",
+        "startsAt": "2027-01-16T17:00:00+05:30",
+        "title": "भजन संध्या"
+      },
+      "accepted": 0,
+      "declined": 0,
+      "waiting": 0
+    }
+  },
+  "reviseInvitation": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "spaceId": "00000000-0000-4000-8000-000000000001",
+      "title": "भजन संध्या",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "bookingReference": "DEMO-REF",
+      "mode": "private",
+      "endsAt": "2027-01-16T18:00:00+05:30"
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "generation": 2,
+      "mode": "private",
+      "state": "draft",
+      "spaceId": "00000000-0000-4000-8000-000000000001",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "title": "भजन संध्या"
+    }
+  },
+  "submitVenueCheck": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001/submit",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "confirm": true
+    },
+    "success": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "generation": 1,
+      "mode": "private",
+      "state": "submitted",
+      "spaceId": "00000000-0000-4000-8000-000000000001",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "title": "भजन संध्या"
+    }
+  },
+  "closeInvitation": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001/close",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "confirm": true
+    },
+    "success": {
+      "accepted": true
+    }
+  },
+  "listVenueRequests": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/venue-requests",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "generation": 1,
+          "spaceId": "00000000-0000-4000-8000-000000000001",
+          "startsAt": "2027-01-16T17:00:00+05:30",
+          "bookingReference": "DEMO-REF"
+        }
+      ]
+    }
+  },
+  "decideVenue": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/venue-requests/00000000-0000-4000-8000-000000000001/decision",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "decision": "confirm",
+      "endsAt": "2027-01-16T18:00:00+05:30"
+    },
+    "success": {
+      "inviteId": "00000000-0000-4000-8000-000000000001",
+      "state": "confirmed",
+      "generation": 1
+    }
+  },
+  "listPublicProposals": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/temples/00000000-0000-4000-8000-000000000001/public-proposals",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        "00000000-0000-4000-8000-000000000001"
+      ]
+    }
+  },
+  "readPublicProposal": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/committee/public-proposals/00000000-0000-4000-8000-000000000001",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "generation": 1,
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "startsAt": "2027-01-16T17:00:00+05:30",
+      "endsAt": "2027-01-16T18:00:00+05:30"
+    }
+  },
+  "publishFamilyEvent": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/committee/public-proposals/00000000-0000-4000-8000-000000000001/publish",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "confirm": true
+    },
+    "success": {
+      "publicId": "A100",
+      "templeId": "00000000-0000-4000-8000-000000000001",
+      "templeName": "अयोध्या",
+      "version": 1,
+      "state": "confirmed",
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "category": "अयोध्या",
+      "localDay": "2027-01-16",
+      "source": "अयोध्या",
+      "confirmedAt": "2027-01-15T10:00:00+05:30",
+      "shareUrl": "https://hindughar.com/e/A100"
+    }
+  },
+  "manageLink": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001/link",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "action": "issue",
+      "confirm": true
+    },
+    "success": {
+      "generation": 1,
+      "inviteSecret": "demo-only-opaque-secret-never-use"
+    }
+  },
+  "listGuests": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001/guests?generation=1",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "accountId": "00000000-0000-4000-8000-000000000001",
+          "displayName": "Demo",
+          "maskedPhone": "******9999",
+          "decision": "pending"
+        }
+      ]
+    }
+  },
+  "decideGuest": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/me/invitations/00000000-0000-4000-8000-000000000001/guests/00000000-0000-4000-8000-000000000001/decision",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>"
+    },
+    "body": {
+      "generation": 1,
+      "decision": "approve"
+    },
+    "success": {
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "displayName": "Demo",
+      "maskedPhone": "******9999",
+      "decision": "approved"
+    }
+  },
+  "exchangeInvite": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/invites/exchange",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "secret": "demo-only-opaque-secret-never-use"
+    },
+    "success": {
+      "handle": "demo-only-opaque-secret-never-use",
+      "expiresAt": "2027-01-16T18:00:00+05:30",
+      "mode": "private"
+    }
+  },
+  "linkPreview": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/invites/forwardable",
+    "headers": {
+      "X-Invite-Handle": "<handle>"
+    },
+    "success": {
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "requestGuestAccess": {
+    "method": "POST",
+    "url": "https://hindughar.example.invalid/api/v1/invites/access",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>",
+      "X-Invite-Handle": "<handle>"
+    },
+    "body": {
+      "displayName": "Demo"
+    },
+    "success": {
+      "status": "pending"
+    }
+  },
+  "guestStatus": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/invites/access",
+    "headers": {
+      "Authorization": "Bearer <access-token>",
+      "X-Invite-Handle": "<handle>"
+    },
+    "success": {
+      "status": "new"
+    }
+  },
+  "readGuestCard": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/invites/current",
+    "headers": {
+      "Authorization": "Bearer <access-token>",
+      "X-Invite-Handle": "<handle>"
+    },
+    "success": {
+      "title": "भजन संध्या",
+      "venue": "मुख्य प्रांगण",
+      "startsAt": "2027-01-16T17:00:00+05:30"
+    }
+  },
+  "replyToInvite": {
+    "method": "PUT",
+    "url": "https://hindughar.example.invalid/api/v1/invites/current/me/reply",
+    "headers": {
+      "Idempotency-Key": "00000000-0000-4000-8000-000000000001",
+      "Authorization": "Bearer <access-token>",
+      "X-Invite-Handle": "<handle>"
+    },
+    "body": {
+      "attending": false
+    },
+    "success": {
+      "attending": false
+    }
+  },
+  "familyUpdates": {
+    "method": "GET",
+    "url": "https://hindughar.example.invalid/api/v1/me/family-updates",
+    "headers": {
+      "Authorization": "Bearer <access-token>"
+    },
+    "success": {
+      "items": [
+        {
+          "kind": "request",
+          "inviteId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    }
+  }
+}
