@@ -1,3 +1,4 @@
+import { discovery } from './discovery';
 import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { createApi, type BaseQueryFn } from '@reduxjs/toolkit/query/react';
 import type { Query, Result, PublicEvent, Temple } from '@hg/types';
@@ -90,7 +91,7 @@ export const publicApi = createApi({
 
 export function createAppStore(transport:Transport) {
   return configureStore({
-    reducer:{session:session.reducer,publicApi:publicApi.reducer},
+    reducer:{discovery:discovery.reducer,session:session.reducer,publicApi:publicApi.reducer},
     middleware:defaults => defaults({thunk:{extraArgument:transport}}).concat(publicApi.middleware),
     devTools:false,
   });

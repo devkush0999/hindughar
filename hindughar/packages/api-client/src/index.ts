@@ -16,3 +16,4 @@ export function createPublicClient(read: ReadEvent) {
 
 export * from './store';
 export * from './transport';
+export * from './discovery';

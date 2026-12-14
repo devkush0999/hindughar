@@ -26,45 +26,73 @@ export function sampleTransport(version: number) {
 }
 
 export const districtId = '00000000-0000-4000-8000-000000000002';
-const temple: Temple = {
-  id:initial.templeId, name:initial.templeName, districtId,
-  localityId:'00000000-0000-4000-8000-000000000003', verified:true,
-  landmark:'सरयू घाट',
-};
+export const pilotArea = {district:{id:districtId,name:'अयोध्या'}};
+export const pilotClock = Date.parse('2027-01-15T14:00:00+05:30');
+const uid = (n:number) => '00000000-0000-4000-8000-' + String(n).padStart(12,'0');
+const areas = ['सरयू घाट','पुराना चौक','फूल बाग','नया घाट'].map((name,i)=>({id:uid(i+3),name}));
+function site(id:number,name:string,area:number,landmark:string,aliases:string): Temple & {aliases:string} {
+  return {id:uid(id), name, districtId, localityId:areas[area]!.id, landmark, aliases,
+    verified:true, timings:'सुबह 6:30 बजे · शाम 7:00 बजे', checkedAt:initial.confirmedAt};
+}
+const temples = [
+  site(1,initial.templeName,0,'सरयू घाट · मुख्य सीढ़ियाँ','shri anand mandir sarayu ghat'),
+  site(7,initial.templeName,1,'पुराना चौक · पीपल चौक','shri anand mandir purana chowk'),
+  site(8,'हनुमान गढ़ी',1,'पुराना चौक · उत्तर द्वार','hanuman garhi purana chowk'),
+  site(9,'कनक भवन',2,'फूल बाग · मंदिर मार्ग','kanak bhawan phool bagh'),
+];
+function publicTemple({aliases,...row}:typeof temples[number]):Temple { return row; }
 
-// A deterministic transport works without browser service workers on native.
+function notice(id:number, index:number, title:string, day:string, time?:string): PublicEvent {
+  const temple = temples[index]!;
+  const publicId = 'A'+id;
+  const {startsAt, ...base} = initial;
+  return {...base, publicId, title, localDay:day, templeId:temple.id, templeName:temple.name,
+    ...(time ? {startsAt:day+'T'+time+':00+05:30'} : {}),
+    shareUrl:'https://hindughar.example.invalid/e/'+publicId};
+}
+const others: PublicEvent[] = [
+  {...notice(101,2,'सुबह की आरती','2027-01-17','06:30'),category:'aarti'},
+  notice(102,3,'सामूहिक कीर्तन','2027-01-19','18:00'),
+  notice(103,1,'सुंदरकांड पाठ','2027-01-21'),
+  {...notice(104,1,'सत्संग','2027-01-18','18:00'),state:'cancelled',version:2,reason:'कार्यक्रम रद्द हुआ'},
+];
+
 export function mockTransport(version = 2): Transport {
+  const events = [...revisions.filter(row=>row.version===version), ...others];
   return async ({operation, path, query, signal}) => {
     if (signal.aborted) return {error:{status:0,code:'ABORTED'}};
-    const event = revisions.find(row => row.version === version);
-    const inScope = query?.districtId === districtId &&
-      (!query.localityId || query.localityId === temple.localityId);
+    const scoped = temples.filter(t=>query?.districtId===districtId &&
+      (!query.localityId || query.localityId===t.localityId));
+    const term = String(query?.q ?? '').normalize().trim().toLowerCase().replace(/\s+/g,' ');
     switch (operation) {
-      case 'getEvent':
-        return event && path?.publicId === event.publicId ? {data:event} : {error:failure(404)};
-      case 'getTemple':
-        return path?.templeId === temple.id ? {data:temple} : {error:failure(404)};
+      case 'getEvent': {
+        const event = events.find(e=>e.publicId===path?.publicId);
+        return event ? {data:event} : {error:failure(404)};
+      }
+      case 'getTemple': {
+        const temple = temples.find(t=>t.id===path?.templeId);
+        return temple ? {data:publicTemple(temple)} : {error:failure(404)};
+      }
       case 'listDistricts': {
-        const q = String(query?.q ?? '').trim().toLowerCase();
-        const match = !query?.cursor && 'अयोध्या ayodhya'.includes(q);
-        return {data:{items:match ? [{id:districtId,name:'अयोध्या'}] : []}};
+        const match = !query?.cursor && 'अयोध्या ayodhya उत्तर प्रदेश uttar pradesh'.normalize().includes(term);
+        return {data:{items:match ? [pilotArea.district] : []}};
       }
       case 'listLocalities':
-        return path?.districtId === districtId ? {data:{items:query?.cursor ? [] : [{id:temple.localityId,name:'सरयू घाट'}]}} : {error:failure(404)};
+        return path?.districtId === districtId ? {data:{items:query?.cursor ? [] : areas}} : {error:failure(404)};
       case 'listEvents': {
         const include = (key:string, value:string) => {
           const values = query?.[key];
           return !Array.isArray(values) || !values.length || values.includes(value);
         };
-        const match = event && inScope && !query?.cursor && (!query?.date || query.date === event.localDay) &&
-          include('templeIds',temple.id) && include('categories',event.category) &&
-          (!query?.upcoming || event.state !== 'cancelled');
-        return {data:{items:match ? [event] : []}};
+        const items = events.filter(event=>!query?.cursor && scoped.some(t=>t.id===event.templeId) &&
+          (!query?.date || query.date===event.localDay) && include('templeIds',event.templeId) &&
+          include('categories',event.category) && (!query?.upcoming || event.state!=='cancelled'));
+        return {data:{items}};
       }
       case 'searchTemples': {
-        const term = String(query?.q ?? '').trim().toLowerCase();
-        const match = inScope && !query?.cursor && (temple.name + ' shri anand mandir').includes(term);
-        return {data:{items:match ? [temple] : []}};
+        const items = scoped.filter(t=>!query?.cursor &&
+          [t.name,t.landmark,t.aliases].some(s=>s?.normalize().includes(term))).map(publicTemple);
+        return {data:{items}};
       }
       default: return {error:failure(503)};
     }

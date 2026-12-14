@@ -47,7 +47,7 @@ test('typed client fails closed for missing or malformed responses', async () =>
     const result = await store.dispatch(publicApi.endpoints.getEvent.initiate('missing'));
     assert.deepEqual(result.error,{status:404,code:'MISSING'});
     const list = await store.dispatch(publicApi.endpoints.searchTemples.initiate({districtId,q:'anand'})).unwrap();
-    assert.equal(list.items.length,1);
+    assert.equal(list.items.length,2);
     const filtered = await store.dispatch(publicApi.endpoints.listEvents.initiate({districtId,categories:['other']})).unwrap();
     assert.deepEqual(filtered.items,[]);
   } finally { store.dispatch(publicApi.util.resetApiState()); }
