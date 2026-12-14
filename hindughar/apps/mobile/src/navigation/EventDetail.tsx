@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {useRoot} from '../discovery/common';
 import type { RootRoutes } from './routes';
 import { space } from '@hg/design-tokens';
 import { revisions } from '@hg/mocks';
@@ -14,6 +15,7 @@ import { EventCard } from '../ui/event';
 import { Overlay } from '../ui/overlay';
 
 export function EventDetail({route}: NativeStackScreenProps<RootRoutes, "Event">) {
+  const root = useRoot();
   const [preview, select] = useState<number>();
   const {currentData, isError, refetch} = publicApi.useGetEventQuery(route.params.publicId);
   const event = preview && currentData?.state !== 'cancelled'
@@ -29,7 +31,9 @@ export function EventDetail({route}: NativeStackScreenProps<RootRoutes, "Event">
       {isError ? <Feedback message={hindi.error} error action={{label:hindi.retry, onPress:refetch}}/> :
         !event ? <Loader label="सूचना आ रही है"/> : <>
           <EventCard event={event}/>
-          <Button label="संशोधन इतिहास" onPress={() => show('history')}/>
+          <Button label={event.templeName+' देखें'} onPress={()=>root.navigate('Temple',{templeId:event.templeId})}/>
+          {event.publicId === 'A100' && currentData?.state !== 'cancelled' &&
+            <Button label="संशोधन इतिहास" onPress={() => show('history')}/>}
           <Button variant="secondary" label="सूचना का स्रोत" onPress={() => show('source')}/>
           {panel === 'history' && <History version={event.version} onSelect={v => {select(v); show(null);}}
             onClose={() => show(null)}/>}

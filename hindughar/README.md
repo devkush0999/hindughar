@@ -1,6 +1,6 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.5 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.6 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
 Three runnable development entry points share one fictional notice. Switch between revisions to check the original 18:00 time, the corrected 17:00 time and a cancellation with no active time. These screens verify the setup. Approved H01, production navigation, authentication and full API integration are scheduled separately.
 
@@ -78,8 +78,23 @@ Root stack → left drawer → घर, कार्यक्रम, मेरी
 
 [Schema source](phase-4/openapi.json) → [generator](packages/codegen/generate.mjs) → [operation types](packages/types/src/index.ts). Run npm run api:generate after editing the contract. Commit generated schema.ts and routes.ts together. npm run check rejects drift. Only the generator uses a separate TypeScript 5 dependency.
 
-- All 88 operations have generated types and route metadata. The active RTK Query endpoints are listDistricts, listLocalities, searchTemples, getTemple, listEvents and getEvent. The first two power a read-only locality preview. Full locality selection is a Phase 6.6 task.
+- All 88 operations have generated types and route metadata. The active RTK Query endpoints are listDistricts, listLocalities, searchTemples, getTemple, listEvents and getEvent. Phase 6.6 adds a scoped locality picker and a mock suggestTemple mutation.
 - All three clients start with mockTransport(). The injectable fixture adapter works in Metro and Vite without service workers. Unimplemented mock operations fail explicitly. The historical selector only displays local sample revisions. Remove that selector when enabling a real endpoint.
 - [Store](packages/api-client/src/store.ts) caches only public reads. Use currentData while changing arguments. Invalidate both the affected event ID and Event LIST after a future publish or cancellation. Mobile observes AppState focus. Web listens for focus and reconnect. Native network reachability is deferred.
 - [HTTP transport](packages/api-client/src/transport.ts) takes separate trusted HTTPS origins, a per-scope credential reader and a session expiry callback. Use createClient for uncached commands, supply a response guard, and reuse the same UUID for retries of one intent. Do not automatically replay writes. Live calls require real origins, platform credential storage, browser CSRF setup and a session provider. The demo session stores only role state. No real sign-in or OTP exchange is enabled.
 - [Tests](tests/api.test.ts) use isolated stores and stubbed HTTP responses. No production requests, external messages or device launches are required.
+
+## Phase 6.6 · Home and temple discovery
+
+The [mobile screens](apps/mobile/src/discovery) use the [approved H01](home-review/stitch-a.png) as their layout reference. Only the artwork region is visible from the bundled design image. Replace it with a separate licensed high-resolution asset before release. The live labels, controls and programme cards are React Native elements. The demo uses a fixed 15 January 2027 14:00 IST clock and fictional records.
+
+| Try | Expected |
+|---|---|
+| Home → main card → temple | Latest time first, previous time labelled, tap through to the correct profile. History preview is restricted to A100. |
+| Pin → Ayodhya → नया घाट → लागू करें | Empty feed with a way back to the area picker. Closing without Apply preserves selection. |
+| Select पूरा ज़िला and search Anand or आनंद | Two temples with distinct landmarks. Back restores the search. Recent terms can be removed. |
+| Search a missing temple | Submit a fictional name and locality. Repeated identical submissions in the same session reuse a mock receipt. No public listing is created. |
+| Profile → मंदिर से जुड़ें → मेरी सूची | Review preferences, change area and reopen the saved temple. Confirm removal separately. |
+| सभी देखें → फ़िल्टर | Apply one or more categories or reset. Pending times and cancellations stay distinct from active timed notices. |
+
+Scope, recent terms, follows and receipts are in memory. No data goes to a real committee, notification service or backend. Production requires durable preferences, signed request IDs on writes, permission-aware alerts, live time and paginated results. Native interaction and visual checks are deferred by request.

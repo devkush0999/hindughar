@@ -20,6 +20,6 @@ export type RootRoutes = {
   District: undefined;
 };
 export type HomeRoutes = { Feed: undefined; Search: undefined; Updates: undefined };
-export type CalendarRoutes = { Programme: undefined; Filters: undefined };
+export type CalendarRoutes = { Programme: undefined };
 export type SavedRoutes = { Library: undefined };
 export type ProfileRoutes = { Overview: undefined; Preferences: undefined };

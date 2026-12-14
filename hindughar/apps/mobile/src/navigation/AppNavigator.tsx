@@ -20,9 +20,12 @@ import { EventDetail } from './EventDetail';
 import { linkQueue } from './policy';
 import type { RootRoutes, DrawerRoutes, Tabs, HomeRoutes, CalendarRoutes, SavedRoutes, ProfileRoutes } from './routes';
 import {
-  Access, District, Feed, Invite, Library, Note, Overview, Programme, Search, useSession,
-  Temple, Updates, useRoot,
+  Access, Invite, Note, Overview, Programme, useSession, Updates,
 } from './screens';
+
+import {Feed} from '../discovery/Home';
+import {District, Search, Temple, Library} from '../discovery/Directory';
+import {useRoot} from '../discovery/common';
 
 const Root = createNativeStackNavigator<RootRoutes>();
 const Drawer = createDrawerNavigator<DrawerRoutes>();
@@ -37,7 +40,7 @@ const common = {headerBackTitle:'वापस', headerShadowVisible:false};
 
 function HomeStack() {
   return <Home.Navigator screenOptions={common}>
-    <Home.Screen name="Feed" component={Feed} options={{title:'HinduGhar',headerLeft:menu}}/>
+    <Home.Screen name="Feed" component={Feed} options={{headerShown:false}}/>
     <Home.Screen name="Search" component={Search} options={{title:'मंदिर खोजें'}}/>
     <Home.Screen name="Updates" component={Updates} options={{title:'सूचनाएँ'}}/>
   </Home.Navigator>;
@@ -46,9 +49,6 @@ function HomeStack() {
 function CalendarStack() {
   return <Calendar.Navigator screenOptions={common}>
     <Calendar.Screen name="Programme" component={Programme} options={{title:'कार्यक्रम',headerLeft:menu}}/>
-    <Calendar.Screen name="Filters" options={{title:'फ़िल्टर',presentation:'modal'}}>
-      {() => <Note message="अयोध्या · सभी मंदिर"/>}
-    </Calendar.Screen>
   </Calendar.Navigator>;
 }
 

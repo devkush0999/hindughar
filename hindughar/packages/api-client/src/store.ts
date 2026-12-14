@@ -1,7 +1,7 @@
 import { discovery } from './discovery';
 import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { createApi, type BaseQueryFn } from '@reduxjs/toolkit/query/react';
-import type { Query, Result, PublicEvent, Temple } from '@hg/types';
+import type { Body, Query, Result, PublicEvent, Temple } from '@hg/types';
 import { isPublicEvent, validId } from '@hg/validation';
 import { failure, type ApiError, type Transport } from './transport';
 
@@ -19,7 +19,8 @@ const session = createSlice({
 });
 export const sessionActions = session.actions;
 
-type Read =
+type PublicRequest =
+  | {operation:'suggestTemple'; body:Body<'suggestTemple'>}
   | {operation:'listDistricts'; query:Query<'listDistricts'>}
   | {operation:'listLocalities'; path:{districtId:string}; query:Query<'listLocalities'>}
   | {operation:'getEvent'; path:{publicId:string}}
@@ -34,7 +35,11 @@ function isTemple(value: unknown): value is Temple {
     && typeof row.verified === 'boolean';
 }
 
-function validResponse(request:Read, data:unknown) {
+function validResponse(request:PublicRequest, data:unknown) {
+  if (request.operation === 'suggestTemple') {
+    return !!data && typeof data === 'object' && 'caseId' in data && typeof data.caseId === 'string' &&
+      'status' in data && data.status === 'received';
+  }
   if (request.operation === 'getEvent') return isPublicEvent(data) && data.publicId === request.path.publicId;
   if (request.operation === 'getTemple') return isTemple(data) && data.id === request.path.templeId;
   if (!data || typeof data !== 'object' || !('items' in data) || !Array.isArray(data.items)) return false;
@@ -46,7 +51,7 @@ function validResponse(request:Read, data:unknown) {
   return request.operation === 'listEvents' ? data.items.every(isPublicEvent) : data.items.every(isTemple);
 }
 
-const baseQuery: BaseQueryFn<Read,unknown,ApiError> = async (request, api) => {
+const baseQuery: BaseQueryFn<PublicRequest,unknown,ApiError> = async (request, api) => {
   if ('path' in request && !Object.values(request.path).every(validId)) return {error:failure(422)};
   try {
     const transport = api.extra as Transport;
@@ -63,6 +68,9 @@ export const publicApi = createApi({
   reducerPath:'publicApi', baseQuery, tagTypes:['Event','Temple'],
   refetchOnMountOrArgChange:true, refetchOnFocus:true, refetchOnReconnect:true,
   endpoints: build => ({
+    suggestTemple: build.mutation<Result<'suggestTemple'>,Body<'suggestTemple'>>({
+      query: body => ({operation:'suggestTemple',body}),
+    }),
     listDistricts: build.query<Result<'listDistricts'>,Query<'listDistricts'>>({
       query: query => ({operation:'listDistricts',query}),
     }),

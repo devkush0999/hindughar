@@ -59,12 +59,23 @@ const others: PublicEvent[] = [
 
 export function mockTransport(version = 2): Transport {
   const events = [...revisions.filter(row=>row.version===version), ...others];
-  return async ({operation, path, query, signal}) => {
+  const suggestions = new Map<string,string>();
+  return async ({operation, path, query, body, signal}) => {
     if (signal.aborted) return {error:{status:0,code:'ABORTED'}};
     const scoped = temples.filter(t=>query?.districtId===districtId &&
       (!query.localityId || query.localityId===t.localityId));
     const term = String(query?.q ?? '').normalize().trim().toLowerCase().replace(/\s+/g,' ');
     switch (operation) {
+      case 'suggestTemple': {
+        if (!body || typeof body!=='object' || !('districtId' in body) || body.districtId!==districtId ||
+          !('name' in body) || typeof body.name!=='string' || !body.name.trim() || body.name.length>100 ||
+          !('locality' in body) || typeof body.locality!=='string' || !body.locality.trim() || body.locality.length>100)
+          return {error:failure(422)};
+        const identity = JSON.stringify([body.name.trim(),body.locality.trim()]);
+        const caseId = suggestions.get(identity) ?? uid(suggestions.size+100);
+        suggestions.set(identity,caseId);
+        return {data:{caseId,status:'received'}};
+      }
       case 'getEvent': {
         const event = events.find(e=>e.publicId===path?.publicId);
         return event ? {data:event} : {error:failure(404)};
