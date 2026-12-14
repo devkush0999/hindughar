@@ -1,28 +1,28 @@
 # HinduGhar | Apne mandir ki khabar, ghar se kitni bhi door
 
-**Phase 3 · PostgreSQL** · [Schema and ER diagrams](hindughar/phase-3/README.md) · [Column dictionary](hindughar/phase-3/columns.csv) · [Transactions](hindughar/phase-3/transactions.md)
+**Phase 3 · PostgreSQL** · [Schema and ER diagrams](phase-3/README.md) · [Column dictionary](phase-3/columns.csv) · [Transactions](phase-3/transactions.md)
 
-**Phase 2 · Architecture proposal** · [System design](hindughar/phase-2/README.md) · [Data and delivery](hindughar/phase-2/data.md) · [Oracle and scale](hindughar/phase-2/operations.md)
+**Phase 2 · Architecture proposal** · [System design](phase-2/README.md) · [Data and delivery](phase-2/data.md) · [Oracle and scale](phase-2/operations.md)
 
 India product research and pilot plan · 14 December 2026 · Founder edition 1.9
 
-**Phase 1 · Ayodhya, Uttar Pradesh** · [Product finalization](hindughar/phase-1/README.md) · [Launch rules](hindughar/phase-1/rules.md) · [59-screen scope](hindughar/phase-1/screens.csv) · [Pilot plan](hindughar/phase-1/ayodhya.md) · [Site shortlist](hindughar/phase-1/sites.csv) · [Release checks](hindughar/phase-1/acceptance.md)
+**Phase 1 · Ayodhya, Uttar Pradesh** · [Product finalization](phase-1/README.md) · [Launch rules](phase-1/rules.md) · [59-screen scope](phase-1/screens.csv) · [Pilot plan](phase-1/ayodhya.md) · [Site shortlist](phase-1/sites.csv) · [Release checks](phase-1/acceptance.md)
 
 Founder approved the full visual design and selected Ayodhya as the first district. The Phase 1 PRD supersedes earlier district examples, navigation alternatives and proposed rollout order below. Site approvals and implementation remain pending.
 
-**Design review approved · 50 mobile + 9 staff screens · Original H01** · [View approved screen](hindughar/home-review/stitch-a.png) · [Open H01 prototype](hindughar/stitch-design/HinduGhar-UX.html#H01) · [Compare with H01B](hindughar/home-review/index.html) · [Findings](hindughar/home-review/review.md) · [Review ZIP](hindughar/HinduGhar-Home-Review.zip)
+**Design review approved · 50 mobile + 9 staff screens · Original H01** · [View approved screen](home-review/stitch-a.png) · [Open H01 prototype](stitch-design/HinduGhar-UX.html#H01) · [Compare with H01B](home-review/index.html) · [Findings](home-review/review.md) · [Review ZIP](HinduGhar-Home-Review.zip)
 
-[59-screen clickable prototype](hindughar/stitch-design/HinduGhar-UX.html) · [Stitch design project](https://stitch.google.com/projects/479958506897357498) · [Screen index](hindughar/stitch-design/index.html) · [Review status](hindughar/stitch-design/review.md) · [Navigation](hindughar/stitch-design/navigation.md)
+[59-screen clickable prototype](stitch-design/HinduGhar-UX.html) · [Stitch design project](https://stitch.google.com/projects/479958506897357498) · [Screen index](stitch-design/index.html) · [Review status](stitch-design/review.md) · [Navigation](stitch-design/navigation.md)
 
-[Interactive prototype](hindughar/product-design/HinduGhar.html) · [Phone preview](hindughar/product-design/Mobile.png) · [Domain plan and review guide](hindughar/product-design/README.md) · [Design ZIP](hindughar/HinduGhar-design.zip)
+[Interactive prototype](product-design/HinduGhar.html) · [Phone preview](product-design/Mobile.png) · [Domain plan and review guide](product-design/README.md) · [Design ZIP](HinduGhar-design.zip)
 
-[Store growth study](hindughar/store-study/report.md) · [Colour audit](hindughar/store-study/colour.svg) · [Creative concepts](hindughar/store-study/creative.svg)
+[Store growth study](store-study/report.md) · [Colour audit](store-study/colour.svg) · [Creative concepts](store-study/creative.svg)
 
 **Recommendation — ek district mein teen mandiron ke saath pehle 90 din ki service test karo.** Log bina app install kiye ek link kholkar dekh sakein ki unke mandir mein kya ho raha hai, kisne confirm kiya aur aakhri baar kya badla. Parivaar apna karyakram bhi jod sake aur khud chune ki khabar sabko jaaye ya sirf bulaye hue logon ko.
 
-**Free launch** Har devotee, host aur samiti ke liye saare launch features free rahenge. [Naam, domain aur launch research](hindughar/brand.md) mein purane naming options hain. Founder ne HinduGhar.com aur AyodhyaWale.com purchase kiye hain. [Teen visual concepts dekhein](hindughar/brand-board.svg). Prototype mein HinduGhar main brand aur AyodhyaWale local edition hai.
+**Free launch** Har devotee, host aur samiti ke liye saare launch features free rahenge. [Naam, domain aur launch research](brand.md) mein purane naming options hain. Founder ne HinduGhar.com aur AyodhyaWale.com purchase kiye hain. [Teen visual concepts dekhein](brand-board.svg). Prototype mein HinduGhar main brand aur AyodhyaWale local edition hai.
 
-[Field interviews aur pilot kit](hindughar/field-kit.md) · [Research register](hindughar/sources.md) · [Weekly scorecard](hindughar/pilot.csv)
+[Field interviews aur pilot kit](field-kit.md) · [Research register](sources.md) · [Weekly scorecard](pilot.csv)
 
 ## 1. Kis pal ke liye product banana hai
 
@@ -172,7 +172,7 @@ Host ek draft banaye, mandir aur date chune, audience set kare aur booking refer
 
 “Namaste. Aapke yahan se bahar kaam karne gaye parivaaron ko bhi mandir ke karyakram ki khabar waqt par mile, isliye hum HinduGhar ka chhota pilot kar rahe hain. Aap jis vyakti ko zimmedari denge, wahi date aur samay confirm karega. Hum ek link aur QR denge jo aap apne WhatsApp group mein bhej sakte hain. Kisi parivaar ka private function unki marzi ke bina public nahi hoga. Pehle mahine ke baad saath baithkar dekhenge ki kitne logon ko waqt par khabar mili aur aapka kitna samay laga. Pilot ke saare features free hain. Hum mandir ka daan collect nahi karenge.”
 
-**Brand test** [Shortlist aur spelling test](hindughar/brand.md) use karo. Final name user recall aur handle checks ke baad chuno.
+**Brand test** [Shortlist aur spelling test](brand.md) use karo. Final name user recall aur handle checks ke baad chuno.
 
 **Pehla investment** Ek local coordinator, teen reliable publishers aur calendar audit. Native app par bada kharcha tab karein jab ordinary weeks mein bhi families baar-baar sahi khabar lene aayein.
 

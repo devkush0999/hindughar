@@ -8,7 +8,7 @@ Use Go 1.25 or later and PostgreSQL with the `btree_gist` extension available. F
 
 ```sh
 export DATABASE_URL='postgresql://localhost/hindughar_dev'
-for migration in phase-3/migrations/*.sql; do
+for migration in research/phase-3/migrations/*.sql; do
   psql -X -v ON_ERROR_STOP=1 "$DATABASE_URL" -f "$migration" || break
 done
 cd backend

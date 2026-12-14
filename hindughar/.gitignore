@@ -1,8 +1,8 @@
 node_modules/
 dist/
 .expo/
-apps/mobile/ios/
-apps/mobile/android/
+mobile/ios/
+mobile/android/
 *.tsbuildinfo
 .env*
 !.env.example

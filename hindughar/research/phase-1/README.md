@@ -77,4 +77,4 @@ Rollout priority aur family data defaults ko implementation se pehle confirm kar
 
 ### Sources aur precedence
 
-Founder ke decisions sabse pehle. [Original research](../../proper.md), [store study](../store-study/report.md), [original navigation](../stitch-design/navigation.md) aur [Home review](../home-review/review.md) ka synthesis yahan hai. Earlier Gopalganj example ko Ayodhya replace karta hai. Store study ka three-tab concept archived hai. Research ka web-first approach aur app design A/B mein saath aate hain. Screens visual reference hain. Conflicting demo behavior par [rules](rules.md) follow karo.
+Founder ke decisions sabse pehle. [Original research](../proper.md), [store study](../store-study/report.md), [original navigation](../stitch-design/navigation.md) aur [Home review](../home-review/review.md) ka synthesis yahan hai. Earlier Gopalganj example ko Ayodhya replace karta hai. Store study ka three-tab concept archived hai. Research ka web-first approach aur app design A/B mein saath aate hain. Screens visual reference hain. Conflicting demo behavior par [rules](rules.md) follow karo.

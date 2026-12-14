@@ -92,13 +92,13 @@ Additional starting throttles for staging only, subject to shared-network and bu
 
 ## Validation
 
-The OpenAPI JSON opens in Swagger Editor or compatible tooling. Run the checks inside `hindughar/phase-4` with Node 24.3+ on the 24.x release line.
+The OpenAPI JSON opens in Swagger Editor or compatible tooling. Run the checks inside `hindughar/research/phase-4` with Node 24.3+ on the 24.x release line.
 
 ```sh
 npm ci --ignore-scripts
 npm run validate
 ```
 
-`npm test` runs the same validator. From the `hindughar` root, install with `npm --prefix phase-4 ci --ignore-scripts` and run `npm run api:validate`. For the phone preview, run `npm run mobile:go` from that root.
+`npm test` runs the same validator. From the `hindughar` root, install with `npm --prefix research/phase-4 ci --ignore-scripts` and run `npm run api:validate`. For the phone preview, run `npm run mobile:go` from that root.
 
 [Validator](validate.mjs) checks Swagger structure, operation names, example URLs, required header presence, parameter examples, 45 JSON request bodies, 88 success payloads, unknown JSON properties and shared error examples. [Test cases](test-cases.csv) lists expected outcomes, one negative path per operation. No live HTTP, SMS, push, production authorization or performance test was run.

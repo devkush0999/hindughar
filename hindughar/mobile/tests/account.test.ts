@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { indianMobile, isProfile, validOtp, isMobileSession, isChallenge } from '@hg/api-client';
 import { demoMobile, demoOtp } from '@hg/mocks';
-import { mockAccount } from '../packages/mocks/src/account';
+import { mockAccount } from '../../admin-web/shared/mocks/src/account';
 
 test('phone, OTP and masked account validation', () => {
   assert.equal(indianMobile('+91 98765-43210'), '+91' + demoMobile);

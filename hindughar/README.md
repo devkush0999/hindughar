@@ -1,6 +1,13 @@
-# HinduGhar · Frontend workspace
+# HinduGhar
 
-Phase 6.9 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+| Folder | Contents |
+|---|---|
+| [research](research/proper.md) | Product research, design references, pilot plans, database migrations and API contracts |
+| [backend](backend/README.md) | Go and PostgreSQL API |
+| [mobile](mobile/package.json) | Expo app and frontend tests |
+| [admin-web](admin-web) | Staff and committee sites, web shell and shared TypeScript packages |
+
+Phase 6.9 · Ayodhya · [Approved design](research/stitch-design/navigation.md) · [API contract](research/phase-4/README.md) · [Architecture](research/phase-2/README.md)
 
 The mobile, committee and admin development clients use fictional Ayodhya data. The mobile event history is read-only. Sign-in and account actions use the local API simulator.
 
@@ -23,17 +30,17 @@ npm run build:mobile
 | npm run ios | Build and install a local iOS development client with Xcode and a simulator on macOS |
 | npm run mobile | Start Metro for an already installed development build |
 | npm run mobile:go | Start the Expo Go QR on local Wi-Fi. The phone needs an Expo Go version that supports the project SDK |
-| npm run api:validate | Validate the Phase 4 contract. First run `npm --prefix phase-4 ci --ignore-scripts` |
+| npm run api:validate | Validate the Phase 4 contract. First run `npm --prefix research/phase-4 ci --ignore-scripts` |
 | npm run check | Strict web and mobile type checks, Node tests and both Vite builds |
 | npm run build:mobile | Export Android and iOS JavaScript bundles. No signing, store upload or native binary creation |
 
 ## Boundaries
 
-- apps/mobile uses Expo SDK 58 and TypeScript. The development IDs are com.hindughar.mobile.dev. Select production IDs and signing separately.
-- apps/admin and apps/committee are independent Vite applications. packages/web-shell shares the demo only. Real staff and committee permissions must be enforced on the server.
-- packages/types models the getEvent preview. packages/api-client takes a transport and checks public identity and shape via packages/validation. packages/mocks holds synthetic revisions. No network credentials or live backend needed. The preview validator is intentionally limited. Phase 6.5 provides generated types and public query hooks.
-- packages/design-tokens and packages/translations contain starter values. Phase 6.2 provides a shared design system for both themes. Do not publish these demo screens.
-- npm workspaces include only apps/* and packages/*. The existing research, prototypes and phase-4 validator keep independent dependency trees.
+- mobile uses Expo SDK 58 and TypeScript. The development IDs are com.hindughar.mobile.dev. Select production IDs and signing separately.
+- admin-web/admin and admin-web/committee are independent Vite applications. admin-web/web-shell shares the demo only. Real staff and committee permissions must be enforced on the server.
+- admin-web/shared/types models the getEvent preview. admin-web/shared/api-client takes a transport and checks public identity and shape via admin-web/shared/validation. admin-web/shared/mocks holds synthetic revisions. No network credentials or live backend needed. The preview validator is intentionally limited. Phase 6.5 provides generated types and public query hooks.
+- admin-web/shared/design-tokens and admin-web/shared/translations contain starter values. Phase 6.2 provides a shared design system for both themes. Do not publish these demo screens.
+- npm workspaces include only mobile and the admin-web workspaces. The existing research, prototypes and phase-4 validator keep independent dependency trees.
 
 ## Checks and next step
 
@@ -41,7 +48,7 @@ The GitHub Actions workflow at repository root runs the checks on changes to app
 
 ## Phase 6.2 · Design system
 
-Use [shared tokens](packages/design-tokens/src/index.ts) for spacing, radius, elevation, touch targets, typography and paired status colors. The [mobile theme](apps/mobile/theme.ts) follows the device setting. The [web adapter](packages/web-shell/src/theme.ts) maps those tokens to CSS variables using light-dark() on modern browsers. The original [H01](home-review/stitch-a.png) is the approved light reference. The dark palette is a proposed extension.
+Use [shared tokens](admin-web/shared/design-tokens/src/index.ts) for spacing, radius, elevation, touch targets, typography and paired status colors. The [mobile theme](mobile/theme.ts) follows the device setting. The [web adapter](admin-web/web-shell/src/theme.ts) maps those tokens to CSS variables using light-dark() on modern browsers. The original [H01](research/home-review/stitch-a.png) is the approved light reference. The dark palette is a proposed extension.
 
 - Hindi uses Noto Sans Devanagari at 500 and 700. DM Sans handles Latin labels and times. Both are packaged locally. Reserve serif type for the wordmark. Leave text scaling enabled. On native, select the script when calling text(role, language).
 - Use a status icon and explicit text together. Hide obsolete time on cancellation and label the previous time on changes. Prefer per-icon native imports to keep Metro exports small.
@@ -50,7 +57,7 @@ Use [shared tokens](packages/design-tokens/src/index.ts) for spacing, radius, el
 
 ## Phase 6.3 · Component usage
 
-[Mobile controls](apps/mobile/src/ui/controls.tsx) consume the root ThemeContext. [Web controls](packages/web-shell/src/controls.tsx) inherit the CSS variables from the workspace. Use the existing preview to exercise the components with synthetic data.
+[Mobile controls](mobile/src/ui/controls.tsx) consume the root ThemeContext. [Web controls](admin-web/web-shell/src/controls.tsx) inherit the CSS variables from the workspace. Use the existing preview to exercise the components with synthetic data.
 
 | Component | Behavior |
 |---|---|
@@ -67,7 +74,7 @@ Run npm run check and npm run build:mobile for regression checks. Later device t
 
 ## Phase 6.4 · Mobile navigation
 
-[Typed routes](apps/mobile/src/navigation/routes.ts) · [Root navigator](apps/mobile/src/navigation/AppNavigator.tsx) · [Link and access policy](apps/mobile/src/navigation/policy.ts)
+[Typed routes](mobile/src/navigation/routes.ts) · [Root navigator](mobile/src/navigation/AppNavigator.tsx) · [Link and access policy](mobile/src/navigation/policy.ts)
 
 Root stack → left drawer → घर, कार्यक्रम, मेरी सूची, प्रोफ़ाइल. Each tab has its own native stack. The shared Event and Temple screens sit above the tabs. The public mock event ID is A100. Use घर → मंदिर खोजें → श्री आनंद मंदिर → कार्यक्रम देखें. Back returns to the temple and then the search query. The history and source overlays remain inside the event preview.
 
@@ -78,17 +85,17 @@ Root stack → left drawer → घर, कार्यक्रम, मेरी
 
 ## Phase 6.5 · Shared API layer
 
-[Schema source](phase-4/openapi.json) → [generator](packages/codegen/generate.mjs) → [operation types](packages/types/src/index.ts). Run npm run api:generate after editing the contract. Commit generated schema.ts and routes.ts together. npm run check rejects drift. Only the generator uses a separate TypeScript 5 dependency.
+[Schema source](research/phase-4/openapi.json) → [generator](admin-web/shared/codegen/generate.mjs) → [operation types](admin-web/shared/types/src/index.ts). Run npm run api:generate after editing the contract. Commit generated schema.ts and routes.ts together. npm run check rejects drift. Only the generator uses a separate TypeScript 5 dependency.
 
 - All 88 operations have generated types and route metadata. The active RTK Query endpoints are listDistricts, listLocalities, searchTemples, getTemple, listEvents and getEvent. Phase 6.6 adds a scoped locality picker and a mock suggestTemple mutation.
 - All three clients start with mockTransport(). The injectable fixture adapter works in Metro and Vite without service workers. Unimplemented mock operations fail explicitly. The historical selector only displays local sample revisions. Remove that selector when enabling a real endpoint.
-- [Store](packages/api-client/src/store.ts) caches only public reads. Use currentData while changing arguments. Invalidate both the affected event ID and Event LIST after a future publish or cancellation. Mobile observes AppState focus. Web listens for focus and reconnect. Native network reachability is deferred.
-- [HTTP transport](packages/api-client/src/transport.ts) takes separate trusted HTTPS origins, a per-scope credential reader and a session expiry callback. Use createClient for uncached commands, supply a response guard, and reuse the same UUID for retries of one intent. Do not automatically replay writes. Live calls require real origins, platform credential storage, browser CSRF setup and a session provider. The demo session stores only role state. No real sign-in or OTP exchange is enabled.
-- [Tests](tests/api.test.ts) use isolated stores and stubbed HTTP responses. No production requests, external messages or device launches are required.
+- [Store](admin-web/shared/api-client/src/store.ts) caches only public reads. Use currentData while changing arguments. Invalidate both the affected event ID and Event LIST after a future publish or cancellation. Mobile observes AppState focus. Web listens for focus and reconnect. Native network reachability is deferred.
+- [HTTP transport](admin-web/shared/api-client/src/transport.ts) takes separate trusted HTTPS origins, a per-scope credential reader and a session expiry callback. Use createClient for uncached commands, supply a response guard, and reuse the same UUID for retries of one intent. Do not automatically replay writes. Live calls require real origins, platform credential storage, browser CSRF setup and a session provider. The demo session stores only role state. No real sign-in or OTP exchange is enabled.
+- [Tests](mobile/tests/api.test.ts) use isolated stores and stubbed HTTP responses. No production requests, external messages or device launches are required.
 
 ## Phase 6.6 · Home and temple discovery
 
-The [mobile screens](apps/mobile/src/discovery) use the [approved H01](home-review/stitch-a.png) as their layout reference. Only the artwork region is visible from the bundled design image. Replace it with a separate licensed high-resolution asset before release. The live labels, controls and programme cards are React Native elements. The demo uses a fixed 15 January 2027 14:00 IST clock and fictional records.
+The [mobile screens](mobile/src/discovery) use the [approved H01](research/home-review/stitch-a.png) as their layout reference. Only the artwork region is visible from the bundled design image. Replace it with a separate licensed high-resolution asset before release. The live labels, controls and programme cards are React Native elements. The demo uses a fixed 15 January 2027 14:00 IST clock and fictional records.
 
 | Try | Expected |
 |---|---|
@@ -103,7 +110,7 @@ Scope, recent terms, follows and receipts are in memory. No data goes to a real 
 
 ## Phase 6.7 · Event details and actions
 
-[Event detail](apps/mobile/src/navigation/EventDetail.tsx) and [action sheets](apps/mobile/src/events) share the current public revision. Demo time is fixed at 15 January 2027, 14:00 IST. Free entry is assumed only for the pilot fixtures.
+[Event detail](mobile/src/navigation/EventDetail.tsx) and [action sheets](mobile/src/events) share the current public revision. Demo time is fixed at 15 January 2027, 14:00 IST. Free entry is assumed only for the pilot fixtures.
 
 | Flow | Manual acceptance check for a future device build |
 |---|---|

@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "name": "hindughar",
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "mobile",
+    "admin-web/admin",
+    "admin-web/committee",
+    "admin-web/web-shell",
+    "admin-web/shared/*"
   ],
   "engines": {
     "node": "^24.3.0"
@@ -16,14 +19,14 @@
     "ios": "npm run ios -w @hg/mobile",
     "admin": "npm run dev -w @hg/admin",
     "committee": "npm run dev -w @hg/committee",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/mobile",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p mobile",
+    "test": "node --import tsx --test mobile/tests/*.test.ts",
     "build:web": "npm run build -w @hg/admin -w @hg/committee",
     "build:mobile": "npm run bundle -w @hg/mobile",
     "check": "npm run api:check && npm run typecheck && npm test && npm run build:web",
-    "api:validate": "npm --prefix phase-4 run validate",
-    "api:generate": "node packages/codegen/generate.mjs",
-    "api:check": "node packages/codegen/generate.mjs --check"
+    "api:validate": "npm --prefix research/phase-4 run validate",
+    "api:generate": "node admin-web/shared/codegen/generate.mjs",
+    "api:check": "node admin-web/shared/codegen/generate.mjs --check"
   },
   "devDependencies": {
     "@react-navigation/routers": "^7.6.6",

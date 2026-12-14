@@ -10,7 +10,7 @@
 
 Samiti shaam 6 ka bhajan 5 baje kar deti hai. Bahar rehne wala parivaar purana WhatsApp link kholta hai. Link wahi rahega. Browser aur app current published revision padhenge. Samiti ko save karne ke liye hazaaron notifications deliver hone ka intezar nahi karna padega. Agar worker band hai, correction phir bhi dikhega.
 
-Use one Go codebase with explicit feature boundaries, two process entry points and one PostgreSQL primary. This follows the [project-specific pilot plan](../../proper.md). Go is a proposed choice for this project given the earlier learning goal. The usual Node/Prisma stack would be viable with the same contracts. Avoid running a second application backend for the pilot.
+Use one Go codebase with explicit feature boundaries, two process entry points and one PostgreSQL primary. This follows the [project-specific pilot plan](../proper.md). Go is a proposed choice for this project given the earlier learning goal. The usual Node/Prisma stack would be viable with the same contracts. Avoid running a second application backend for the pilot.
 
 | Decision | Starting choice | Why and cost |
 |---|---|---|
@@ -57,14 +57,15 @@ These are planned routes. DNS, TLS, Android App Links, iOS Universal Links, staf
 ## Code boundaries
 
 ```text
-apps/mobile/src/     app, navigation, features, design-system, generated
-apps/web/src/        committee, staff, shared-ui
+mobile/src/     app, navigation, features, design-system, generated
+admin-web/        committee, staff, shared-ui
 backend/cmd/         api, worker
 backend/internal/    identity, directory, notices, cases, delivery,
                      authority, invitations, staff, insights
 backend/platform/    config, postgres, httpserver, telemetry, providers
 backend/web/         public templates and assets
-contracts/           OpenAPI, examples, generated TypeScript types
+research/phase-4/    OpenAPI and examples
+admin-web/shared/    shared TypeScript packages and generated types
 db/                  migrations, queries, synthetic fixtures
 deploy/              compose, proxy, release checks, restore runbooks
 ```

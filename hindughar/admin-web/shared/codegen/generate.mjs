@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import openapiTS, { astToString } from 'openapi-typescript';
 
-const source = new URL('../../phase-4/openapi.json', import.meta.url);
+const source = new URL('../../../research/phase-4/openapi.json', import.meta.url);
 const spec = JSON.parse(await readFile(source, 'utf8'));
 const routes = {};
 for (const [path, methods] of Object.entries(spec.paths)) {
@@ -13,7 +13,7 @@ for (const [path, methods] of Object.entries(spec.paths)) {
     };
   }
 }
-const banner = '// Generated from phase-4/openapi.json by npm run api:generate.\n';
+const banner = '// Generated from research/phase-4/openapi.json by npm run api:generate.\n';
 const files = {
   'schema.ts': astToString(await openapiTS(spec, { alphabetize: true })),
   'routes.ts': 'export const routes = ' + JSON.stringify(routes, null, 2) + ' as const;\n',

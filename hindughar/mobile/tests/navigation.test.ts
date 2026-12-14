@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { destination, linkQueue, parseLink, type Target } from '../apps/mobile/src/navigation/policy';
+import { destination, linkQueue, parseLink, type Target } from '../src/navigation/policy';
 
 test('both web brands and the development scheme map to the same public event', () => {
   for (const base of ['https://hindughar.com/', 'https://ayodhyawale.com/', 'hindughar-dev://', 'hindughar-dev:///']) {

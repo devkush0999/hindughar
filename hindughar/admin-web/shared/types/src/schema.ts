@@ -1,4 +1,4 @@
-// Generated from phase-4/openapi.json by npm run api:generate.
+// Generated from research/phase-4/openapi.json by npm run api:generate.
 export interface paths {
     "/auth/challenges": {
         parameters: {
