@@ -5,11 +5,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { createAppStore, publicApi } from '@hg/api-client';
-import { mockTransport } from '@hg/mocks';
+import { transport } from './src/events/client';
 import { ThemeContext, useAppTheme } from './theme';
 import { AppNavigator } from './src/navigation/AppNavigator';
 
-const store = createAppStore(mockTransport());
+const store = createAppStore(transport);
 
 export default function App() {
   const theme = useAppTheme();

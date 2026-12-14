@@ -1,3 +1,4 @@
+import { SavedEvents } from '../events/SavedEvents';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -343,6 +344,7 @@ export function Library() {
   const follows = useSelector((s: RootState) => s.discovery.follows);
   return (
     <Page>
+      <SavedEvents />
       <Label variant="title">मेरे मंदिर</Label>
       {Object.keys(follows).length ? (
         Object.values(follows).map(({ temple }) => (

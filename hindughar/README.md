@@ -1,8 +1,8 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.6 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.7 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
-Three runnable development entry points share one fictional notice. Switch between revisions to check the original 18:00 time, the corrected 17:00 time and a cancellation with no active time. These screens verify the setup. Approved H01, production navigation, authentication and full API integration are scheduled separately.
+The mobile, committee and admin development clients use fictional Ayodhya data. The mobile event history is read-only. Authentication and live integration remain separate work.
 
 ## Local setup
 
@@ -98,3 +98,18 @@ The [mobile screens](apps/mobile/src/discovery) use the [approved H01](home-revi
 | सभी देखें → फ़िल्टर | Apply one or more categories or reset. Pending times and cancellations stay distinct from active timed notices. |
 
 Scope, recent terms, follows and receipts are in memory. No data goes to a real committee, notification service or backend. Production requires durable preferences, signed request IDs on writes, permission-aware alerts, live time and paginated results. Native interaction and visual checks are deferred by request.
+
+## Phase 6.7 · Event details and actions
+
+[Event detail](apps/mobile/src/navigation/EventDetail.tsx) and [action sheets](apps/mobile/src/events) share the current public revision. Demo time is fixed at 15 January 2027, 14:00 IST. Free entry is assumed only for the pilot fixtures.
+
+| Flow | Manual acceptance check for a future device build |
+|---|---|
+| E01 | Open A100 from Home or a deep link. Check 17:00 replaces 18:00 and history cannot change the active event. |
+| E02–E03 | Select one hour before and allow notifications. Expect 16 January at 16:00 IST. One day before is still available, two days before is disabled. Edit, close, remove the reminder and verify the event stays in Saved. |
+| E04 | Deny permission. Save quietly or open Settings and return. Confirm the selected time explicitly. A103 has no start time and supports quiet saving. |
+| E05 | Preview, copy the demo URL or dismiss native sharing. A revision change invalidates the preview. No delivery receipt is implied. |
+| E06–E07 | Try an empty form, then a reason and 1–180 visible characters. Retry unchanged text after a transport failure with the same key. The demo reference leaves publication unchanged. |
+| E08 | Open A104 from Updates. Confirm historical timing, cancellation reason, temple navigation and cancellation-only sharing. No reminder action is available. |
+
+Rebuild the native development client for Clipboard, Crypto and Notifications before device QA. Native permissions, settings, clipboard and sharing interact with the OS. Share only fictional information. Demo links deliberately use an invalid domain. Saves and reports use one in-memory mock installation and reset on restart. No local alarms, push registration, real delivery or committee submission occur. Before release connect installation credentials, hydrate and paginate listSaves, replace the pilot clock, reconcile revisions and permission changes server-side, and verify physical-device behavior on both platforms.
