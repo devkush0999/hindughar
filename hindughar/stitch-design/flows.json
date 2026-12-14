@@ -1,0 +1,356 @@
+[
+  {
+    "code": "H01",
+    "title": "Home",
+    "detail": "Drawer icon → D01, pin → L01, search → S01, bell → N01, card → E01, सभी देखें → C01, tabs → V01 P01",
+    "prompt": "Design exactly ONE high-fidelity mobile app screen H01 Home for HinduGhar, free hometown temple programmes for Indian families living away from home. Make a real 390x844 portrait phone UI, no device mockup, desktop or presentation. Hindi first. Editorial, warm, spacious and highly legible for elders. Set project design style for future screens: warm paper #FFF9EF, white panels, ink #291B26, deep berry #772343 action, marigold #FFC363 details, teal #0D6055 on #E3F4ED confirmed, rust #94350F on #FFE8CD changed. Noto Sans Devanagari 16/24 500 body, 22/30 bold heading, DM Sans digits/Latin, custom serif HinduGhar wordmark. Thin consistent outline icons, 20px gutters, 16px radii, soft borders, minimum 48px touch targets.\nTop app bar hamburger, small gold doorway mark with HinduGhar wordmark, bell. Location selector pin अयोध्या, उत्तर प्रदेश with down chevron. Search field मंदिर या मोहल्ला खोजें. Hero is one beautiful edge-to-edge within margins rounded editorial event card. Original painterly illustration of a small north Indian shikhara temple and saffron pennant on Sarayu ghat at golden hour, river reflection and tiny boat. Image upper half. Solid berry lower panel with excellent contrast. Show भजन संध्या, श्री आनंद मंदिर · सरयू घाट, शनि, 16 जनवरी 2027, dominant शाम 5:00 बजे, smaller struck-through 6:00, readable pale amber chip समय बदला, gold circular right arrow. No text on image. Below आने वाले कार्यक्रम + सभी देखें action and two clean tappable date-tile rows 17 जन सुबह की आरती and 19 जन सामूहिक कीर्तन with time and temple. Bottom anchored four tabs only घर (active), कार्यक्रम, मेरी सूची, प्रोफ़ाइल. Avoid promotions, donation, superfluous banners, decorative gradients, overlapping content. Keep other screens for followup prompts. Generate this screen now."
+  },
+  {
+    "code": "E01",
+    "title": "Event details",
+    "detail": "Reminder → E02, share → E05, report → E06, venue → T01, cancellation → E08",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Generate exactly one new mobile screen E01, reached by tapping H01 भजन संध्या hero. Match Home artwork, location, date, colour and type. Full stack detail without bottom tabs. Top back, कार्यक्रम का विवरण and share icon. Wide shallow Sarayu ghat temple illustration. Title भजन संध्या. Saturday शनिवार, 16 जनवरी 2027. Highlight with clock and समय बदला, large शाम 5:00 बजे, small पहले शाम 6:00 बजे था. Teal check समिति ने समय की पुष्टि की · 15 जनवरी, दोपहर 2 बजे. White tappable venue row श्री आनंद मंदिर, सरयू घाट, अयोध्या with chevron. Short description सभी आमंत्रित हैं। प्रवेश निःशुल्क है। Visible गलती बताएँ. Bottom fixed berry bell button याद दिलाएँ and separate outlined परिवार को भेजें. Fit all above fold with breathing room. No ticketing. Connect the existing Home card to E01 if supported."
+  },
+  {
+    "code": "E02",
+    "title": "Choose a reminder",
+    "detail": "Present a real white rounded bottom sheet over E01, back scrim and close icon. याद दिलाएँ. भजन संध्या · 16 जनवरी, शाम 5 बजे. Three full width radio rows with notification date/time IST. Select 1 घंटा पहले, 16 Jan 4 pm → E03. 1 दिन पहले is 15 Jan 5 pm. 2 दिन पहले disabled क्योंकि समय बीत गया. Save requests permission, denial → E04.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E02 Choose a reminder. Present a real white rounded bottom sheet over E01, back scrim and close icon. याद दिलाएँ. भजन संध्या · 16 जनवरी, शाम 5 बजे. Three full width radio rows with notification date/time IST. Select 1 घंटा पहले, 16 Jan 4 pm → E03. 1 दिन पहले is 15 Jan 5 pm. 2 दिन पहले disabled क्योंकि समय बीत गया. Save requests permission, denial → E04. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E03",
+    "title": "Reminder active",
+    "detail": "E01 with an inline teal check and 16 जनवरी, शाम 4 बजे याद दिलाएँगे. Change → E02, remove via confirmation → E01. मेरी सूची → V01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E03 Reminder active. E01 with an inline teal check and 16 जनवरी, शाम 4 बजे याद दिलाएँगे. Change → E02, remove via confirmation → E01. मेरी सूची → V01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E04",
+    "title": "Notification permission off",
+    "detail": "Sheet सूचना बंद है, list save is still possible. Open device settings, return rechecks permission → E03. List-only action → V01 with a crossed bell.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E04 Notification permission off. Sheet सूचना बंद है, list save is still possible. Open device settings, return rechecks permission → E03. List-only action → V01 with a crossed bell. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E05",
+    "title": "Share event",
+    "detail": "E01 sheet परिवार को भेजें. Show artwork and date card with revised time and hindughar.com/e/A100, latest-time note. Copy link with copied feedback and system share. Close → E01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E05 Share event. E01 sheet परिवार को भेजें. Show artwork and date card with revised time and hindughar.com/e/A100, latest-time note. Copy link with copied feedback and system share. Close → E01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E06",
+    "title": "Report a correction",
+    "detail": "Under E01 use गलती बताएँ. Options समय, जगह, अन्य. Explain privately, 180 characters, no phone. Required inline error and submit → E07.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E06 Report a correction. Under E01 use गलती बताएँ. Options समय, जगह, अन्य. Explain privately, 180 characters, no phone. Required inline error and submit → E07. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E07",
+    "title": "Correction received",
+    "detail": "Request HG27, जाँच बाकी है. Show unchanged event time until committee approves. Done → E01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E07 Correction received. Request HG27, जाँच बाकी है. Show unchanged event time until committee approves. Done → E01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "E08",
+    "title": "Cancelled event",
+    "detail": "Reuse E01 with कार्यक्रम रद्द हुआ, reason and committee timestamp. Prior time muted, alert stopped. Share updated notice → E05 or see next programme → T01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY E08 Cancelled event. Reuse E01 with कार्यक्रम रद्द हुआ, reason and committee timestamp. Prior time muted, alert stopped. Share updated notice → E05 or see next programme → T01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "T01",
+    "title": "Temple profile",
+    "detail": "From E01 tap venue. श्री आनंद मंदिर · सरयू घाट, अयोध्या. Art, landmark, follow button → T02, next programme → E01, daily aarti with last checked date, contact correction → E06.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY T01 Temple profile. From E01 tap venue. श्री आनंद मंदिर · सरयू घाट, अयोध्या. Art, landmark, follow button → T02, next programme → E01, daily aarti with last checked date, contact correction → E06. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "T02",
+    "title": "Temple alert settings",
+    "detail": "Follow sheet with three mutually exclusive modes. सिर्फ बदलाव, शुक्रवार का सारांश और बदलाव, बिना सूचना. Save → T03 or back → T01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY T02 Temple alert settings. Follow sheet with three mutually exclusive modes. सिर्फ बदलाव, शुक्रवार का सारांश और बदलाव, बिना सूचना. Save → T03 or back → T01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "T03",
+    "title": "Following temple",
+    "detail": "T01 with green following state. Manage → T02. Confirm unfollow keeping individual scheduled reminders → T01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY T03 Following temple. T01 with green following state. Manage → T02. Confirm unfollow keeping individual scheduled reminders → T01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "L01",
+    "title": "District selection",
+    "detail": "Current city pin opens searchable state and district sheet. अयोध्या, उत्तर प्रदेश selected. Continue → L02. Do not demand GPS.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY L01 District selection. Current city pin opens searchable state and district sheet. अयोध्या, उत्तर प्रदेश selected. Continue → L02. Do not demand GPS. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "L02",
+    "title": "Local scope",
+    "detail": "Choose all Ayodhya or सरयू घाट, पुराना चौक, फूल बाग. Apply → H01 preserving follows. Local link opens this scoped feed.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY L02 Local scope. Choose all Ayodhya or सरयू घाट, पुराना चौक, फूल बाग. Apply → H01 preserving follows. Local link opens this scoped feed. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "S01",
+    "title": "Find a temple",
+    "detail": "Focused input, keyboard area, श्री आनंद and Roman aliases, recent terms with remove. Show two same-name temples with distinct area and art → T01. No result → S02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY S01 Find a temple. Focused input, keyboard area, श्री आनंद and Roman aliases, recent terms with remove. Show two same-name temples with distinct area and art → T01. No result → S02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "S02",
+    "title": "Suggest missing temple",
+    "detail": "No results, try spelling or add name and village, submit for manual review → S03. Do not auto-publish.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY S02 Suggest missing temple. No results, try spelling or add name and village, submit for manual review → S03. Do not auto-publish. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "S03",
+    "title": "Suggestion receipt",
+    "detail": "Show pending reference, what gets reviewed, return → S01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY S03 Suggestion receipt. Show pending reference, what gets reviewed, return → S01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "N01",
+    "title": "Updates",
+    "detail": "Unread change, cancelled and invite request with generic preview, timestamp, tap → E01 E08 G01. Settings → P02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY N01 Updates. Unread change, cancelled and invite request with generic preview, timestamp, tap → E01 E08 G01. Settings → P02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "D01",
+    "title": "Drawer",
+    "detail": "Overlay H01 from left with avatar or guest sign-in → A01, language → D02, host tools → F01, authorized committee workspace → M01, help → D03. Footer HinduGhar.com. Dismiss scrim.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY D01 Drawer. Overlay H01 from left with avatar or guest sign-in → A01, language → D02, host tools → F01, authorized committee workspace → M01, help → D03. Footer HinduGhar.com. Dismiss scrim. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "D02",
+    "title": "Language",
+    "detail": "Hindi and English sample notice in two radio rows. Apply immediately and restore previous route without losing input.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY D02 Language. Hindi and English sample notice in two radio rows. Apply immediately and restore previous route without losing input. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "D03",
+    "title": "Help and support",
+    "detail": "FAQ about event confirmation, no fees and invite control. Contact form private report → E07. Back → D01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY D03 Help and support. FAQ about event confirmation, no fees and invite control. Contact form private report → E07. Back → D01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "C01",
+    "title": "Programme calendar",
+    "detail": "Second tab कार्यक्रम active. Week strip Jan 15 to 21, day groups, changed time and cancelled state. Row → E01. Filter → C02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY C01 Programme calendar. Second tab कार्यक्रम active. Week strip Jan 15 to 21, day groups, changed time and cancelled state. Row → E01. Filter → C02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "C02",
+    "title": "Calendar filters",
+    "detail": "Sheet with multi-select temple, आरती भजन मेला categories. Apply and clear results → C01. Empty offers reset.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY C02 Calendar filters. Sheet with multi-select temple, आरती भजन मेला categories. Apply and clear results → C01. Empty offers reset. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "V01",
+    "title": "My saved list",
+    "detail": "Third tab मेरी सूची active. Reminders sorted by trigger and followed temples. Tap → E03 T03. Empty → S01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY V01 My saved list. Third tab मेरी सूची active. Reminders sorted by trigger and followed temples. Tap → E03 T03. Empty → S01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "P01",
+    "title": "Profile",
+    "detail": "Fourth tab प्रोफ़ाइल active. Guest prompt → A01, signed-in user notifications → P02, account → P03, host → F01, language → D02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY P01 Profile. Fourth tab प्रोफ़ाइल active. Guest prompt → A01, signed-in user notifications → P02, account → P03, host → F01, language → D02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "P02",
+    "title": "Notification settings",
+    "detail": "Device status, weekly digest options, per-temple manage → T02, muted summary. No unrelated marketing opt-in.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY P02 Notification settings. Device status, weekly digest options, per-temple manage → T02, muted summary. No unrelated marketing opt-in. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "P03",
+    "title": "Account and privacy",
+    "detail": "Show masked account, sign out confirmation, request data removal with reauthentication → A02. Back → P01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY P03 Account and privacy. Show masked account, sign out confirmation, request data removal with reauthentication → A02. Back → P01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "A01",
+    "title": "Phone entry",
+    "detail": "Sign-in from protected action with reason. +91 mobile input, inline validation, privacy link → P03, code → A02. Back preserves public browsing.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY A01 Phone entry. Sign-in from protected action with reason. +91 mobile input, inline validation, privacy link → P03, code → A02. Back preserves public browsing. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "A02",
+    "title": "Verify mobile",
+    "detail": "6 digit OTP autofill, wrong code, resend timer and edit number. Verified restores exact pending action. Never print real code.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY A02 Verify mobile. 6 digit OTP autofill, wrong code, resend timer and edit number. Verified restores exact pending action. Never print real code. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F01",
+    "title": "Family programmes",
+    "detail": "Host workspace gated by A01, upcoming, pending, past cards, create invitation → F02. Existing pending → F05.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F01 Family programmes. Host workspace gated by A01, upcoming, pending, past cards, create invitation → F02. Existing pending → F05. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F02",
+    "title": "Request a venue check",
+    "detail": "Step 1 of 3. Select temple and locality, title, date, time IST, private booking reference. Explicitly book offline first. Validate missing time and reference. Next → F03.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F02 Request a venue check. Step 1 of 3. Select temple and locality, title, date, time IST, private booking reference. Explicitly book offline first. Validate missing time and reference. Next → F03. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F03",
+    "title": "Audience",
+    "detail": "Step 2. Four full-width radio cards. Approved guests by default, anyone with link, public after approval or venue-only. Explain forwarded links. Continue → F04.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F03 Audience. Step 2. Four full-width radio cards. Approved guests by default, anyone with link, public after approval or venue-only. Explain forwarded links. Continue → F04. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F04",
+    "title": "Invitation preview",
+    "detail": "Step 3. Marigold toran, elegant Hindi invite, time and landmark, audience preview. Explicit public consent when public. No booking data. Submit → F05.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F04 Invitation preview. Step 3. Marigold toran, elegant Hindi invite, time and landmark, audience preview. Explicit public consent when public. No booking data. Submit → F05. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F05",
+    "title": "Awaiting committee",
+    "detail": "Status timeline, reference and pending venue check. Sharing disabled. Correction requested → F02. Approved → F06. Venue-only closes without card.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F05 Awaiting committee. Status timeline, reference and pending venue check. Sharing disabled. Correction requested → F02. Approved → F06. Venue-only closes without card. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F06",
+    "title": "Invitation manager",
+    "detail": "Approved venue and time badge. Copy link, guest approvals → F07, revoke → F08. Separate accepted, declined and waiting counts visible only to host.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F06 Invitation manager. Approved venue and time badge. Copy link, guest approvals → F07, revoke → F08. Separate accepted, declined and waiting counts visible only to host. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F07",
+    "title": "Guest requests",
+    "detail": "Verified requester display name and masked contact, approve → G02, deny → G01. Private guest list, revoke individual. Back → F06.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F07 Guest requests. Verified requester display name and masked contact, approve → G02, deny → G01. Private guest list, revoke individual. Back → F06. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "F08",
+    "title": "Revoke link",
+    "detail": "Warning saved screenshots persist. Rotate or revoke with separate confirmation. Old link → G03, return to F06.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY F08 Revoke link. Warning saved screenshots persist. Rotate or revoke with separate confirmation. Old link → G03, return to F06. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "G01",
+    "title": "Private invitation gate",
+    "detail": "Neutral closed envelope only. Hide venue, family, date, photo and event title. Verify via A01, request access, pending and denied. Grant → G02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY G01 Private invitation gate. Neutral closed envelope only. Hide venue, family, date, photo and event title. Verify via A01, request access, pending and denied. Grant → G02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "G02",
+    "title": "Guest invitation",
+    "detail": "Approved guest sees toran card with place, time and RSVP yes/no. Confirmation, edit response, calendar. Do not show other guests.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY G02 Guest invitation. Approved guest sees toran card with place, time and RSVP yes/no. Confirmation, edit response, calendar. Do not show other guests. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "G03",
+    "title": "Expired access",
+    "detail": "No private detail. Invitation unavailable. Dismiss to public H01.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY G03 Expired access. No private detail. Invitation unavailable. Dismiss to public H01. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M01",
+    "title": "Committee authorization",
+    "detail": "Authorized representative application. Scope, trust name, masked phone, proof reference, backup contact. Independent callback status. Verified → M02.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M01 Committee authorization. Authorized representative application. Scope, trust name, masked phone, proof reference, backup contact. Independent callback status. Verified → M02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M02",
+    "title": "Committee desk",
+    "detail": "Scoped temple switcher. Today’s programme, pending venue checks → M03, drafts → M04, approved notices → M06, reports → M09. Audit → M10.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M02 Committee desk. Scoped temple switcher. Today’s programme, pending venue checks → M03, drafts → M04, approved notices → M06, reports → M09. Audit → M10. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M03",
+    "title": "Venue verification",
+    "detail": "Only date, time, location, booking reference for private asks. Check register, conflicting slot banner, return with reason → F02 or confirm venue → F06.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M03 Venue verification. Only date, time, location, booking reference for private asks. Check register, conflicting slot banner, return with reason → F02 or confirm venue → F06. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M04",
+    "title": "Draft notice",
+    "detail": "Title, location, occurrence, date, IST, unknown time, recurrence, visibility, optional permissioned media. Save draft or review → M05.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M04 Draft notice. Title, location, occurrence, date, IST, unknown time, recurrence, visibility, optional permissioned media. Save draft or review → M05. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M05",
+    "title": "Publisher review",
+    "detail": "Hindi public preview, approval scope and timestamp, confirmation checkbox. Authorized publish → M06. Conflict reloads latest draft. Unknown time holds reminders.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M05 Publisher review. Hindi public preview, approval scope and timestamp, confirmation checkbox. Authorized publish → M06. Conflict reloads latest draft. Unknown time holds reminders. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M06",
+    "title": "Published notice",
+    "detail": "Live public preview and stable link, QR with printed generation date, edit occurrence → M07, cancel → M08, history → M10.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M06 Published notice. Live public preview and stable link, QR with printed generation date, edit occurrence → M07, cancel → M08, history → M10. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M07",
+    "title": "Time correction",
+    "detail": "Select occurrence, compare current 6 pm and new 5 pm, change reason, audience summary. Confirm one correction, replace stale reminders, return M06.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M07 Time correction. Select occurrence, compare current 6 pm and new 5 pm, change reason, audience summary. Confirm one correction, replace stale reminders, return M06. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M08",
+    "title": "Cancel programme",
+    "detail": "Reason required. Preview affected date, stop reminders, preserve shared link. Confirm → E08. Back without changes.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M08 Cancel programme. Reason required. Preview affected date, stop reminders, preserve shared link. Confirm → E08. Back without changes. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M09",
+    "title": "Correction inbox",
+    "detail": "Filter unresolved reports, inspect claim and current notice, correct → M07, dismiss with reason or escalate to staff → W05.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M09 Correction inbox. Filter unresolved reports, inspect claim and current notice, correct → M07, dismiss with reason or escalate to staff → W05. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "M10",
+    "title": "Activity and delegates",
+    "detail": "Read-only revision history, date and actor. Manage named backup editor, role and expiry with reauth. Disputed authority freezes publishing.",
+    "prompt": "Keep HinduGhar design system from H01. Hindi, Noto Sans Devanagari, DM Sans numbers, Lora wordmark, #FFF9EF paper #772343 berry #FFC363 gold. Mobile 390x844. Use real distinct editable screens, no presentation board. Preserve previous screens and name each new artboard by its code. Create ONLY M10 Activity and delegates. Read-only revision history, date and actor. Manage named backup editor, role and expiry with reauth. Disputed authority freezes publishing. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W01",
+    "title": "Staff sign-in",
+    "detail": "Separate staff sign-in with work email, second factor and role guard. Access denied path. Success → W02.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W01 Staff sign-in. Separate staff sign-in with work email, second factor and role guard. Access denied path. Success → W02. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W02",
+    "title": "Operations overview",
+    "detail": "Sidebar and actionable queues. Pending claims → W03, flagged notices → W05, duplicate temples → W06, roles → W07, audit → W08, metrics → W09. Example data only.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W02 Operations overview. Sidebar and actionable queues. Pending claims → W03, flagged notices → W05, duplicate temples → W06, roles → W07, audit → W08, metrics → W09. Example data only. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W03",
+    "title": "Verification queue",
+    "detail": "District, trust, received date, owner, aging and status filters. Table click opens W04. PII masked.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W03 Verification queue. District, trust, received date, owner, aging and status filters. Table click opens W04. PII masked. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W04",
+    "title": "Temple claim review",
+    "detail": "Compare existing record, authorization scope, independent callback, field reference, named backup and recheck date. Approve with audit → M02, request changes or freeze disputed authority.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W04 Temple claim review. Compare existing record, authorization scope, independent callback, field reference, named backup and recheck date. Approve with audit → M02, request changes or freeze disputed authority. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W05",
+    "title": "Trust and safety",
+    "detail": "Report queue and split detail. Current vs reported public notice, evidence, severity, request correction, freeze or restore with reason and audit. No guest data.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W05 Trust and safety. Report queue and split detail. Current vs reported public notice, evidence, severity, request correction, freeze or restore with reason and audit. No guest data. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W06",
+    "title": "Duplicate resolution",
+    "detail": "Side-by-side places, names, district, landmark, approvers. Choose canonical ID, inspect old links and followers, second reviewer before merge.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W06 Duplicate resolution. Side-by-side places, names, district, landmark, approvers. Choose canonical ID, inspect old links and followers, second reviewer before merge. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W07",
+    "title": "Staff permissions",
+    "detail": "Role and temple scope matrix. Invite, deactivate, expiry and reauth. Show permission denied. Prevent last owner removal.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W07 Staff permissions. Role and temple scope matrix. Invite, deactivate, expiry and reauth. Show permission denied. Prevent last owner removal. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W08",
+    "title": "Audit log",
+    "detail": "Search by event ID, actor, date. Immutable before-and-after drawer and action reason. No raw proof or private contacts. Filtered export permission.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W08 Audit log. Search by event ID, actor, date. Immutable before-and-after drawer and action reason. No raw proof or private contacts. Filtered export permission. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  },
+  {
+    "code": "W09",
+    "title": "Pilot outcomes",
+    "detail": "District and cohort filter, eligible event coverage, correction latency, 28-day repeat households, awareness gain and sample denominators. Suppress small groups. Clearly mark illustrative data.",
+    "prompt": "Design a 1440x1024 desktop web admin page for HinduGhar trust and operations staff, restrained berry #772343 sidebar, marigold active accent, warm paper #FFF9EF canvas, DM Sans, Noto Sans Devanagari for Hindi content. Desktop density, role visibility, clear keyboard focus, timestamp in IST. Create ONLY W09 Pilot outcomes. District and cohort filter, eligible event coverage, correction latency, 28-day repeat households, awareness gain and sample denominators. Suppress small groups. Clearly mark illustrative data. Use sample data, no real contact information. Route IDs are artboard names only, never show them inside app UI. Design the actual working layout with specific copy and controls. Reuse existing components. Keep previous frames and wire corresponding existing triggers when possible."
+  }
+]

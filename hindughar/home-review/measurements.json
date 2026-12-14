@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "width": 390,
+    "viewportHeight": 844,
+    "targets": 44,
+    "overflow": false,
+    "visibleRows": 1
+  },
+  "checks": [
+    {
+      "width": 320,
+      "viewportHeight": 640,
+      "targets": 48,
+      "overflow": false,
+      "visibleRows": 0
+    },
+    {
+      "width": 360,
+      "viewportHeight": 800,
+      "targets": 48,
+      "overflow": false,
+      "visibleRows": 1
+    },
+    {
+      "width": 390,
+      "viewportHeight": 844,
+      "targets": 48,
+      "overflow": false,
+      "visibleRows": 2
+    },
+    {
+      "width": 430,
+      "viewportHeight": 932,
+      "targets": 48,
+      "overflow": false,
+      "visibleRows": 3
+    },
+    {
+      "width": 1360,
+      "viewportHeight": 910,
+      "targets": 48,
+      "overflow": false,
+      "visibleRows": 2
+    }
+  ]
+}

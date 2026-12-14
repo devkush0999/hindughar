@@ -1,0 +1,77 @@
+tablename,indexname,indexdef
+accounts,accounts_phone_key_key,CREATE UNIQUE INDEX accounts_phone_key_key ON hg.accounts USING btree (phone_key)
+accounts,accounts_pkey,CREATE UNIQUE INDEX accounts_pkey ON hg.accounts USING btree (id)
+aliases,alias_prefix,"CREATE INDEX alias_prefix ON hg.aliases USING btree (normalized text_pattern_ops, temple_id)"
+aliases,aliases_pkey,"CREATE UNIQUE INDEX aliases_pkey ON hg.aliases USING btree (temple_id, normalized)"
+assignments,actor_scope,"CREATE INDEX actor_scope ON hg.assignments USING btree (account_id, temple_id)"
+assignments,assignment_current,"CREATE UNIQUE INDEX assignment_current ON hg.assignments USING btree (temple_id, account_id, role) WHERE (revoked_at IS NULL)"
+assignments,assignments_pkey,CREATE UNIQUE INDEX assignments_pkey ON hg.assignments USING btree (id)
+audit,audit_pkey,CREATE UNIQUE INDEX audit_pkey ON hg.audit USING btree (id)
+audit,audit_subject,"CREATE INDEX audit_subject ON hg.audit USING btree (subject_ref, recorded_at DESC)"
+cases,case_queue,"CREATE INDEX case_queue ON hg.cases USING btree (district_id, state, created_at)"
+cases,cases_pkey,CREATE UNIQUE INDEX cases_pkey ON hg.cases USING btree (id)
+challenges,challenge_open,"CREATE UNIQUE INDEX challenge_open ON hg.challenges USING btree (phone_key, purpose) WHERE (closed_at IS NULL)"
+challenges,challenge_rate,"CREATE INDEX challenge_rate ON hg.challenges USING btree (phone_key, sent_at DESC)"
+challenges,challenges_pkey,CREATE UNIQUE INDEX challenges_pkey ON hg.challenges USING btree (id)
+claims,claim_queue,"CREATE INDEX claim_queue ON hg.claims USING btree (status, temple_id)"
+claims,claims_id_temple_id_key,"CREATE UNIQUE INDEX claims_id_temple_id_key ON hg.claims USING btree (id, temple_id)"
+claims,claims_pkey,CREATE UNIQUE INDEX claims_pkey ON hg.claims USING btree (id)
+deliveries,deliveries_installation_id_kind_occurrence_id_version_sched_key,"CREATE UNIQUE INDEX deliveries_installation_id_kind_occurrence_id_version_sched_key ON hg.deliveries USING btree (installation_id, kind, occurrence_id, version, schedule_generation, digest_day) NULLS NOT DISTINCT"
+deliveries,deliveries_pkey,CREATE UNIQUE INDEX deliveries_pkey ON hg.deliveries USING btree (id)
+deliveries,delivery_ready,"CREATE INDEX delivery_ready ON hg.deliveries USING btree (due_at, id) WHERE (state = 'ready'::text)"
+deliveries,delivery_recovery,CREATE INDEX delivery_recovery ON hg.deliveries USING btree (lease_until) WHERE (state = 'leased'::text)
+deliveries,inbox,"CREATE INDEX inbox ON hg.deliveries USING btree (installation_id, due_at DESC)"
+delivery_attempts,delivery_attempts_pkey,"CREATE UNIQUE INDEX delivery_attempts_pkey ON hg.delivery_attempts USING btree (delivery_id, attempt)"
+districts,districts_pkey,CREATE UNIQUE INDEX districts_pkey ON hg.districts USING btree (id)
+districts,districts_slug_key,CREATE UNIQUE INDEX districts_slug_key ON hg.districts USING btree (slug)
+drafts,drafts_pkey,CREATE UNIQUE INDEX drafts_pkey ON hg.drafts USING btree (id)
+follows,follow_fanout,"CREATE INDEX follow_fanout ON hg.follows USING btree (temple_id, installation_id) WHERE (mode <> 'silent'::text)"
+follows,follows_pkey,"CREATE UNIQUE INDEX follows_pkey ON hg.follows USING btree (installation_id, temple_id)"
+guests,guest_account,CREATE INDEX guest_account ON hg.guests USING btree (account_id)
+guests,guests_pkey,"CREATE UNIQUE INDEX guests_pkey ON hg.guests USING btree (invite_id, generation, account_id)"
+installations,installations_endpoint_key_key,CREATE UNIQUE INDEX installations_endpoint_key_key ON hg.installations USING btree (endpoint_key)
+installations,installations_pkey,CREATE UNIQUE INDEX installations_pkey ON hg.installations USING btree (id)
+installations,installations_secret_digest_key,CREATE UNIQUE INDEX installations_secret_digest_key ON hg.installations USING btree (secret_digest)
+invitations,host_invites,CREATE INDEX host_invites ON hg.invitations USING btree (host_id)
+invitations,invitations_pkey,CREATE UNIQUE INDEX invitations_pkey ON hg.invitations USING btree (id)
+invite_versions,invite_expiry,CREATE INDEX invite_expiry ON hg.invite_versions USING btree (expires_at) WHERE (closed_at IS NULL)
+invite_versions,invite_versions_link_digest_key,CREATE UNIQUE INDEX invite_versions_link_digest_key ON hg.invite_versions USING btree (link_digest)
+invite_versions,invite_versions_occurrence_id_key,CREATE UNIQUE INDEX invite_versions_occurrence_id_key ON hg.invite_versions USING btree (occurrence_id)
+invite_versions,invite_versions_pkey,"CREATE UNIQUE INDEX invite_versions_pkey ON hg.invite_versions USING btree (invite_id, generation)"
+invite_versions,invite_versions_space_id_tstzrange_excl,"CREATE INDEX invite_versions_space_id_tstzrange_excl ON hg.invite_versions USING gist (space_id, tstzrange(starts_at, ends_at, '[)'::text)) WHERE (state = ANY (ARRAY['confirmed'::text, 'live'::text]))"
+invite_versions,one_open_invite,CREATE UNIQUE INDEX one_open_invite ON hg.invite_versions USING btree (invite_id) WHERE (closed_at IS NULL)
+localities,localities_district_id_id_key,"CREATE UNIQUE INDEX localities_district_id_id_key ON hg.localities USING btree (district_id, id)"
+localities,localities_pkey,CREATE UNIQUE INDEX localities_pkey ON hg.localities USING btree (id)
+media,media_object_key_key,CREATE UNIQUE INDEX media_object_key_key ON hg.media USING btree (object_key)
+media,media_pkey,CREATE UNIQUE INDEX media_pkey ON hg.media USING btree (id)
+observations,observations_pkey,"CREATE UNIQUE INDEX observations_pkey ON hg.observations USING btree (household_key, occurrence_ref, phase)"
+occurrences,occurrence_temple,"CREATE INDEX occurrence_temple ON hg.occurrences USING btree (temple_id, id)"
+occurrences,occurrences_draft_id_key,CREATE UNIQUE INDEX occurrences_draft_id_key ON hg.occurrences USING btree (draft_id)
+occurrences,occurrences_id_temple_id_key,"CREATE UNIQUE INDEX occurrences_id_temple_id_key ON hg.occurrences USING btree (id, temple_id)"
+occurrences,occurrences_pkey,CREATE UNIQUE INDEX occurrences_pkey ON hg.occurrences USING btree (id)
+occurrences,occurrences_public_id_key,CREATE UNIQUE INDEX occurrences_public_id_key ON hg.occurrences USING btree (public_id)
+outbox,change_ready,"CREATE INDEX change_ready ON hg.outbox USING btree (available_at, id) WHERE ((finished_at IS NULL) AND (failed_at IS NULL))"
+outbox,outbox_occurrence_id_version_key,"CREATE UNIQUE INDEX outbox_occurrence_id_version_key ON hg.outbox USING btree (occurrence_id, version)"
+outbox,outbox_pkey,CREATE UNIQUE INDEX outbox_pkey ON hg.outbox USING btree (id)
+panel,panel_pkey,CREATE UNIQUE INDEX panel_pkey ON hg.panel USING btree (household_key)
+receipts,receipt_cleanup,CREATE INDEX receipt_cleanup ON hg.receipts USING btree (expires_at)
+receipts,receipts_pkey,"CREATE UNIQUE INDEX receipts_pkey ON hg.receipts USING btree (principal_key, scope_key, action, request_key)"
+revisions,revision_calendar,"CREATE INDEX revision_calendar ON hg.revisions USING btree (local_day, starts_at, occurrence_id)"
+revisions,revision_future,"CREATE INDEX revision_future ON hg.revisions USING btree (starts_at, occurrence_id) WHERE ((starts_at IS NOT NULL) AND (state <> 'cancelled'::text))"
+revisions,revisions_pkey,"CREATE UNIQUE INDEX revisions_pkey ON hg.revisions USING btree (occurrence_id, version)"
+saves,reminder_due,CREATE INDEX reminder_due ON hg.saves USING btree (trigger_at) WHERE (trigger_at IS NOT NULL)
+saves,save_fanout,"CREATE INDEX save_fanout ON hg.saves USING btree (occurrence_id, installation_id) WHERE (lead_hours IS NOT NULL)"
+saves,saves_pkey,"CREATE UNIQUE INDEX saves_pkey ON hg.saves USING btree (installation_id, occurrence_id)"
+sessions,session_account,CREATE INDEX session_account ON hg.sessions USING btree (account_id) WHERE (revoked_at IS NULL)
+sessions,session_staff,CREATE INDEX session_staff ON hg.sessions USING btree (staff_id) WHERE (revoked_at IS NULL)
+sessions,sessions_pkey,CREATE UNIQUE INDEX sessions_pkey ON hg.sessions USING btree (id)
+sessions,sessions_secret_digest_key,CREATE UNIQUE INDEX sessions_secret_digest_key ON hg.sessions USING btree (secret_digest)
+spaces,spaces_pkey,CREATE UNIQUE INDEX spaces_pkey ON hg.spaces USING btree (id)
+spaces,spaces_temple_id_name_key,"CREATE UNIQUE INDEX spaces_temple_id_name_key ON hg.spaces USING btree (temple_id, name)"
+staff,staff_pkey,CREATE UNIQUE INDEX staff_pkey ON hg.staff USING btree (id)
+staff,staff_subject_key,CREATE UNIQUE INDEX staff_subject_key ON hg.staff USING btree (subject)
+staff_scopes,staff_current,"CREATE UNIQUE INDEX staff_current ON hg.staff_scopes USING btree (staff_id, district_id, role) WHERE (revoked_at IS NULL)"
+staff_scopes,staff_scopes_pkey,CREATE UNIQUE INDEX staff_scopes_pkey ON hg.staff_scopes USING btree (id)
+temples,temple_scope,"CREATE INDEX temple_scope ON hg.temples USING btree (district_id, locality_id, status)"
+temples,temples_pkey,CREATE UNIQUE INDEX temples_pkey ON hg.temples USING btree (id)
+weekly_metrics,weekly_metrics_pkey,"CREATE UNIQUE INDEX weekly_metrics_pkey ON hg.weekly_metrics USING btree (temple_id, week_start)"

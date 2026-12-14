@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HinduGhar · Home review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 5vw 50px;background:#fff9ef;color:#291b26;font:16px/1.55 system-ui;max-width:1190px}
+header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:0 0 16px;border-bottom:1px solid #e7d7c5}strong{font:700 24px Georgia;color:#772343}
+h1{font:500 clamp(30px,4vw,46px)/1.2 Georgia;margin:23px 0 12px}p{max-width:75ch;margin:10px 0 16px}button,a{display:inline-block;color:#772343;font:600 14px system-ui;background:none;border:none;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}button,a.cta{background:white;padding:12px 15px;border-radius:12px;border:1px solid #e8d6c4}button[aria-pressed=true],a.cta{background:#772343;color:white}main{display:grid;grid-template-columns:1fr 1fr minmax(230px,0.88fr);gap:28px;align-items:start;margin:24px 0 0}figure{margin:0;min-width:0}img{display:block;width:100%;border-radius:18px;border:1px solid #e3cfc1;background:white}figcaption{margin-bottom:8px;font-weight:700}aside{padding:20px 22px;border:1px solid #e8d6c4;border-radius:18px;background:white}h2{font-size:19px;margin:0 0 8px}small{color:#6e5a61}ul{padding-left:18px}li{margin:12px 0}aside a{margin-bottom:12px}#detail{font-size:15px}#tag{font-weight:700;color:#0d6055}
+@media(max-width:820px){main{grid-template-columns:1fr 1fr;gap:14px}aside{grid-column:1/-1}figcaption{font-size:13px}header{gap:5px}nav{gap:6px}button{padding:12px 10px;font-size:13px}body{padding:16px}}
+</style><header><strong>HinduGhar</strong><section><a href="https://stitch.google.com/projects/479958506897357498">Stitch ↗</a><a class="cta" href="baseline.html#H01">Open approved Home →</a></section></header>
+<h1>Can you spot the new time?</h1><p>Picture a family member opening this from another city. Check the date, the latest time and who confirmed it. Then try the cancelled version.</p>
+<nav aria-label="Compare designs"><button>Stitch designs</button><button>Local before &amp; after</button><button>Cancelled &amp; single</button></nav>
+<main><figure><figcaption></figcaption><a><img></a></figure><figure><figcaption></figcaption><a><img></a></figure>
+<aside aria-live="polite"><small id="tag"></small><h2 id="title"></h2><p id="detail"></p><hr><h2>Review checklist</h2><ul><li>Read the new time without opening the event.</li><li>Find the old time and committee update.</li><li>Open the notice, then return to the same position.</li></ul><a href="review.md">Findings and test notes ↗</a><br><small>Fictional programme · 15 Jan 2027 demo clock. Select a preview to enlarge.</small></aside></main>
+<script>
+const views=[
+[['stitch-a','A · H01 approved'],['stitch-b','B · H01B review'],'Design decision','Original H01 approved','Use H01 for the Home design and its existing navigation. H01B is retained for comparison. Review cancellation handling separately.'],
+[['before','A · Original prototype'],['after','B · Revised prototype'],'Measured in local Chrome','Two complete rows','At 390 × 844, the revised prototype shows two complete upcoming rows instead of one. Minimum Home button size grew from 44 to 48 CSS px. The local illustration differs from Stitch.'],
+[['cancelled','Cancelled event'],['single','One local event'],'Local prototype','Protect the next visit','A separate notice explains the cancellation. The next active event takes the main card. When a locality has one event, visitors can expand the search area.']]
+const buttons=[...document.querySelectorAll('nav button')],images=[...document.querySelectorAll('figure')];
+function show(k){const v=views[k];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));images.forEach((f,i)=>{const [file,label]=v[i];f.querySelector('figcaption').textContent=label;f.querySelector('img').alt=label;f.querySelector('a').href=f.querySelector('img').src=file+'.png'});['tag','title','detail'].forEach((id,i)=>document.getElementById(id).textContent=v[i+2])}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></html>

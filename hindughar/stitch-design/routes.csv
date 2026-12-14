@@ -1,0 +1,60 @@
+﻿Code,Area,Screen,Interaction,Linked screens,Stitch status
+H01,Home,Home,"Drawer icon → D01, pin → L01, search → S01, bell → N01, card → E01, सभी देखें → C01, tabs → V01 P01","D01, L01, S01, N01, E01, C01, V01, P01",Generated
+E01,Home,Event details,"Reminder → E02, share → E05, report → E06, venue → T01, cancellation → E08","E02, E05, E06, T01, E08",Generated
+E02,Home,Choose a reminder,"Present a real white rounded bottom sheet over E01, back scrim and close icon. याद दिलाएँ. भजन संध्या · 16 जनवरी, शाम 5 बजे. Three full width radio rows with notification date/time IST. Select 1 घंटा पहले, 16 Jan 4 pm → E03. 1 दिन पहले is 15 Jan 5 pm. 2 दिन पहले disabled क्योंकि समय बीत गया. Save requests permission, denial → E04.","E01, E03, E04",Generated
+E03,Home,Reminder active,"E01 with an inline teal check and 16 जनवरी, शाम 4 बजे याद दिलाएँगे. Change → E02, remove via confirmation → E01. मेरी सूची → V01.","E01, E02, E01, V01",Generated
+E04,Home,Notification permission off,"Sheet सूचना बंद है, list save is still possible. Open device settings, return rechecks permission → E03. List-only action → V01 with a crossed bell.","E03, V01",Generated
+E05,Home,Share event,"E01 sheet परिवार को भेजें. Show artwork and date card with revised time and hindughar.com/e/A100, latest-time note. Copy link with copied feedback and system share. Close → E01.","E01, E01",Generated
+E06,Home,Report a correction,"Under E01 use गलती बताएँ. Options समय, जगह, अन्य. Explain privately, 180 characters, no phone. Required inline error and submit → E07.","E01, E07",Generated
+E07,Home,Correction received,"Request HG27, जाँच बाकी है. Show unchanged event time until committee approves. Done → E01.",E01,Generated
+E08,Home,Cancelled event,"Reuse E01 with कार्यक्रम रद्द हुआ, reason and committee timestamp. Prior time muted, alert stopped. Share updated notice → E05 or see next programme → T01.","E01, E05, T01",Generated
+T01,Home,Temple profile,"From E01 tap venue. श्री आनंद मंदिर · सरयू घाट, अयोध्या. Art, landmark, follow button → T02, next programme → E01, daily aarti with last checked date, contact correction → E06.","E01, T02, E01, E06",Generated
+T02,Home,Temple alert settings,"Follow sheet with three mutually exclusive modes. सिर्फ बदलाव, शुक्रवार का सारांश और बदलाव, बिना सूचना. Save → T03 or back → T01.","T03, T01",Generated
+T03,Home,Following temple,T01 with green following state. Manage → T02. Confirm unfollow keeping individual scheduled reminders → T01.,"T01, T02, T01",Generated
+L01,Home,District selection,"Current city pin opens searchable state and district sheet. अयोध्या, उत्तर प्रदेश selected. Continue → L02. Do not demand GPS.",L02,Generated
+L02,Home,Local scope,"Choose all Ayodhya or सरयू घाट, पुराना चौक, फूल बाग. Apply → H01 preserving follows. Local link opens this scoped feed.",H01,Generated
+S01,Home,Find a temple,"Focused input, keyboard area, श्री आनंद and Roman aliases, recent terms with remove. Show two same-name temples with distinct area and art → T01. No result → S02.","T01, S02",Generated
+S02,Home,Suggest missing temple,"No results, try spelling or add name and village, submit for manual review → S03. Do not auto-publish.",S03,Generated
+S03,Home,Suggestion receipt,"Show pending reference, what gets reviewed, return → S01.",S01,Generated
+N01,Home,Updates,"Unread change, cancelled and invite request with generic preview, timestamp, tap → E01 E08 G01. Settings → P02.","E01, E08, G01, P02",Generated
+D01,Home,Drawer,"Overlay H01 from left with avatar or guest sign-in → A01, language → D02, host tools → F01, authorized committee workspace → M01, help → D03. Footer HinduGhar.com. Dismiss scrim.","H01, A01, D02, F01, M01, D03",Generated
+D02,Home,Language,Hindi and English sample notice in two radio rows. Apply immediately and restore previous route without losing input.,,Generated
+D03,Home,Help and support,"FAQ about event confirmation, no fees and invite control. Contact form private report → E07. Back → D01.","E07, D01",Generated
+C01,Tabs & login,Programme calendar,"Second tab कार्यक्रम active. Week strip Jan 15 to 21, day groups, changed time and cancelled state. Row → E01. Filter → C02.","E01, C02",Generated
+C02,Tabs & login,Calendar filters,"Sheet with multi-select temple, आरती भजन मेला categories. Apply and clear results → C01. Empty offers reset.",C01,Generated
+V01,Tabs & login,My saved list,Third tab मेरी सूची active. Reminders sorted by trigger and followed temples. Tap → E03 T03. Empty → S01.,"E03, T03, S01",Generated
+P01,Tabs & login,Profile,"Fourth tab प्रोफ़ाइल active. Guest prompt → A01, signed-in user notifications → P02, account → P03, host → F01, language → D02.","A01, P02, P03, F01, D02",Generated
+P02,Tabs & login,Notification settings,"Device status, weekly digest options, per-temple manage → T02, muted summary. No unrelated marketing opt-in.",T02,Generated
+P03,Tabs & login,Account and privacy,"Show masked account, sign out confirmation, request data removal with reauthentication → A02. Back → P01.","A02, P01",Generated
+A01,Tabs & login,Phone entry,"Sign-in from protected action with reason. +91 mobile input, inline validation, privacy link → P03, code → A02. Back preserves public browsing.","P03, A02",Generated
+A02,Tabs & login,Verify mobile,"6 digit OTP autofill, wrong code, resend timer and edit number. Verified restores exact pending action. Never print real code.",,Generated
+F01,Family,Family programmes,"Host workspace gated by A01, upcoming, pending, past cards, create invitation → F02. Existing pending → F05.","A01, F02, F05",Generated
+F02,Family,Request a venue check,"Step 1 of 3. Select temple and locality, title, date, time IST, private booking reference. Explicitly book offline first. Validate missing time and reference. Next → F03.",F03,Generated
+F03,Family,Audience,"Step 2. Four full-width radio cards. Approved guests by default, anyone with link, public after approval or venue-only. Explain forwarded links. Continue → F04.",F04,Generated
+F04,Family,Invitation preview,"Step 3. Marigold toran, elegant Hindi invite, time and landmark, audience preview. Explicit public consent when public. No booking data. Submit → F05.",F05,Generated
+F05,Family,Awaiting committee,"Status timeline, reference and pending venue check. Sharing disabled. Correction requested → F02. Approved → F06. Venue-only closes without card.","F02, F06",Generated
+F06,Family,Invitation manager,"Approved venue and time badge. Copy link, guest approvals → F07, revoke → F08. Separate accepted, declined and waiting counts visible only to host.","F07, F08",Generated
+F07,Family,Guest requests,"Verified requester display name and masked contact, approve → G02, deny → G01. Private guest list, revoke individual. Back → F06.","G02, G01, F06",Generated
+F08,Family,Revoke link,"Warning saved screenshots persist. Rotate or revoke with separate confirmation. Old link → G03, return to F06.","G03, F06",Generated
+G01,Family,Private invitation gate,"Neutral closed envelope only. Hide venue, family, date, photo and event title. Verify via A01, request access, pending and denied. Grant → G02.","A01, G02",Generated
+G02,Family,Guest invitation,"Approved guest sees toran card with place, time and RSVP yes/no. Confirmation, edit response, calendar. Do not show other guests.",,Generated
+G03,Family,Expired access,No private detail. Invitation unavailable. Dismiss to public H01.,H01,Generated
+M01,Samiti,Committee authorization,"Authorized representative application. Scope, trust name, masked phone, proof reference, backup contact. Independent callback status. Verified → M02.",M02,Generated
+M02,Samiti,Committee desk,"Scoped temple switcher. Today’s programme, pending venue checks → M03, drafts → M04, approved notices → M06, reports → M09. Audit → M10.","M03, M04, M06, M09, M10",Generated
+M03,Samiti,Venue verification,"Only date, time, location, booking reference for private asks. Check register, conflicting slot banner, return with reason → F02 or confirm venue → F06.","F02, F06",Generated
+M04,Samiti,Draft notice,"Title, location, occurrence, date, IST, unknown time, recurrence, visibility, optional permissioned media. Save draft or review → M05.",M05,Generated
+M05,Samiti,Publisher review,"Hindi public preview, approval scope and timestamp, confirmation checkbox. Authorized publish → M06. Conflict reloads latest draft. Unknown time holds reminders.",M06,Generated
+M06,Samiti,Published notice,"Live public preview and stable link, QR with printed generation date, edit occurrence → M07, cancel → M08, history → M10.","M07, M08, M10",Generated
+M07,Samiti,Time correction,"Select occurrence, compare current 6 pm and new 5 pm, change reason, audience summary. Confirm one correction, replace stale reminders, return M06.",M06,Generated
+M08,Samiti,Cancel programme,"Reason required. Preview affected date, stop reminders, preserve shared link. Confirm → E08. Back without changes.",E08,Generated
+M09,Samiti,Correction inbox,"Filter unresolved reports, inspect claim and current notice, correct → M07, dismiss with reason or escalate to staff → W05.","M07, W05",Generated
+M10,Samiti,Activity and delegates,"Read-only revision history, date and actor. Manage named backup editor, role and expiry with reauth. Disputed authority freezes publishing.",,Generated
+W01,Admin,Staff sign-in,"Separate staff sign-in with work email, second factor and role guard. Access denied path. Success → W02.",W02,Generated
+W02,Admin,Operations overview,"Sidebar and actionable queues. Pending claims → W03, flagged notices → W05, duplicate temples → W06, roles → W07, audit → W08, metrics → W09. Example data only.","W03, W05, W06, W07, W08, W09",Generated
+W03,Admin,Verification queue,"District, trust, received date, owner, aging and status filters. Table click opens W04. PII masked.",W04,Generated
+W04,Admin,Temple claim review,"Compare existing record, authorization scope, independent callback, field reference, named backup and recheck date. Approve with audit → M02, request changes or freeze disputed authority.",M02,Generated
+W05,Admin,Trust and safety,"Report queue and split detail. Current vs reported public notice, evidence, severity, request correction, freeze or restore with reason and audit. No guest data.",,Generated
+W06,Admin,Duplicate resolution,"Side-by-side places, names, district, landmark, approvers. Choose canonical ID, inspect old links and followers, second reviewer before merge.",,Generated
+W07,Admin,Staff permissions,"Role and temple scope matrix. Invite, deactivate, expiry and reauth. Show permission denied. Prevent last owner removal.",,Generated
+W08,Admin,Audit log,"Search by event ID, actor, date. Immutable before-and-after drawer and action reason. No raw proof or private contacts. Filtered export permission.",,Generated
+W09,Admin,Pilot outcomes,"District and cohort filter, eligible event coverage, correction latency, 28-day repeat households, awareness gain and sample denominators. Suppress small groups. Clearly mark illustrative data.",,Generated

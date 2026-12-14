@@ -1,0 +1,25 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true})
+try{
+const p=await b.newPage({viewport:{width:390,height:844}})
+p.setDefaultTimeout(2300)
+await p.goto(new URL('Local.html',import.meta.url).href)
+const tap=t=>p.getByText(t,{exact:true}).first().click()
+await tap("EN")
+await p.locator(".body>.text").first().click()
+await p.locator(".body .row").first().click()
+await tap("Phool Bagh")
+await tap("Apply")
+assert((await p.locator(".hero").innerText()).includes("Phool Bagh"))
+await p.locator(".search").click()
+await p.locator('input').fill('anand')
+assert.equal(await p.locator('.thumb').count(),2)
+await p.locator('input').fill('New name')
+await p.locator('.body .row').last().click()
+await p.locator('input').first().fill('Sample Mandir')
+await p.locator('input').last().fill('Test Area')
+await tap('Submit for review')
+await tap('Return to search')
+console.log('Local passed')
+}finally{await b.close()}

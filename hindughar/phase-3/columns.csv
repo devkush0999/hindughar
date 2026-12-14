@@ -1,0 +1,222 @@
+relation,pos,col,datatype,presence,initial,keys
+accounts,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+accounts,2,phone_key,hg.digest32,optional,,UNIQUE (phone_key)
+accounts,3,phone_cipher,bytea,optional,,
+accounts,4,state,text,required,'active'::text,
+accounts,5,created_at,timestamp with time zone,required,now(),
+aliases,1,temple_id,uuid,required,,"PRIMARY KEY (temple_id, normalized) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+aliases,2,normalized,hg.label,required,,"PRIMARY KEY (temple_id, normalized)"
+assignments,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+assignments,2,account_id,uuid,required,,FOREIGN KEY (account_id) REFERENCES hg.accounts(id)
+assignments,3,temple_id,uuid,required,,"FOREIGN KEY (claim_id, temple_id) REFERENCES hg.claims(id, temple_id) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+assignments,4,claim_id,uuid,required,,"FOREIGN KEY (claim_id, temple_id) REFERENCES hg.claims(id, temple_id)"
+assignments,5,role,text,required,,
+assignments,6,accepted_at,timestamp with time zone,optional,,
+assignments,7,expires_at,timestamp with time zone,required,,
+assignments,8,revoked_at,timestamp with time zone,optional,,
+audit,1,id,bigint,required,identity,PRIMARY KEY (id)
+audit,2,actor_ref,uuid,required,,
+audit,3,scope_ref,uuid,required,,
+audit,4,action,hg.label,required,,
+audit,5,subject_ref,uuid,required,,
+audit,6,reason_code,hg.label,required,,
+audit,7,safe_diff,jsonb,optional,,
+audit,8,recorded_at,timestamp with time zone,required,clock_timestamp(),
+cases,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+cases,2,district_id,uuid,optional,,FOREIGN KEY (district_id) REFERENCES hg.districts(id)
+cases,3,kind,text,required,,
+cases,4,subject_ref,uuid,optional,,
+cases,5,observed_version,integer,optional,,
+cases,6,details_cipher,bytea,optional,,
+cases,7,applicant,uuid,optional,,FOREIGN KEY (applicant) REFERENCES hg.accounts(id)
+cases,8,owner_id,uuid,optional,,FOREIGN KEY (owner_id) REFERENCES hg.staff(id)
+cases,9,second_reviewer,uuid,optional,,FOREIGN KEY (second_reviewer) REFERENCES hg.staff(id)
+cases,10,resolution,hg.label,optional,,
+cases,11,state,text,required,'received'::text,
+cases,12,created_at,timestamp with time zone,required,now(),
+challenges,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+challenges,2,phone_key,hg.digest32,required,,
+challenges,3,purpose,hg.label,required,,
+challenges,4,verifier,hg.digest32,required,,
+challenges,5,sent_at,timestamp with time zone,required,now(),
+challenges,6,expires_at,timestamp with time zone,required,,
+challenges,7,failures,smallint,required,0,
+challenges,8,closed_at,timestamp with time zone,optional,,
+claims,1,id,uuid,required,gen_random_uuid(),"UNIQUE (id, temple_id) / PRIMARY KEY (id)"
+claims,2,temple_id,uuid,required,,"UNIQUE (id, temple_id) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+claims,3,applicant,uuid,required,,FOREIGN KEY (applicant) REFERENCES hg.accounts(id)
+claims,4,backup,uuid,required,,FOREIGN KEY (backup) REFERENCES hg.accounts(id)
+claims,5,trust_name,hg.label,required,,
+claims,6,proof_ref,hg.label,required,,
+claims,7,status,text,required,'pending'::text,
+claims,8,reviewer,uuid,optional,,FOREIGN KEY (reviewer) REFERENCES hg.staff(id)
+claims,9,callback_at,timestamp with time zone,optional,,
+claims,10,recheck_at,timestamp with time zone,optional,,
+claims,11,reason,hg.label,optional,,
+deliveries,1,id,bigint,required,identity,PRIMARY KEY (id)
+deliveries,2,installation_id,uuid,required,,"FOREIGN KEY (installation_id) REFERENCES hg.installations(id) / UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day)"
+deliveries,3,kind,text,required,,"UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day)"
+deliveries,4,occurrence_id,uuid,optional,,"UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day) / FOREIGN KEY (occurrence_id, version) REFERENCES hg.revisions(occurrence_id, version) MATCH FULL"
+deliveries,5,version,integer,optional,,"UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day) / FOREIGN KEY (occurrence_id, version) REFERENCES hg.revisions(occurrence_id, version) MATCH FULL"
+deliveries,6,schedule_generation,uuid,optional,,"UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day)"
+deliveries,7,digest_day,date,optional,,"UNIQUE NULLS NOT DISTINCT (installation_id, kind, occurrence_id, version, schedule_generation, digest_day)"
+deliveries,8,due_at,timestamp with time zone,required,,
+deliveries,9,expires_at,timestamp with time zone,required,,
+deliveries,10,state,text,required,'ready'::text,
+deliveries,11,lease_token,uuid,optional,,
+deliveries,12,lease_until,timestamp with time zone,optional,,
+deliveries,13,attempts,integer,required,0,
+deliveries,14,read_at,timestamp with time zone,optional,,
+delivery_attempts,1,delivery_id,bigint,required,,"FOREIGN KEY (delivery_id) REFERENCES hg.deliveries(id) / PRIMARY KEY (delivery_id, attempt)"
+delivery_attempts,2,attempt,integer,required,,"PRIMARY KEY (delivery_id, attempt)"
+delivery_attempts,3,result_code,hg.label,required,,
+delivery_attempts,4,attempted_at,timestamp with time zone,required,now(),
+districts,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+districts,2,slug,hg.label,required,,UNIQUE (slug)
+districts,3,state_name,hg.label,required,,
+districts,4,name,hg.label,required,,
+drafts,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+drafts,2,temple_id,uuid,required,,FOREIGN KEY (temple_id) REFERENCES hg.temples(id)
+drafts,3,author,uuid,required,,FOREIGN KEY (author) REFERENCES hg.accounts(id)
+drafts,4,version,integer,required,1,
+drafts,5,body,jsonb,required,,
+drafts,6,updated_at,timestamp with time zone,required,now(),
+follows,1,installation_id,uuid,required,,"FOREIGN KEY (installation_id) REFERENCES hg.installations(id) / PRIMARY KEY (installation_id, temple_id)"
+follows,2,temple_id,uuid,required,,"PRIMARY KEY (installation_id, temple_id) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+follows,3,mode,text,required,,
+follows,4,effective_at,timestamp with time zone,required,now(),
+guests,1,invite_id,uuid,required,,"FOREIGN KEY (invite_id, generation) REFERENCES hg.invite_versions(invite_id, generation) / PRIMARY KEY (invite_id, generation, account_id)"
+guests,2,generation,integer,required,,"FOREIGN KEY (invite_id, generation) REFERENCES hg.invite_versions(invite_id, generation) / PRIMARY KEY (invite_id, generation, account_id)"
+guests,3,account_id,uuid,required,,"FOREIGN KEY (account_id) REFERENCES hg.accounts(id) / PRIMARY KEY (invite_id, generation, account_id)"
+guests,4,name_cipher,bytea,optional,,
+guests,5,decision,text,required,'pending'::text,
+guests,6,reply,boolean,optional,,
+guests,7,decided_at,timestamp with time zone,optional,,
+guests,8,replied_at,timestamp with time zone,optional,,
+installations,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+installations,2,secret_digest,hg.digest32,required,,UNIQUE (secret_digest)
+installations,3,endpoint_cipher,bytea,optional,,
+installations,4,endpoint_key,hg.digest32,optional,,UNIQUE (endpoint_key)
+installations,5,muted,boolean,required,false,
+installations,6,disabled_at,timestamp with time zone,optional,,
+invitations,1,id,uuid,required,gen_random_uuid(),"FOREIGN KEY (id, generation) REFERENCES hg.invite_versions(invite_id, generation) DEFERRABLE INITIALLY DEFERRED / PRIMARY KEY (id)"
+invitations,2,host_id,uuid,required,,FOREIGN KEY (host_id) REFERENCES hg.accounts(id)
+invitations,3,generation,integer,required,1,"FOREIGN KEY (id, generation) REFERENCES hg.invite_versions(invite_id, generation) DEFERRABLE INITIALLY DEFERRED"
+invitations,4,closed_at,timestamp with time zone,optional,,
+invite_versions,1,invite_id,uuid,required,,"FOREIGN KEY (invite_id) REFERENCES hg.invitations(id) / PRIMARY KEY (invite_id, generation)"
+invite_versions,2,generation,integer,required,,"PRIMARY KEY (invite_id, generation)"
+invite_versions,3,space_id,uuid,required,,FOREIGN KEY (space_id) REFERENCES hg.spaces(id)
+invite_versions,4,mode,text,required,'private'::text,
+invite_versions,5,content_cipher,bytea,optional,,
+invite_versions,6,booking_cipher,bytea,optional,,
+invite_versions,7,starts_at,timestamp with time zone,required,,
+invite_versions,8,ends_at,timestamp with time zone,optional,,
+invite_versions,9,expires_at,timestamp with time zone,required,,
+invite_versions,10,consent_at,timestamp with time zone,optional,,
+invite_versions,11,link_digest,hg.digest32,optional,,UNIQUE (link_digest)
+invite_versions,12,occurrence_id,uuid,optional,,FOREIGN KEY (occurrence_id) REFERENCES hg.occurrences(id) / UNIQUE (occurrence_id)
+invite_versions,13,state,text,required,'draft'::text,
+invite_versions,14,reviewed_by,uuid,optional,,FOREIGN KEY (reviewed_by) REFERENCES hg.accounts(id)
+invite_versions,15,closed_at,timestamp with time zone,optional,,
+invite_versions,16,purged_at,timestamp with time zone,optional,,
+localities,1,id,uuid,required,gen_random_uuid(),"UNIQUE (district_id, id) / PRIMARY KEY (id)"
+localities,2,district_id,uuid,required,,"FOREIGN KEY (district_id) REFERENCES hg.districts(id) / UNIQUE (district_id, id)"
+localities,3,name,hg.label,required,,
+media,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+media,2,temple_id,uuid,required,,FOREIGN KEY (temple_id) REFERENCES hg.temples(id)
+media,3,object_key,hg.label,required,,UNIQUE (object_key)
+media,4,rights_ref,hg.label,required,,
+media,5,approved_at,timestamp with time zone,optional,,
+media,6,expires_at,timestamp with time zone,optional,,
+media,7,withdrawn_at,timestamp with time zone,optional,,
+observations,1,household_key,hg.digest32,required,,"FOREIGN KEY (household_key) REFERENCES hg.panel(household_key) / PRIMARY KEY (household_key, occurrence_ref, phase)"
+observations,2,occurrence_ref,uuid,required,,"PRIMARY KEY (household_key, occurrence_ref, phase)"
+observations,3,phase,text,required,,"PRIMARY KEY (household_key, occurrence_ref, phase)"
+observations,4,local_day,date,required,,
+observations,5,cutoff,timestamp with time zone,required,,
+observations,6,timely,boolean,optional,,
+observations,7,acted,boolean,optional,,
+observations,8,comparable,boolean,required,,
+occurrences,1,id,uuid,required,gen_random_uuid(),"FOREIGN KEY (id, current_version) REFERENCES hg.revisions(occurrence_id, version) DEFERRABLE INITIALLY DEFERRED / UNIQUE (id, temple_id) / PRIMARY KEY (id)"
+occurrences,2,public_id,hg.label,required,(gen_random_uuid())::text,UNIQUE (public_id)
+occurrences,3,temple_id,uuid,required,,"UNIQUE (id, temple_id) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+occurrences,4,draft_id,uuid,optional,,FOREIGN KEY (draft_id) REFERENCES hg.drafts(id) / UNIQUE (draft_id)
+occurrences,5,current_version,integer,required,1,"FOREIGN KEY (id, current_version) REFERENCES hg.revisions(occurrence_id, version) DEFERRABLE INITIALLY DEFERRED"
+occurrences,6,withheld_at,timestamp with time zone,optional,,
+outbox,1,id,bigint,required,identity,PRIMARY KEY (id)
+outbox,2,occurrence_id,uuid,required,,"FOREIGN KEY (occurrence_id, version) REFERENCES hg.revisions(occurrence_id, version) / UNIQUE (occurrence_id, version)"
+outbox,3,version,integer,required,,"FOREIGN KEY (occurrence_id, version) REFERENCES hg.revisions(occurrence_id, version) / UNIQUE (occurrence_id, version)"
+outbox,4,cursor_id,uuid,optional,,
+outbox,5,available_at,timestamp with time zone,required,now(),
+outbox,6,lease_token,uuid,optional,,
+outbox,7,lease_until,timestamp with time zone,optional,,
+outbox,8,attempts,integer,required,0,
+outbox,9,finished_at,timestamp with time zone,optional,,
+outbox,10,failed_at,timestamp with time zone,optional,,
+panel,1,household_key,hg.digest32,required,,PRIMARY KEY (household_key)
+panel,2,temple_id,uuid,required,,FOREIGN KEY (temple_id) REFERENCES hg.temples(id)
+panel,3,enrolled_on,date,required,,
+panel,4,withdrawn_on,date,optional,,
+receipts,1,principal_key,hg.digest32,required,,"PRIMARY KEY (principal_key, scope_key, action, request_key)"
+receipts,2,scope_key,hg.label,required,,"PRIMARY KEY (principal_key, scope_key, action, request_key)"
+receipts,3,action,hg.label,required,,"PRIMARY KEY (principal_key, scope_key, action, request_key)"
+receipts,4,request_key,uuid,required,,"PRIMARY KEY (principal_key, scope_key, action, request_key)"
+receipts,5,payload_key,hg.digest32,required,,
+receipts,6,result_id,uuid,required,,
+receipts,7,result_version,integer,optional,,
+receipts,8,expires_at,timestamp with time zone,required,,
+revisions,1,occurrence_id,uuid,required,,"FOREIGN KEY (occurrence_id) REFERENCES hg.occurrences(id) / PRIMARY KEY (occurrence_id, version)"
+revisions,2,version,integer,required,,"PRIMARY KEY (occurrence_id, version)"
+revisions,3,state,text,required,,
+revisions,4,title,hg.label,required,,
+revisions,5,venue,hg.label,required,,
+revisions,6,category,hg.label,required,,
+revisions,7,local_day,date,required,,
+revisions,8,starts_at,timestamp with time zone,optional,,
+revisions,9,ends_at,timestamp with time zone,optional,,
+revisions,10,reason,hg.label,optional,,
+revisions,11,source,hg.label,required,,
+revisions,12,publisher,uuid,required,,FOREIGN KEY (publisher) REFERENCES hg.accounts(id)
+revisions,13,confirmed_at,timestamp with time zone,required,now(),
+saves,1,installation_id,uuid,required,,"FOREIGN KEY (installation_id) REFERENCES hg.installations(id) / PRIMARY KEY (installation_id, occurrence_id)"
+saves,2,occurrence_id,uuid,required,,"FOREIGN KEY (occurrence_id) REFERENCES hg.occurrences(id) / PRIMARY KEY (installation_id, occurrence_id)"
+saves,3,lead_hours,smallint,optional,,
+saves,4,trigger_at,timestamp with time zone,optional,,
+saves,5,generation,uuid,required,gen_random_uuid(),
+saves,6,effective_at,timestamp with time zone,required,now(),
+sessions,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+sessions,2,account_id,uuid,optional,,FOREIGN KEY (account_id) REFERENCES hg.accounts(id)
+sessions,3,staff_id,uuid,optional,,FOREIGN KEY (staff_id) REFERENCES hg.staff(id)
+sessions,4,secret_digest,hg.digest32,required,,UNIQUE (secret_digest)
+sessions,5,verified_at,timestamp with time zone,required,,
+sessions,6,expires_at,timestamp with time zone,required,,
+sessions,7,revoked_at,timestamp with time zone,optional,,
+spaces,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+spaces,2,temple_id,uuid,required,,"FOREIGN KEY (temple_id) REFERENCES hg.temples(id) / UNIQUE (temple_id, name)"
+spaces,3,name,hg.label,required,,"UNIQUE (temple_id, name)"
+staff,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+staff,2,subject,hg.label,required,,UNIQUE (subject)
+staff,3,active,boolean,required,true,
+staff,4,created_at,timestamp with time zone,required,now(),
+staff_scopes,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+staff_scopes,2,staff_id,uuid,required,,FOREIGN KEY (staff_id) REFERENCES hg.staff(id)
+staff_scopes,3,district_id,uuid,required,,FOREIGN KEY (district_id) REFERENCES hg.districts(id)
+staff_scopes,4,role,text,required,,
+staff_scopes,5,expires_at,timestamp with time zone,required,,
+staff_scopes,6,revoked_at,timestamp with time zone,optional,,
+temples,1,id,uuid,required,gen_random_uuid(),PRIMARY KEY (id)
+temples,2,district_id,uuid,required,,"FOREIGN KEY (district_id) REFERENCES hg.districts(id) / FOREIGN KEY (district_id, locality_id) REFERENCES hg.localities(district_id, id)"
+temples,3,locality_id,uuid,required,,"FOREIGN KEY (district_id, locality_id) REFERENCES hg.localities(district_id, id)"
+temples,4,name,hg.label,required,,
+temples,5,landmark,hg.label,optional,,
+temples,6,status,text,required,'pending'::text,
+temples,7,canonical_id,uuid,optional,,FOREIGN KEY (canonical_id) REFERENCES hg.temples(id)
+temples,8,checked_at,timestamp with time zone,optional,,
+temples,9,timings,jsonb,optional,,
+weekly_metrics,1,temple_id,uuid,required,,"PRIMARY KEY (temple_id, week_start) / FOREIGN KEY (temple_id) REFERENCES hg.temples(id)"
+weekly_metrics,2,week_start,date,required,,"PRIMARY KEY (temple_id, week_start)"
+weekly_metrics,3,actual,integer,optional,,
+weekly_metrics,4,listed,integer,optional,,
+weekly_metrics,5,corrections,integer,optional,,
+weekly_metrics,6,privacy_incidents,integer,optional,,
+weekly_metrics,7,festival,boolean,optional,,

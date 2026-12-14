@@ -1,0 +1,9 @@
+theme,pattern,total,Android,iOS,Sri both,VAMA both,DevDham both,Utsav both,Others
+video,video|वीडियो,30,4,26,1,8,7,12,2
+money,\b(paid|pay|payment|payments|money|refund\w*|charg\w*)\b|पैस,35,3,32,6,13,9,7,0
+support,support|customer care|customer service|response|respond,28,5,23,2,12,7,7,0
+trust language,\b(fake|fraud\w*|scam\w*|cheat\w*|trust\w*)\b,25,1,24,3,9,8,5,0
+notification,whats\s*app|notif|spam|remind,2,0,2,0,1,1,0,0
+technical,crash|login|log in|not (open|work|load)|bug\b|otp,11,1,10,6,2,2,1,0
+personalization,\bnames?\b|gotra|gothra|pronounc,34,5,29,5,7,10,10,2
+family,family|parents|mother|father|परिवार,6,1,5,0,0,0,5,1

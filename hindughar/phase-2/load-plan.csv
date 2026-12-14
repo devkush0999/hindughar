@@ -1,0 +1,7 @@
+﻿Scenario,Target requests/min,Duration seconds,Target requests/s,Planned read count,Status,Actual RPS,Read p95 ms,Read p99 ms,Write p95 ms,Errors pct,Peak CPU pct,Peak RAM MB,Pool wait ms,Oldest job seconds,Stale reads,Stale sends,Notes
+Baseline,100,600,1.6667,1000,Not run,,,,,,,,,,,,
+Ramp,500,600,8.3333,5000,Not run,,,,,,,,,,,,
+Sustained,1000,900,16.6667,15000,Not run,,,,,,,,,,,,
+Festival burst,6000,60,100.0,6000,Not run,,,,,,,,,,,,
+Hot link burst,6000,60,100.0,6000,Not run,,,,,,,,,,,,
+One million per day average rate only,694.4444,3600,11.5741,41667,Not run,,,,,,,,,,,,

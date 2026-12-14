@@ -1,0 +1,42 @@
+﻿Test ID,Module,Given,When,Expected,Production status
+BL-01,01,OTP requested at 12:00,Submit at 12:05,Expired. No sign-in,Not run
+BL-02,01,New code issued on resend,Submit old code,No verification. Current challenge unchanged,Not run
+BL-03,01,Private link expired during login,Verify phone,G03 without disclosure,Not run
+BL-04,01,Removal reverified by sole owner,Submit twice,One receipt and staff transfer case. No active sessions,Not run
+BL-05,02,Two same-name temples in distinct localities,Use Roman alias,Both distinguished. No automatic selection,Not run
+BL-06,02,Three filters selected,Back without Apply,Prior result set remains,Not run
+BL-07,02,Suggestion accepted but response lost,Retry,Same pending receipt. No live listing,Not run
+BL-08,02,First event cancelled,Refresh local feed,Next confirmed timed occurrence featured,Not run
+BL-09,03,Share sheet opened before cancellation,Reopen share after change,E05 uses cancellation and Back returns E08,Not run
+BL-10,03,Consent withdrawn on cached record,Open old URL online,Neutral unavailable view without prior content,Not run
+BL-11,03,Unknown start,Open from QR,Show pending time. No reminder,Not run
+BL-12,04,Whitespace-only report,Submit,Inline validation. No receipt,Not run
+BL-13,04,Observed time already corrected,Reviewer resolves,Reference latest revision without republishing,Not run
+BL-14,04,Report concerns private disclosure,Submit,Scoped staff queue without exposing claim to committee,Not run
+BL-15,05,Reminder and change follow both eligible,One revision published twice,One correction per eligible device,Not run
+BL-16,05,New trigger equals now,Recalculate,Quiet save. No expired job,Not run
+BL-17,05,Separate reminder exists,Unfollow,Reminder retained. Digest stopped,Not run
+BL-18,05,Device muted through Friday send,Unmute Saturday,No delayed digest,Not run
+BL-19,06,Guest opens family during release A,Use direct URL,Protected feature unavailable,Not run
+BL-20,06,Hindi form partially completed,Switch supported language,Draft and route preserved,Not run
+BL-21,07,Approver is applicant,Approve own claim,Blocked. Claim pending,Not run
+BL-22,07,Backup expired on open screen,Submit update,Rejected. Public notice unchanged,Not run
+BL-23,08,Two editors loaded same version,Submit conflicting edits,First succeeds. Second must compare latest,Not run
+BL-24,08,Notice published and QR fails,Retry artwork,Same URL and one occurrence,Not run
+BL-25,08,One series occurrence cancelled,Open sibling,Sibling remains active,Not run
+BL-26,09,Exclusive space booked 16:00 to 17:00,Request 17:00 to 18:00,No overlap. Register verification still required,Not run
+BL-27,09,Same space booked 16:00 to 17:00,Request 16:59 to 18:00,Conflict blocks confirmation,Not run
+BL-28,09,Public host consent only,Venue approver confirms,Still hidden pending publisher,Not run
+BL-29,09,Host withdrew pending request,Old approval submitted,Rejected. No share link,Not run
+BL-30,09,Approved invite edited to venue only,Open old link,G03. No new link,Not run
+BL-31,10,Approved guest changes yes to no before start,Submit twice,One no and no duplicate counts,Not run
+BL-32,10,Approved guest forwards protected link,Stranger signs in,G01 pending until separate approval,Not run
+BL-33,10,Host rotates invitation,Existing guest opens previous URL,G03. New version needs fresh approval,Not run
+BL-34,10,16 Jan event without end,Read at 18 Jan 00:00 IST,Expired,Not run
+BL-35,10,Individual revoke wins race,Guest sends stale RSVP,Rejected and excluded from counts,Not run
+BL-36,11,Two owners simultaneously remove each other,Commit both,At least one owner retained,Not run
+BL-37,11,Duplicate flagged,Same reviewer confirms,No merge. Both IDs preserved,Not run
+BL-38,11,Audit write fails,Grant privileged role,No new rights,Not run
+BL-39,12,Four matched households,Request shared breakdown,Suppressed with no subtractive disclosure,Not run
+BL-40,12,No eligible households,Calculate repeat,NA,Not run
+BL-41,12,Only anonymous visits available,Compute matched awareness,Unavailable,Not run
