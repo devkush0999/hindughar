@@ -62,3 +62,14 @@ Use [shared tokens](packages/design-tokens/src/index.ts) for spacing, radius, el
 In either web preview open संशोधन इतिहास. Enter an invalid symbol for validation, B for the empty state and A100 for the available revisions. Select revision 3 to inspect cancellation. Keyboard Escape closes the dialog and returns focus to the trigger. The demo only switches fixtures. No real notice changes or notification requests are made.
 
 Run npm run check and npm run build:mobile for regression checks. Later device testing should cover keyboard avoidance, hardware Back, focus after dismissal and accessibility announcements.
+
+## Phase 6.4 · Mobile navigation
+
+[Typed routes](apps/mobile/src/navigation/routes.ts) · [Root navigator](apps/mobile/src/navigation/AppNavigator.tsx) · [Link and access policy](apps/mobile/src/navigation/policy.ts)
+
+Root stack → left drawer → घर, कार्यक्रम, मेरी सूची, प्रोफ़ाइल. Each tab has its own native stack. The shared Event and Temple screens sit above the tabs. The public mock event ID is A100. Use घर → मंदिर खोजें → श्री आनंद मंदिर → कार्यक्रम देखें. Back returns to the temple and then the search query. The history and source overlays remain inside the event preview.
+
+- Main and local URLs support /e/A100 and /d/ayodhya. The development scheme accepts hindughar-dev://e/A100. Only the main HTTPS origin accepts /invite with an opaque fragment, opening a neutral gate. The fragment is discarded. No guest access, token exchange or sensitive navigation state is implemented.
+- Android intent filters and iOS associated domains are declared in app.json. Native dependency changes require rebuilding the development client later. Before external links can be verified, configure signed application identifiers and host the appropriate association files on both domains. No domain or signing configuration was published.
+- Access retains only an allowlisted area while signed out. Demo identities exist only in development. Real OTP, role refresh and server authorization are pending. Staff web stays separate. District, language, settings, filters and protected workspaces are navigation placeholders.
+- Tests exercise link parsing, cold and warm delivery ordering, guarded destinations and React Navigation router transitions. Hardware Back, gestures, verified link handoff, accessibility and device rendering still need native testing. The mock preview uses revision 2 initially.

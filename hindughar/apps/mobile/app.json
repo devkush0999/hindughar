@@ -5,8 +5,75 @@
     "scheme": "hindughar-dev",
     "version": "0.1.0",
     "userInterfaceStyle": "automatic",
-    "ios": { "bundleIdentifier": "com.hindughar.mobile.dev" },
-    "android": { "package": "com.hindughar.mobile.dev" },
-    "plugins": ["expo-dev-client"]
+    "ios": {
+      "bundleIdentifier": "com.hindughar.mobile.dev",
+      "associatedDomains": [
+        "applinks:hindughar.com",
+        "applinks:ayodhyawale.com"
+      ]
+    },
+    "android": {
+      "package": "com.hindughar.mobile.dev",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "hindughar.com",
+              "pathPrefix": "/e/"
+            },
+            {
+              "scheme": "https",
+              "host": "hindughar.com",
+              "path": "/d/ayodhya"
+            },
+            {
+              "scheme": "https",
+              "host": "hindughar.com",
+              "path": "/"
+            },
+            {
+              "scheme": "https",
+              "host": "hindughar.com",
+              "path": "/invite"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "ayodhyawale.com",
+              "pathPrefix": "/e/"
+            },
+            {
+              "scheme": "https",
+              "host": "ayodhyawale.com",
+              "path": "/d/ayodhya"
+            },
+            {
+              "scheme": "https",
+              "host": "ayodhyawale.com",
+              "path": "/"
+            }
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-dev-client"
+    ]
   }
 }
