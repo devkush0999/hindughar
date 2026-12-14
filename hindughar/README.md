@@ -1,8 +1,8 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.8 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.9 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
-The mobile, committee and admin development clients use fictional Ayodhya data. The mobile event history is read-only. Authentication and live integration remain separate work.
+The mobile, committee and admin development clients use fictional Ayodhya data. The mobile event history is read-only. Sign-in and account actions use the local API simulator.
 
 ## Local setup
 
@@ -126,3 +126,14 @@ Rebuild the native development client for Clipboard, Crypto and Notifications be
 The pilot uses one temporary mock installation. Each focused device screen refreshes its data. Device lists read cursor pages and render ten rows at a time. The public event cache can show the previous check during a failed refresh in the same session. The calendar starts at the fixed pilot day in India. Device timestamps for fetches use the actual system clock.
 
 Before rollout, replace demo session and family access screens, connect installation registration, push delivery and durable storage, and load device pages incrementally with server unread totals for large inboxes. Follows still use the Phase 6.6 session store. Native behavior needs device QA.
+
+## Phase 6.9 · Sign-in and account
+
+| Screen | Device QA |
+|---|---|
+| A01 | From Profile, Family or the private invite gate, open sign-in. Check the reason and privacy sheet. Use demo mobile 9876543210. Back returns to the caller. |
+| A02 | Enter a wrong code, then 246810. Check the 30-second resend cooldown, five-minute challenge expiry, number editing and return to the protected destination. |
+| P01 / P03 | Open the account and check the masked mobile. Cancel sign-out, then confirm it and reopen the account as a guest. |
+| P03 removal | Confirm the request, verify with a fresh OTP, submit, and check the pending reference. |
+
+The local simulator uses the published fictional credentials and sends no SMS. Tokens stay in memory and Redux holds the navigation session only. Session refresh runs in-process. Closing and reopening the app requires a new login. The mock receipt records a request without deleting data. Live transport, secure durable credentials, scoped permissions, provider configuration and physical-device QA are production integration work.

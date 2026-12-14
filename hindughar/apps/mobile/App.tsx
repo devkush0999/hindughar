@@ -1,3 +1,4 @@
+import { SessionLifecycle } from './src/account/session';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { Provider } from 'react-redux';
@@ -22,6 +23,7 @@ export default function App() {
   }, []);
 
   return <Provider store={store}>
+    <SessionLifecycle />
     <GestureHandlerRootView style={{flex:1}}>
       <SafeAreaProvider>
         <ThemeContext.Provider value={theme}>

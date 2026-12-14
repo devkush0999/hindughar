@@ -1,27 +1,20 @@
-import { useDispatch, useSelector } from 'react-redux';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { sessionActions, type RootState, type Session } from '@hg/api-client';
+import { useSession } from '../account/session';
+import { Otp } from '../account/Otp';
+import { Account } from '../account/Account';
+export { useSession } from '../account/session';
 import { hindi } from '@hg/translations';
-import { Button, Card, Feedback, Label } from '../ui/controls';
+import { Button, Feedback, Label } from '../ui/controls';
 import { destination } from './policy';
 import type { RootRoutes, ProfileRoutes } from './routes';
 import { Page, useRoot } from '../discovery/common';
 export { CalendarList as Programme } from '../discovery/Programmes';
 
-export function useSession() {
-  const session = useSelector((state: RootState) => state.session);
-  const dispatch = useDispatch();
-  return {
-    session,
-    change: (next: Session) =>
-      dispatch(next.kind === 'guest' ? sessionActions.ended() : sessionActions.changed(next)),
-  };
-}
 export { Updates } from '../events/Updates';
 
 export function Overview({ navigation }: NativeStackScreenProps<ProfileRoutes, 'Overview'>) {
   const root = useRoot();
-  const { session, change } = useSession();
+  const { session } = useSession();
   return (
     <Page>
       <Button
@@ -38,9 +31,7 @@ export function Overview({ navigation }: NativeStackScreenProps<ProfileRoutes, '
         label="परिवार के कार्यक्रम"
         onPress={() => root.navigate('Access', { area: 'Family' })}
       />
-      {session.kind === 'member' && (
-        <Button variant="secondary" label="साइन आउट" onPress={() => change({ kind: 'guest' })} />
-      )}
+      <Button variant="secondary" label="भाषा" onPress={() => root.navigate('Language')} />
     </Page>
   );
 }
@@ -69,34 +60,31 @@ const labels = {
   GuestRequest: 'अनुमति मिलने तक निमंत्रण निजी रहेगा।',
 } as const;
 
-export function Access({ route }: NativeStackScreenProps<RootRoutes, 'Access'>) {
-  const { session, change } = useSession();
+const reasons = {
+  Account: 'अपने खाते की जानकारी देखने के लिए मोबाइल की पुष्टि करें।',
+  Family: 'परिवार के कार्यक्रम देखने के लिए मोबाइल की पुष्टि करें।',
+  GuestRequest: 'निमंत्रण की अनुमति माँगने के लिए मोबाइल की पुष्टि करें।',
+  Committee: 'समिति की सुविधाओं के लिए मोबाइल की पुष्टि करें।',
+} as const;
+
+export function Access({ route, navigation }: NativeStackScreenProps<RootRoutes, 'Access'>) {
+  const { session } = useSession();
   const target = destination(route.params.area, session);
   if (target === 'SignIn')
     return (
       <Page>
-        <Label variant="title">साइन इन करें</Label>
-        <Label>इस सुविधा के लिए मोबाइल नंबर की पुष्टि ज़रूरी है।</Label>
-        {__DEV__ ? (
-          <Card>
-            <Label>{hindi.demo} · स्थानीय परीक्षण</Label>
-            <Button label="डेमो सदस्य" onPress={() => change({ kind: 'member', committee: 'none' })} />
-            <Button
-              variant="secondary"
-              label="डेमो समिति"
-              onPress={() => change({ kind: 'member', committee: 'active' })}
-            />
-          </Card>
-        ) : (
-          <Label>साइन इन अभी उपलब्ध नहीं है।</Label>
-        )}
+        <Otp
+          key={route.params.area}
+          reason={reasons[route.params.area]}
+          onCancel={() => navigation.goBack()}
+        />
       </Page>
     );
+  if (target === 'Account') return <Account onSignedOut={() => navigation.goBack()} />;
   return (
     <Page>
       <Label variant="title">{labels[target]}</Label>
       <Label tone="muted">{hindi.demo}</Label>
-      <Button variant="secondary" label="साइन आउट" onPress={() => change({ kind: 'guest' })} />
     </Page>
   );
 }
