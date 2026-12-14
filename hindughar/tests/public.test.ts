@@ -17,7 +17,8 @@ test('reject bad paths before transport', async () => {
 });
 
 test('reject mismatched, absent or malformed responses', async () => {
-  for (const value of [null, {}, {...revisions[0], publicId:'A101'}, {...revisions[0], startsAt:'bad'}]) {
+  for (const value of [null, {}, {...revisions[0], publicId:'A101'}, {...revisions[0], startsAt:'bad'},
+    {...revisions[0], localDay:'not-a-date'}, {...revisions[0], localDay:'2027-02-29'}]) {
     await assert.rejects(createPublicClient(async () => value).getEvent('A100'), /INVALID_EVENT/);
   }
 });

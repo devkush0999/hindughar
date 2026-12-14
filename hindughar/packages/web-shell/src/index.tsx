@@ -1,38 +1,54 @@
 import { useState } from 'react';
-import { Clock, CircleX, CircleCheck } from 'lucide-react';
-import { icons } from '@hg/design-tokens';
 import { revisions } from '@hg/mocks';
-import { hindi, formatTime } from '@hg/translations';
+import { hindi } from '@hg/translations';
+import { revisionFilter } from '@hg/validation';
+import { Button, Feedback, Overlay, TextField } from './controls';
+import { EventCard } from './event';
 import { variables } from './theme';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/noto-sans-devanagari';
 import './shell.css';
 
-const stateIcons = { confirmed: CircleCheck, changed: Clock, cancelled: CircleX };
+export * from './controls';
+export * from './event';
+export { variables };
 
 export function Workspace({role}: {role: 'admin' | 'committee'}) {
   const [selected, select] = useState(2);
+  const [panel, show] = useState<'history' | 'source' | null>(null);
+  const [query, setQuery] = useState('');
   const event = revisions.find(row => row.version === selected);
-  if (!event) return <p>{hindi.error}</p>;
-  const Icon = stateIcons[event.state];
+  const filter = revisionFilter(query);
+  const matches = revisions.filter(filter.matches);
+
+  function close() {
+    show(null);
+    setQuery('');
+  }
+
+  if (!event) return <Feedback error message={hindi.error}/>;
   return <main style={variables}>
     <header><strong>HinduGhar</strong><span>{hindi.demo}</span></header>
     <h1>{role === 'admin' ? 'सूचना की जाँच' : 'समिति का सूचना पटल'}</h1>
     <p>{event.templeName} · अयोध्या</p>
-    <section aria-live="polite" aria-atomic="true">
-      <small>{event.publicId} / संशोधन {event.version}</small>
-      <h2>{event.title}</h2>
-      <strong className={event.state}><Icon {...icons} aria-hidden="true"/>{hindi[event.state]}</strong>
-      {event.state === 'cancelled' ? <p>{event.reason}</p> : <>
-        <p className="time">{event.startsAt ? formatTime(event.startsAt) + ' IST' : hindi.unknown}</p>
-        {event.previousStart && <p>पहले {formatTime(event.previousStart)} IST था</p>}
-      </>}
-      <p>{event.source} · {event.venue}</p>
-    </section>
-    <h3>{role === 'admin' ? 'संशोधन इतिहास' : 'सूचना का पूर्वावलोकन'}</h3>
-    <nav aria-label="संशोधन">
-      {revisions.map(row => <button key={row.version} aria-pressed={selected === row.version}
-        onClick={() => select(row.version)}>{row.version} · {hindi[row.state]}</button>)}
+    <EventCard event={event}/>
+    <nav aria-label="कार्यक्रम की जानकारी">
+      <Button variant="primary" onClick={() => show('history')}>संशोधन इतिहास</Button>
+      <Button onClick={() => show('source')}>सूचना का स्रोत</Button>
     </nav>
+    <Overlay title="संशोधन इतिहास" open={panel === 'history'} placement="sheet" onClose={close}>
+      <TextField label="कार्यक्रम आईडी" value={query} maxLength={80} placeholder="A100"
+        error={filter.error} onChange={e => setQuery(e.currentTarget.value)}/>
+      {!filter.error && (matches.length ? matches.map(row =>
+        <Button key={row.version} aria-pressed={row.version === selected}
+          onClick={() => {select(row.version); close();}}>
+          {row.version} · {hindi[row.state]}
+        </Button>) :
+        <Feedback message="कोई सूचना नहीं मिली" action={<Button onClick={() => setQuery('')}>खोज हटाएँ</Button>}/>)}
+    </Overlay>
+    <Overlay title="सूचना का स्रोत" open={panel === 'source'} placement="dialog" onClose={close}>
+      <p>{event.source} · {event.publicId} · संशोधन {event.version}</p>
+      <p>{hindi.demo}</p>
+    </Overlay>
   </main>;
 }
