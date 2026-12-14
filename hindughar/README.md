@@ -1,6 +1,6 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.3 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.5 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
 Three runnable development entry points share one fictional notice. Switch between revisions to check the original 18:00 time, the corrected 17:00 time and a cancellation with no active time. These screens verify the setup. Approved H01, production navigation, authentication and full API integration are scheduled separately.
 
@@ -29,7 +29,7 @@ npm run build:mobile
 
 - apps/mobile uses Expo SDK 58 and TypeScript. The development IDs are com.hindughar.mobile.dev. Select production IDs and signing separately.
 - apps/admin and apps/committee are independent Vite applications. packages/web-shell shares the demo only. Real staff and committee permissions must be enforced on the server.
-- packages/types models the getEvent preview. packages/api-client takes a transport and checks public identity and shape via packages/validation. packages/mocks holds synthetic revisions. No network credentials or live backend needed. The preview validator is intentionally limited. Phase 6.5 owns generated OpenAPI types and full integration.
+- packages/types models the getEvent preview. packages/api-client takes a transport and checks public identity and shape via packages/validation. packages/mocks holds synthetic revisions. No network credentials or live backend needed. The preview validator is intentionally limited. Phase 6.5 provides generated types and public query hooks.
 - packages/design-tokens and packages/translations contain starter values. Phase 6.2 provides a shared design system for both themes. Do not publish these demo screens.
 - npm workspaces include only apps/* and packages/*. The existing research, prototypes and phase-4 validator keep independent dependency trees.
 
@@ -73,3 +73,13 @@ Root stack → left drawer → घर, कार्यक्रम, मेरी
 - Android intent filters and iOS associated domains are declared in app.json. Native dependency changes require rebuilding the development client later. Before external links can be verified, configure signed application identifiers and host the appropriate association files on both domains. No domain or signing configuration was published.
 - Access retains only an allowlisted area while signed out. Demo identities exist only in development. Real OTP, role refresh and server authorization are pending. Staff web stays separate. District, language, settings, filters and protected workspaces are navigation placeholders.
 - Tests exercise link parsing, cold and warm delivery ordering, guarded destinations and React Navigation router transitions. Hardware Back, gestures, verified link handoff, accessibility and device rendering still need native testing. The mock preview uses revision 2 initially.
+
+## Phase 6.5 · Shared API layer
+
+[Schema source](phase-4/openapi.json) → [generator](packages/codegen/generate.mjs) → [operation types](packages/types/src/index.ts). Run npm run api:generate after editing the contract. Commit generated schema.ts and routes.ts together. npm run check rejects drift. Only the generator uses a separate TypeScript 5 dependency.
+
+- All 88 operations have generated types and route metadata. The active RTK Query endpoints are listDistricts, listLocalities, searchTemples, getTemple, listEvents and getEvent. The first two power a read-only locality preview. Full locality selection is a Phase 6.6 task.
+- All three clients start with mockTransport(). The injectable fixture adapter works in Metro and Vite without service workers. Unimplemented mock operations fail explicitly. The historical selector only displays local sample revisions. Remove that selector when enabling a real endpoint.
+- [Store](packages/api-client/src/store.ts) caches only public reads. Use currentData while changing arguments. Invalidate both the affected event ID and Event LIST after a future publish or cancellation. Mobile observes AppState focus. Web listens for focus and reconnect. Native network reachability is deferred.
+- [HTTP transport](packages/api-client/src/transport.ts) takes separate trusted HTTPS origins, a per-scope credential reader and a session expiry callback. Use createClient for uncached commands, supply a response guard, and reuse the same UUID for retries of one intent. Do not automatically replay writes. Live calls require real origins, platform credential storage, browser CSRF setup and a session provider. The demo session stores only role state. No real sign-in or OTP exchange is enabled.
+- [Tests](tests/api.test.ts) use isolated stores and stubbed HTTP responses. No production requests, external messages or device launches are required.

@@ -19,6 +19,8 @@ const session = createSlice({
 export const sessionActions = session.actions;
 
 type Read =
+  | {operation:'listDistricts'; query:Query<'listDistricts'>}
+  | {operation:'listLocalities'; path:{districtId:string}; query:Query<'listLocalities'>}
   | {operation:'getEvent'; path:{publicId:string}}
   | {operation:'getTemple'; path:{templeId:string}}
   | {operation:'listEvents'; query:Query<'listEvents'>}
@@ -36,6 +38,10 @@ function validResponse(request:Read, data:unknown) {
   if (request.operation === 'getTemple') return isTemple(data) && data.id === request.path.templeId;
   if (!data || typeof data !== 'object' || !('items' in data) || !Array.isArray(data.items)) return false;
   if ('nextCursor' in data && typeof data.nextCursor !== 'string') return false;
+  if (request.operation === 'listDistricts' || request.operation === 'listLocalities') {
+    return data.items.every(row => row && typeof row.id === 'string' && validId(row.id)
+      && typeof row.name === 'string' && row.name.trim().length > 0);
+  }
   return request.operation === 'listEvents' ? data.items.every(isPublicEvent) : data.items.every(isTemple);
 }
 
@@ -56,6 +62,12 @@ export const publicApi = createApi({
   reducerPath:'publicApi', baseQuery, tagTypes:['Event','Temple'],
   refetchOnMountOrArgChange:true, refetchOnFocus:true, refetchOnReconnect:true,
   endpoints: build => ({
+    listDistricts: build.query<Result<'listDistricts'>,Query<'listDistricts'>>({
+      query: query => ({operation:'listDistricts',query}),
+    }),
+    listLocalities: build.query<Result<'listLocalities'>,Query<'listLocalities'> & {districtId:string}>({
+      query: ({districtId,...query}) => ({operation:'listLocalities',path:{districtId},query}),
+    }),
     getEvent: build.query<PublicEvent,string>({
       query: publicId => ({operation:'getEvent',path:{publicId}}),
       providesTags: (_result,_error,id) => [{type:'Event',id}],

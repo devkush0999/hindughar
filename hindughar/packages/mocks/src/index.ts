@@ -1,3 +1,6 @@
+import type { Temple } from '@hg/types';
+import { failure, type Transport } from '@hg/api-client';
+
 import type { PublicEvent } from '@hg/types';
 
 const initial: PublicEvent = {
@@ -22,9 +25,6 @@ export function sampleTransport(version: number) {
     revisions.find(event => event.publicId === id && event.version === version);
 }
 
-import type { Temple } from '@hg/types';
-import { failure, type Transport } from '@hg/api-client';
-
 export const districtId = '00000000-0000-4000-8000-000000000002';
 const temple: Temple = {
   id:initial.templeId, name:initial.templeName, districtId,
@@ -44,10 +44,13 @@ export function mockTransport(version = 2): Transport {
         return event && path?.publicId === event.publicId ? {data:event} : {error:failure(404)};
       case 'getTemple':
         return path?.templeId === temple.id ? {data:temple} : {error:failure(404)};
-      case 'listDistricts':
-        return {data:{items:[{id:districtId,name:'अयोध्या'}]}};
+      case 'listDistricts': {
+        const q = String(query?.q ?? '').trim().toLowerCase();
+        const match = !query?.cursor && 'अयोध्या ayodhya'.includes(q);
+        return {data:{items:match ? [{id:districtId,name:'अयोध्या'}] : []}};
+      }
       case 'listLocalities':
-        return path?.districtId === districtId ? {data:{items:[{id:temple.localityId,name:'सरयू घाट'}]}} : {error:failure(404)};
+        return path?.districtId === districtId ? {data:{items:query?.cursor ? [] : [{id:temple.localityId,name:'सरयू घाट'}]}} : {error:failure(404)};
       case 'listEvents': {
         const include = (key:string, value:string) => {
           const values = query?.[key];

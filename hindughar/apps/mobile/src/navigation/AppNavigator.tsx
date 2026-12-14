@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Linking } from 'react-native';
 import {
   DarkTheme, DefaultTheme, NavigationContainer, useNavigationContainerRef,
@@ -17,10 +17,10 @@ import { touchTarget } from '@hg/design-tokens';
 import { useTheme } from '../../theme';
 import { Label } from '../ui/controls';
 import { EventDetail } from './EventDetail';
-import { linkQueue, type Session } from './policy';
+import { linkQueue } from './policy';
 import type { RootRoutes, DrawerRoutes, Tabs, HomeRoutes, CalendarRoutes, SavedRoutes, ProfileRoutes } from './routes';
 import {
-  Access, Feed, Invite, Library, Note, Overview, Programme, Search, SessionContext,
+  Access, District, Feed, Invite, Library, Note, Overview, Programme, Search, useSession,
   Temple, Updates, useRoot,
 } from './screens';
 
@@ -89,7 +89,7 @@ function MainTabs() {
 
 function DrawerMenu(props: DrawerContentComponentProps) {
   const root = useRoot();
-  const {session} = useContext(SessionContext);
+  const {session} = useSession();
   const closeThen = (go: () => void) => () => {
     props.navigation.closeDrawer();
     go();
@@ -117,7 +117,6 @@ function MainDrawer() {
 export function AppNavigator() {
   const { mode, palette } = useTheme();
   const base = mode === 'dark' ? DarkTheme : DefaultTheme;
-  const [session, change] = useState<Session>({kind:'guest'});
   const navigation = useNavigationContainerRef<RootRoutes>();
   const links = useMemo(() => linkQueue(target => {
     switch (target.screen) {
@@ -135,8 +134,7 @@ export function AppNavigator() {
     return () => {active = false; subscription.remove();};
   }, [links]);
 
-  return <SessionContext.Provider value={{session,change}}>
-    <NavigationContainer ref={navigation} onReady={links.ready} theme={{
+  return <NavigationContainer ref={navigation} onReady={links.ready} theme={{
       ...base, colors:{...base.colors, primary:palette.primary, background:palette.paper,
         card:palette.surface, text:palette.ink, border:palette.outline, notification:palette.cancelled},
     }}>
@@ -156,11 +154,8 @@ export function AppNavigator() {
           <Root.Screen name="Language" options={{title:'भाषा'}}>
             {() => <Note message="हिन्दी · इस समय उपलब्ध भाषा"/>}
           </Root.Screen>
-          <Root.Screen name="District" options={{title:'ज़िला चुनें'}}>
-            {() => <Note message="अयोध्या · उत्तर प्रदेश"/>}
-          </Root.Screen>
+          <Root.Screen name="District" component={District} options={{title:'ज़िला और क्षेत्र'}}/>
         </Root.Group>
       </Root.Navigator>
-    </NavigationContainer>
-  </SessionContext.Provider>;
+    </NavigationContainer>;
 }

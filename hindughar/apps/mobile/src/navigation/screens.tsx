@@ -1,22 +1,28 @@
-import { createContext, useContext, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useDeferredValue, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { useNavigation, useScrollToTop } from '@react-navigation/native';
 import type { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { space } from '@hg/design-tokens';
-import { revisions } from '@hg/mocks';
+import { districtId } from '@hg/mocks';
+import { useDispatch, useSelector } from 'react-redux';
+import { publicApi, sessionActions, type RootState, type Session } from '@hg/api-client';
 import { hindi } from '@hg/translations';
 import { useTheme } from '../../theme';
-import { Button, Card, Feedback, Label, TextField } from '../ui/controls';
+import { Button, Card, Feedback, Label, Loader, TextField } from '../ui/controls';
 import { EventCard } from '../ui/event';
-import { destination, type Session } from './policy';
+import { destination } from './policy';
 import type { RootRoutes, HomeRoutes, CalendarRoutes, ProfileRoutes } from './routes';
 
-export const SessionContext = createContext<{ session: Session; change: (value: Session) => void }>({
-  session:{kind:'guest'}, change:() => {},
-});
+export function useSession() {
+  const session = useSelector((state:RootState) => state.session);
+  const dispatch = useDispatch();
+  return {session, change:(next:Session) => dispatch(
+    next.kind === 'guest' ? sessionActions.ended() : sessionActions.changed(next)
+  )};
+}
 export const useRoot = () => useNavigation<NativeStackNavigationProp<RootRoutes>>();
-const sample = revisions[1]!;
+
 
 function Page({ children }: { children: ReactNode }) {
   const { layout } = useTheme();
@@ -31,8 +37,15 @@ function Page({ children }: { children: ReactNode }) {
   </ScrollView>;
 }
 
-function ProgrammeLink() {
+function ProgrammeLink({templeId}: {templeId?:string}) {
   const navigation = useRoot();
+  const {currentData, isError, refetch} = publicApi.useListEventsQuery({
+    districtId, ...(templeId ? {templeIds:[templeId]} : {}),
+  });
+  if (isError) return <Feedback error message={hindi.error} action={{label:hindi.retry,onPress:refetch}}/>;
+  if (!currentData) return <Loader label="सूचना आ रही है"/>;
+  const sample = currentData.items[0];
+  if (!sample) return <Feedback message="कोई कार्यक्रम नहीं मिला"/>;
   return <>
     <EventCard event={sample}/>
     <Button label="कार्यक्रम देखें" onPress={() => navigation.navigate('Event', {publicId:sample.publicId})}/>
@@ -53,24 +66,35 @@ export function Feed({ navigation }: NativeStackScreenProps<HomeRoutes,'Feed'>) 
 export function Search() {
   const [query, setQuery] = useState('');
   const root = useRoot();
-  const match = (sample.templeName+' anand').includes(query.trim().toLowerCase());
+  const term = useDeferredValue(query.trim());
+  const {currentData, isError, refetch} = publicApi.useSearchTemplesQuery({districtId,...(term ? {q:term} : {})});
   return <Page>
     <TextField label="मंदिर का नाम" value={query} onChangeText={setQuery} maxLength={80}/>
-    {match ? <Button label={sample.templeName} onPress={() => root.navigate('Temple',{templeId:sample.templeId})}/>
-      : <Feedback message="मंदिर नहीं मिला" action={{label:'खोज हटाएँ', onPress:() => setQuery('')}}/>}
+    {isError ? <Feedback error message={hindi.error} action={{label:hindi.retry,onPress:refetch}}/> :
+      !currentData || term !== query.trim() ? <Loader label="खोज जारी है"/> :
+      currentData.items.length ? currentData.items.map(row =>
+        <Button key={row.id} label={[row.name,row.landmark].filter(Boolean).join(' · ')}
+          onPress={() => root.navigate('Temple',{templeId:row.id})}/>) :
+        <Feedback message="मंदिर नहीं मिला" action={{label:'खोज हटाएँ', onPress:() => setQuery('')}}/>}
   </Page>;
 }
 
 export function Temple({route}: NativeStackScreenProps<RootRoutes,'Temple'>) {
-  return <Page>{route.params.templeId === sample.templeId ?
-    <><Label variant="title">{sample.templeName}</Label><ProgrammeLink/></> :
-    <Feedback message={hindi.error}/>}</Page>;
+  const {currentData, isError, refetch} = publicApi.useGetTempleQuery(route.params.templeId);
+  return <Page>{isError ? <Feedback error message={hindi.error} action={{label:hindi.retry,onPress:refetch}}/> :
+    currentData ? <><Label variant="title">{currentData.name}</Label><ProgrammeLink templeId={currentData.id}/></> :
+    <Loader label="मंदिर की जानकारी आ रही है"/>}</Page>;
 }
 
 export function Updates() {
   const root = useRoot();
-  return <Page><Button label={sample.title+' · '+hindi.changed}
-    onPress={() => root.navigate('Event',{publicId:sample.publicId})}/></Page>;
+  const {currentData,isError} = publicApi.useListEventsQuery({districtId});
+  const rows = currentData?.items.filter(row => row.state !== 'confirmed');
+  return <Page>{isError ? <Feedback error message={hindi.error}/> :
+    !rows ? <Loader label="सूचनाएँ आ रही हैं"/> :
+    rows.length ? rows.map(row => <Button key={row.publicId} label={row.title+' · '+hindi[row.state]}
+      onPress={() => root.navigate('Event',{publicId:row.publicId})}/>) : <Feedback message="कोई नई सूचना नहीं है"/>}
+  </Page>;
 }
 
 export function Programme({ navigation }: NativeStackScreenProps<CalendarRoutes,'Programme'>) {
@@ -89,7 +113,7 @@ export function Library() {
 
 export function Overview({navigation}: NativeStackScreenProps<ProfileRoutes,'Overview'>) {
   const root = useRoot();
-  const {session, change} = useContext(SessionContext);
+  const {session, change} = useSession();
   return <Page>
     <Button label={session.kind === 'guest' ? 'साइन इन करें' : 'मेरा खाता'}
       onPress={() => root.navigate('Access',{area:'Account'})}/>
@@ -116,7 +140,7 @@ const labels = {
 } as const;
 
 export function Access({route}: NativeStackScreenProps<RootRoutes,'Access'>) {
-  const {session, change} = useContext(SessionContext);
+  const {session, change} = useSession();
   const target = destination(route.params.area, session);
   if (target === 'SignIn') return <Page>
     <Label variant="title">साइन इन करें</Label>
@@ -135,4 +159,24 @@ export function Access({route}: NativeStackScreenProps<RootRoutes,'Access'>) {
 
 export function Note({message}: {message:string}) {
   return <Page><Feedback message={message}/></Page>;
+}
+
+export function District() {
+  const districts = publicApi.useListDistrictsQuery({});
+  const localities = publicApi.useListLocalitiesQuery({districtId});
+  if (districts.isError || localities.isError) return <Page>
+    <Feedback error message={hindi.error} action={{label:hindi.retry,onPress:() => {
+      void districts.refetch();
+      void localities.refetch();
+    }}}/>
+  </Page>;
+  const current = districts.data?.items.find(item => item.id === districtId);
+  return <Page>
+    {!districts.data || !localities.data ? <Loader label="ज़िला खोज रहे हैं"/> :
+      !current ? <Feedback message="ज़िला उपलब्ध नहीं है"/> :
+      <Card>
+        <Label variant="title">{current.name} · उत्तर प्रदेश</Label>
+        {localities.data.items.map(item => <Label key={item.id}>{item.name}</Label>)}
+      </Card>}
+  </Page>;
 }

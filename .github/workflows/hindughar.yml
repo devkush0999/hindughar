@@ -1,9 +1,9 @@
 name: HinduGhar frontend
 on:
   push:
-    paths: ['hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
+    paths: ['hindughar/phase-4/openapi.json', 'hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
   pull_request:
-    paths: ['hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
+    paths: ['hindughar/phase-4/openapi.json', 'hindughar/apps/**', 'hindughar/packages/**', 'hindughar/tests/**', 'hindughar/package*.json', 'hindughar/tsconfig.json', 'hindughar/.nvmrc', '.github/workflows/hindughar.yml']
 permissions:
   contents: read
 jobs:

@@ -1,8 +1,6 @@
 import { validId } from '@hg/validation';
 
-export type Session =
-  | { kind: 'guest' }
-  | { kind: 'member'; committee: 'none' | 'pending' | 'active' | 'frozen' };
+import type { Session } from '@hg/api-client';
 
 export type ProtectedArea = 'Family' | 'Committee' | 'Account' | 'GuestRequest';
 

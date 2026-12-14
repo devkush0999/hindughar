@@ -111,3 +111,16 @@ test('throttle delay, cancellation and timeout use stable client errors', async 
   })});
   assert.equal((await slow(req)).error?.code,'TIMEOUT');
 });
+
+test('directory queries resolve scoped fixtures and reject unknown districts', async () => {
+  const store = createAppStore(mockTransport());
+  const api = publicApi.endpoints;
+  try {
+    const district = await store.dispatch(api.listDistricts.initiate({q:'ayodhya'})).unwrap();
+    assert.equal(district.items[0]?.id,districtId);
+    const places = await store.dispatch(api.listLocalities.initiate({districtId})).unwrap();
+    assert.equal(places.items[0]?.name,'सरयू घाट');
+    const unknown = await store.dispatch(api.listLocalities.initiate({districtId:'missing'}));
+    assert.deepEqual(unknown.error,{status:404,code:'MISSING'});
+  } finally { store.dispatch(publicApi.util.resetApiState()); }
+});

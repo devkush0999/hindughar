@@ -1,17 +1,34 @@
+import { useEffect } from 'react';
+import { AppState } from 'react-native';
+import { Provider } from 'react-redux';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { createAppStore, publicApi } from '@hg/api-client';
+import { mockTransport } from '@hg/mocks';
 import { ThemeContext, useAppTheme } from './theme';
 import { AppNavigator } from './src/navigation/AppNavigator';
 
+const store = createAppStore(mockTransport());
+
 export default function App() {
   const theme = useAppTheme();
-  return <GestureHandlerRootView style={{flex:1}}>
-    <SafeAreaProvider>
-      <ThemeContext.Provider value={theme}>
-        <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
-        <AppNavigator />
-      </ThemeContext.Provider>
-    </SafeAreaProvider>
-  </GestureHandlerRootView>;
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', state => {
+      const {onFocus, onFocusLost} = publicApi.internalActions;
+      store.dispatch(state === 'active' ? onFocus() : onFocusLost());
+    });
+    return () => subscription.remove();
+  }, []);
+
+  return <Provider store={store}>
+    <GestureHandlerRootView style={{flex:1}}>
+      <SafeAreaProvider>
+        <ThemeContext.Provider value={theme}>
+          <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
+          <AppNavigator />
+        </ThemeContext.Provider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  </Provider>;
 }
