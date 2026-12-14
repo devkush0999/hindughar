@@ -1,3 +1,5 @@
+import {mockAccount} from './account';
+export {demoMobile,demoOtp} from './account';
 import type { Temple } from '@hg/types';
 import { failure, sortedSaves, type Delivery, isEventReport, leads, resolveSave, type Lead, type Transport } from '@hg/api-client';
 
@@ -76,8 +78,12 @@ export function mockTransport(version = 2): Transport {
   deliveries.push({id:uid(710),kind:'digest',read:true});
   const saves = new Map<string,Lead | undefined>();
   const cases = new Map<string,{identity:string;caseId:string}>();
-  return async ({operation, path, query, body, signal, key}) => {
+  const account=mockAccount();
+  return async request => {
+    const {operation,path,query,body,signal,key}=request;
     if (signal.aborted) return {error:{status:0,code:'ABORTED'}};
+    const authReply=account(request);
+    if(authReply)return authReply;
     const scoped = temples.filter(t=>query?.districtId===districtId &&
       (!query.localityId || query.localityId===t.localityId));
     const term = String(query?.q ?? '').normalize().trim().toLowerCase().replace(/\s+/g,' ');

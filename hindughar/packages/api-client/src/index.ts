@@ -19,3 +19,4 @@ export * from './transport';
 export * from './discovery';
 export * from './events';
 export * from './library';
+export * from './account';
