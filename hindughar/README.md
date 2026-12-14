@@ -22,6 +22,8 @@ npm run build:mobile
 | npm run android | Build and install a local Android development client with Android Studio SDK and an emulator or device |
 | npm run ios | Build and install a local iOS development client with Xcode and a simulator on macOS |
 | npm run mobile | Start Metro for an already installed development build |
+| npm run mobile:go | Start the Expo Go QR on local Wi-Fi. The phone needs an Expo Go version that supports the project SDK |
+| npm run api:validate | Validate the Phase 4 contract. First run `npm --prefix phase-4 ci --ignore-scripts` |
 | npm run check | Strict web and mobile type checks, Node tests and both Vite builds |
 | npm run build:mobile | Export Android and iOS JavaScript bundles. No signing, store upload or native binary creation |
 

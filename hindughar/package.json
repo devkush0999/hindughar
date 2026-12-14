@@ -11,6 +11,7 @@
   },
   "scripts": {
     "mobile": "npm run start -w @hg/mobile",
+    "mobile:go": "npm run start:go -w @hg/mobile",
     "android": "npm run android -w @hg/mobile",
     "ios": "npm run ios -w @hg/mobile",
     "admin": "npm run dev -w @hg/admin",
@@ -20,6 +21,7 @@
     "build:web": "npm run build -w @hg/admin -w @hg/committee",
     "build:mobile": "npm run bundle -w @hg/mobile",
     "check": "npm run api:check && npm run typecheck && npm test && npm run build:web",
+    "api:validate": "npm --prefix phase-4 run validate",
     "api:generate": "node packages/codegen/generate.mjs",
     "api:check": "node packages/codegen/generate.mjs --check"
   },
