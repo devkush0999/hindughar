@@ -1,3 +1,4 @@
+import { inbox, useDeviceData } from '../events/client';
 import { Platform, Pressable, View } from 'react-native';
 import { DrawerActions } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -21,6 +22,7 @@ export function Feed({ navigation }: NativeStackScreenProps<HomeRoutes, 'Feed'>)
   const { top } = useSafeAreaInsets();
   const area = useArea();
   const root = useRoot();
+  const unread = useDeviceData(inbox).data?.filter((row) => !row.read).length ?? 0;
   const hit = {
     width: touchTarget,
     height: touchTarget,
@@ -62,10 +64,26 @@ export function Feed({ navigation }: NativeStackScreenProps<HomeRoutes, 'Feed'>)
           <Pressable
             style={hit}
             accessibilityRole="button"
-            accessibilityLabel="सूचनाएँ"
+            accessibilityLabel={'सूचनाएँ · ' + unread + ' नई'}
             onPress={() => navigation.navigate('Updates')}
           >
             <Bell size={22} color={palette.ink} />
+            {unread > 0 && (
+              <View
+                style={{
+                  position: 'absolute',
+                  right: 0,
+                  top: 0,
+                  backgroundColor: palette.primary,
+                  borderRadius: radius.pill,
+                  paddingHorizontal: space.xs,
+                }}
+              >
+                <Label variant="caption" style={{ color: palette.onPrimary }}>
+                  {unread > 99 ? '99+' : unread}
+                </Label>
+              </View>
+            )}
           </Pressable>
         </View>
         <Pressable

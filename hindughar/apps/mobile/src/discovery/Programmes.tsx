@@ -1,3 +1,4 @@
+import { CalendarDates } from './CalendarDates';
 import { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import ArrowRight from 'lucide-react-native/icons/arrow-right';
@@ -177,6 +178,7 @@ export function ProgrammeRow({ event }: { event: PublicEvent }) {
 export function CalendarList() {
   const area = useArea();
   const root = useRoot();
+  const [date, select] = useState<string>();
   const [filters, apply] = useState<string[]>([]);
   const [draft, setDraft] = useState<string[]>();
   return (
@@ -191,6 +193,7 @@ export function CalendarList() {
         label={'फ़िल्टर · ' + (filters.length || 'सभी')}
         onPress={() => setDraft(filters)}
       />
+      <CalendarDates date={date} select={select} />
       {draft && (
         <Overlay open title="कार्यक्रम का प्रकार" placement="sheet" onClose={() => setDraft(undefined)}>
           {Object.entries({ aarti: 'आरती', music: 'भजन और कीर्तन', fair: 'मेला' }).map(([id, label]) => {
@@ -222,16 +225,18 @@ export function CalendarList() {
           />
         </Overlay>
       )}
-      <Programmes categories={filters} />
+      <Programmes categories={filters} date={date} />
     </Page>
   );
 }
 
 export function Programmes({
+  date,
   home = false,
   templeId,
   categories,
 }: {
+  date?: string | undefined;
   home?: boolean;
   templeId?: string;
   categories?: string[];
@@ -241,6 +246,7 @@ export function Programmes({
   const scope = areaQuery(templeId ? pilotArea : area);
   const { currentData, isError, refetch } = publicApi.useListEventsQuery({
     ...scope,
+    ...(date ? { date } : {}),
     ...(categories?.length ? { categories } : {}),
     ...(templeId ? { templeIds: [templeId] } : {}),
   });
@@ -285,10 +291,14 @@ export function Programmes({
       {rows.map((row) => (
         <ProgrammeRow key={row.publicId} event={row} />
       ))}
-      {!rows.length && !pending.length && (
+      {!rows.length && !pending.length && !cancelled.length && (
         <Feedback
           message={
-            first ? 'इस क्षेत्र में अभी और कार्यक्रम नहीं हैं।' : 'अभी कोई नया कार्यक्रम तय नहीं है।'
+            date
+              ? 'इस तारीख के लिए कोई कार्यक्रम नहीं मिला।'
+              : first
+                ? 'इस क्षेत्र में अभी और कार्यक्रम नहीं हैं।'
+                : 'अभी कोई नया कार्यक्रम तय नहीं है।'
           }
           {...(!templeId && area.locality
             ? { action: { label: 'क्षेत्र बदलें', onPress: () => root.navigate('District') } }

@@ -7,7 +7,7 @@ import type { PublicEvent } from '@hg/types';
 import { Button, Feedback, Label } from '../ui/controls';
 import { Overlay } from '../ui/overlay';
 import { useRoot } from '../discovery/common';
-import { updateSave, useSaves } from './client';
+import { updateSave, useSaves, preferences, useDeviceData } from './client';
 
 const formatter = new Intl.DateTimeFormat('hi-IN', {
   timeZone: 'Asia/Kolkata',
@@ -17,7 +17,7 @@ const formatter = new Intl.DateTimeFormat('hi-IN', {
   minute: '2-digit',
   hour12: true,
 });
-const stamp = (time: string) => formatter.format(new Date(time)) + ' IST';
+export const stamp = (time: string) => formatter.format(new Date(time)) + ' IST';
 type Panel = 'choose' | 'blocked' | 'done' | 'quiet' | 'delete';
 const titles = {
   choose: 'कब याद दिलाएँ?',
@@ -41,6 +41,7 @@ async function askPermission() {
 
 export function Reminder({ event, current }: { event: PublicEvent; current: () => Promise<boolean> }) {
   const root = useRoot();
+  const muted = useDeviceData(preferences).data?.muted;
   const saved = useSaves().find((row) => row.publicId === event.publicId);
   const cancelled = event.state === 'cancelled';
   const trigger = resolveSave(event, pilotClock, saved?.leadHours).triggerAt;
@@ -101,6 +102,7 @@ export function Reminder({ event, current }: { event: PublicEvent; current: () =
   }
   return (
     <>
+      {muted && !cancelled && <Label tone="muted">सूचना सेटिंग में सभी अलर्ट बंद हैं।</Label>}
       {!cancelled && (
         <>
           {saved && (

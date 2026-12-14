@@ -1,6 +1,6 @@
 # HinduGhar · Frontend workspace
 
-Phase 6.7 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
+Phase 6.8 · Ayodhya · [Approved design](stitch-design/navigation.md) · [API contract](phase-4/README.md) · [Architecture](phase-2/README.md)
 
 The mobile, committee and admin development clients use fictional Ayodhya data. The mobile event history is read-only. Authentication and live integration remain separate work.
 
@@ -112,4 +112,17 @@ Scope, recent terms, follows and receipts are in memory. No data goes to a real 
 | E06–E07 | Try an empty form, then a reason and 1–180 visible characters. Retry unchanged text after a transport failure with the same key. The demo reference leaves publication unchanged. |
 | E08 | Open A104 from Updates. Confirm historical timing, cancellation reason, temple navigation and cancellation-only sharing. No reminder action is available. |
 
-Rebuild the native development client for Clipboard, Crypto and Notifications before device QA. Native permissions, settings, clipboard and sharing interact with the OS. Share only fictional information. Demo links deliberately use an invalid domain. Saves and reports use one in-memory mock installation and reset on restart. No local alarms, push registration, real delivery or committee submission occur. Before release connect installation credentials, hydrate and paginate listSaves, replace the pilot clock, reconcile revisions and permission changes server-side, and verify physical-device behavior on both platforms.
+Rebuild the native development client for Clipboard, Crypto and Notifications before device QA. Native permissions, settings, clipboard and sharing interact with the OS. Share only fictional information. Demo links deliberately use an invalid domain. Saves and reports use one in-memory mock installation and reset on restart. No local alarms, push registration, real delivery or committee submission occur. Before release connect installation credentials, replace the pilot clock, reconcile revisions and permission changes server-side, and verify physical-device behavior on both platforms.
+
+## Phase 6.8 · Saved, calendar and notification centre
+
+| Screen | Device QA checklist |
+|---|---|
+| V01 | Save A100 with a 1-hour reminder and A101 with a 24-hour reminder. A101 comes first. Quiet saves follow timed reminders. Reopen to edit. Dismiss removal or confirm and check temple follows stay intact. On a failed refresh, check the last successful fetch time and retry. |
+| C01 / C02 | Pick 16 January for A100, 17 January for A101 or 18 January for the cancellation. Combine type and locality. Return from detail and check date retention. Switch weeks or reset to all dates. |
+| N01 | The Home bell initially counts two unread device deliveries. Mark one read, filter, change locality, reopen the latest notice and open the weekly digest in Calendar. Family summaries are fetched separately only while signed in and focused. They route to the existing guarded family entry. |
+| P02 | Mute from notification settings. History, follows and saved choices stay intact. Check the muted message in Saved and event details, then unmute. |
+
+The pilot uses one temporary mock installation. Each focused device screen refreshes its data. Device lists read cursor pages and render ten rows at a time. The public event cache can show the previous check during a failed refresh in the same session. The calendar starts at the fixed pilot day in India. Device timestamps for fetches use the actual system clock.
+
+Before rollout, replace demo session and family access screens, connect installation registration, push delivery and durable storage, and load device pages incrementally with server unread totals for large inboxes. Follows still use the Phase 6.6 session store. Native behavior needs device QA.

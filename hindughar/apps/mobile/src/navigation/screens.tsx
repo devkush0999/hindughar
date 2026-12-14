@@ -1,11 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { publicApi, sessionActions, areaQuery, type RootState, type Session } from '@hg/api-client';
+import { sessionActions, type RootState, type Session } from '@hg/api-client';
 import { hindi } from '@hg/translations';
-import { Button, Card, Feedback, Label, Loader } from '../ui/controls';
+import { Button, Card, Feedback, Label } from '../ui/controls';
 import { destination } from './policy';
 import type { RootRoutes, ProfileRoutes } from './routes';
-import { Page, useRoot, useArea } from '../discovery/common';
+import { Page, useRoot } from '../discovery/common';
 export { CalendarList as Programme } from '../discovery/Programmes';
 
 export function useSession() {
@@ -17,30 +17,7 @@ export function useSession() {
       dispatch(next.kind === 'guest' ? sessionActions.ended() : sessionActions.changed(next)),
   };
 }
-export function Updates() {
-  const root = useRoot();
-  const { currentData, isError } = publicApi.useListEventsQuery(areaQuery(useArea()));
-  const rows = currentData?.items.filter((row) => row.state !== 'confirmed');
-  return (
-    <Page>
-      {isError ? (
-        <Feedback error message={hindi.error} />
-      ) : !rows ? (
-        <Loader label="सूचनाएँ आ रही हैं" />
-      ) : rows.length ? (
-        rows.map((row) => (
-          <Button
-            key={row.publicId}
-            label={row.title + ' · ' + hindi[row.state]}
-            onPress={() => root.navigate('Event', { publicId: row.publicId })}
-          />
-        ))
-      ) : (
-        <Feedback message="कोई नई सूचना नहीं है" />
-      )}
-    </Page>
-  );
-}
+export { Updates } from '../events/Updates';
 
 export function Overview({ navigation }: NativeStackScreenProps<ProfileRoutes, 'Overview'>) {
   const root = useRoot();

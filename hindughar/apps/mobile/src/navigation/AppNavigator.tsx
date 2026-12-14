@@ -1,3 +1,4 @@
+import { Preferences } from '../events/Updates';
 import { useEffect, useMemo } from 'react';
 import { Linking } from 'react-native';
 import {
@@ -61,9 +62,7 @@ function SavedStack() {
 function ProfileStack() {
   return <Profile.Navigator screenOptions={common}>
     <Profile.Screen name="Overview" component={Overview} options={{title:'प्रोफ़ाइल',headerLeft:menu}}/>
-    <Profile.Screen name="Preferences" options={{title:'सूचना सेटिंग'}}>
-      {() => <Note message="इस डेमो में रिमाइंडर बंद हैं।"/>}
-    </Profile.Screen>
+    <Profile.Screen name="Preferences" component={Preferences} options={{title:'सूचना सेटिंग'}}/>
   </Profile.Navigator>;
 }
 
