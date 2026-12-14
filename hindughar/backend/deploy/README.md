@@ -51,3 +51,9 @@ curl -fsS http://127.0.0.1:8080/readyz
 Point `api.hindughar.com` at the VM public IP. Allow TCP 80 and 443 in OCI and the host firewall. Restrict SSH ingress to the operator network. Add the supplied Caddy site block to the existing Caddy configuration, then validate and reload Caddy. Verify with `curl -fsS https://api.hindughar.com/readyz`. PostgreSQL port 5432 and Go port 8080 are used locally on the VM.
 
 Before replacing a release, keep the previous executable and a verified database backup. Apply new schema migrations according to the release plan. If a binary-only release fails readiness, restore the previous executable and restart the service.
+
+## Existing Mumbai A1 instance
+
+HinduGhar runs as `hindughar-api.service` beside the existing services. Its dedicated database is `hindughar` and its runtime role is `hindughar_api`. The API listens on 127.0.0.1:18084 on this host. Check it over authenticated SSH with `curl -fsS http://127.0.0.1:18084/readyz`.
+
+The host already serves HTTPS through Nginx. For the public API, create the `api.hindughar.com` A record at the domain's DNS provider, then add a dedicated Nginx virtual host proxying to 127.0.0.1:18084. Validate with `nginx -t`, reload Nginx and provision a TLS certificate for the new hostname with Certbot. Use the existing Nginx listener on ports 80 and 443.
