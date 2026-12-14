@@ -19,7 +19,9 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "build:web": "npm run build -w @hg/admin -w @hg/committee",
     "build:mobile": "npm run bundle -w @hg/mobile",
-    "check": "npm run typecheck && npm test && npm run build:web"
+    "check": "npm run api:check && npm run typecheck && npm test && npm run build:web",
+    "api:generate": "node packages/codegen/generate.mjs",
+    "api:check": "node packages/codegen/generate.mjs --check"
   },
   "devDependencies": {
     "@react-navigation/routers": "^7.6.6",
