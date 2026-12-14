@@ -21,3 +21,49 @@ export function sampleTransport(version: number) {
   return async (id: string): Promise<unknown> =>
     revisions.find(event => event.publicId === id && event.version === version);
 }
+
+import type { Temple } from '@hg/types';
+import { failure, type Transport } from '@hg/api-client';
+
+export const districtId = '00000000-0000-4000-8000-000000000002';
+const temple: Temple = {
+  id:initial.templeId, name:initial.templeName, districtId,
+  localityId:'00000000-0000-4000-8000-000000000003', verified:true,
+  landmark:'सरयू घाट',
+};
+
+// A deterministic transport works without browser service workers on native.
+export function mockTransport(version = 2): Transport {
+  return async ({operation, path, query, signal}) => {
+    if (signal.aborted) return {error:{status:0,code:'ABORTED'}};
+    const event = revisions.find(row => row.version === version);
+    const inScope = query?.districtId === districtId &&
+      (!query.localityId || query.localityId === temple.localityId);
+    switch (operation) {
+      case 'getEvent':
+        return event && path?.publicId === event.publicId ? {data:event} : {error:failure(404)};
+      case 'getTemple':
+        return path?.templeId === temple.id ? {data:temple} : {error:failure(404)};
+      case 'listDistricts':
+        return {data:{items:[{id:districtId,name:'अयोध्या'}]}};
+      case 'listLocalities':
+        return path?.districtId === districtId ? {data:{items:[{id:temple.localityId,name:'सरयू घाट'}]}} : {error:failure(404)};
+      case 'listEvents': {
+        const include = (key:string, value:string) => {
+          const values = query?.[key];
+          return !Array.isArray(values) || !values.length || values.includes(value);
+        };
+        const match = event && inScope && !query?.cursor && (!query?.date || query.date === event.localDay) &&
+          include('templeIds',temple.id) && include('categories',event.category) &&
+          (!query?.upcoming || event.state !== 'cancelled');
+        return {data:{items:match ? [event] : []}};
+      }
+      case 'searchTemples': {
+        const term = String(query?.q ?? '').trim().toLowerCase();
+        const match = inScope && !query?.cursor && (temple.name + ' shri anand mandir').includes(term);
+        return {data:{items:match ? [temple] : []}};
+      }
+      default: return {error:failure(503)};
+    }
+  };
+}
