@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/:route((?:hi/|mr/)?blog(?:/.*)?|(?:hi/|mr/)?blog-feed.xml|blog-sitemap.xml)",
+      "destination": "/api/guide?route=:route"
+    }
+  ]
+}

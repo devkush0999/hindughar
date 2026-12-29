@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /committee/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /orders/
+
+Sitemap: https://hindughar.com/blog-sitemap.xml
