@@ -21,6 +21,7 @@ form.addEventListener("submit", async (event) => {
     });
     if (!res.ok || !(await res.json()).ok) throw Error();
     form.reset();
+    window.dispatchEvent(new Event("hg:signup"));
     out.textContent = form.dataset.success;
   } catch {
     out.textContent = form.dataset.fail;
@@ -153,6 +154,7 @@ story.addEventListener("submit", async (e) => {
     if (!res.ok || !(await res.json()).ok) throw Error();
     story.hidden = true;
     thanks.hidden = false;
+    window.dispatchEvent(new Event("hg:contribution"));
     heading.textContent = data.temple;
     thanks.focus();
     modal.scrollTop = 0;

@@ -66,14 +66,19 @@ export async function readGuide(request: Request): Promise<Response> {
         )
         .replace("</main>", promo + "</main>");
     }
-    return new Response(body, {
+    const token = process.env.MIXPANEL_PROJECT_TOKEN ?? "";
+    const project = /^[a-zA-Z0-9]{32}$/.test(token) ? token : "";
+    const content = mime === "text/html"
+      ? body.replace("</head>", `<script defer src="/visitor.js" data-project="${project}"></script></head>`)
+      : body;
+    return new Response(content, {
       headers: {
         "Content-Type": mime + "; charset=utf-8",
         "Cache-Control": "public, max-age=0, s-maxage=60",
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Security-Policy":
-          "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          "default-src 'none'; script-src 'self'; connect-src https://api.mixpanel.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       },
     });
   } catch {
