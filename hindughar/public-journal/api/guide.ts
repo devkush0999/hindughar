@@ -24,7 +24,7 @@ export async function readGuide(request: Request): Promise<Response> {
     const mime = path.endsWith(".xml") ? "application/xml" : "text/html";
     if (!result.ok || !result.headers.get("Content-Type")?.startsWith(mime))
       throw Error("Reader offline");
-    const body = await result.text();
+    let body = await result.text();
     if (
       mime === "text/html" &&
       !body.includes('rel="canonical" href="https://hindughar.com/')
@@ -32,6 +32,34 @@ export async function readGuide(request: Request): Promise<Response> {
       throw Error("Incorrect publication");
     if (mime === "application/xml" && !body.startsWith("<?xml"))
       throw Error("Invalid XML");
+    if (mime === "text/html") {
+      const [home, title, preview, notify] = path.startsWith("/hi/")
+        ? ["/", "अपने ज़िले के मंदिरों से जुड़ें", "ऐप की झलक", "लॉन्च की सूचना पाएँ"]
+        : path.startsWith("/mr/")
+          ? [
+              "/mr/",
+              "आपल्या जिल्ह्यातील मंदिरांशी जोडलेले रहा",
+              "अ‍ॅपची झलक",
+              "लॉन्चची सूचना मिळवा",
+            ]
+          : [
+              "/en/",
+              "Stay connected to your local temples",
+              "Preview the app",
+              "Notify me at launch",
+            ];
+      const promo = `<section class="hg-app"><strong>${title}</strong><div><a href="${home}#app">${preview} →</a><a href="${home}#launch">${notify}</a></div></section>`;
+      body = body
+        .replace(
+          '<header><a href="https://hindughar.com/">HinduGhar',
+          '<header><a href="' + home + '">HinduGhar',
+        )
+        .replace(
+          "</style>",
+          ".hg-app{background:#701e39;color:#fff8ef;border-radius:20px;padding:28px;margin:36px auto 0}.hg-app strong{font-size:1.4em}.hg-app div{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}.hg-app a{color:white}.hg-app a:last-child{background:#ffc371;color:#42132b;padding:10px 15px;border-radius:12px;text-decoration:none}</style>",
+        )
+        .replace("</main>", promo + "</main>");
+    }
     return new Response(body, {
       headers: {
         "Content-Type": mime + "; charset=utf-8",

@@ -1,3 +1,11 @@
-# HinduGhar public journal
+# HinduGhar public site
 
-Standalone Vercel project. Deploy this directory only. It includes no admin, committee or demo data. Attach hindughar.com only after DNS approval. Confirm canonical links, RSS and /blog-sitemap.xml after the first article. Existing staff and committee deployments remain private.
+This standalone Vercel project builds the Hindi, English and Marathi landing pages. Edit build.ts, art.ts and public/site.css, then run npm ci, npm run build and npm test on Node 24. The generated pages and illustrations are checked in for static previews. Guides use only the public CMS reader. The latest three posts come from the matching RSS feed. The fallback invites community research while feeds are empty.
+
+The launch form requests consent for one launch email. It does not send mail. The WhatsApp group link and WhatsApp sharing are independent of signup. Keep the app preview clearly marked as illustrative. Update the calls to action in build.ts and api/guide.ts when verified app store links exist.
+
+## Launch operations
+
+Only the production Vercel project can obtain short-lived Google credentials via the hindughar-launch workload identity pool. The launch-list service account has only datastore.entities.create at project level. Never expose this identity or the CMS keys to clients. The website function creates launchSignups documents in hindughar-cms. The deterministic email digest deduplicates signups. Firestore rules block direct client access. Request throttling is per function instance.
+
+An authorized owner must review the private list in Firestore, honor removals, send only the agreed notice and clean up after launch. There is no newsletter subscription or automatic campaign. No staff or committee portals are served by this project.

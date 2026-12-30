@@ -8,3 +8,4 @@ Disallow: /checkout/
 Disallow: /orders/
 
 Sitemap: https://hindughar.com/blog-sitemap.xml
+Sitemap: https://hindughar.com/sitemap.xml

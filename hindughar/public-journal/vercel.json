@@ -6,5 +6,26 @@
       "source": "/:route((?:hi/|mr/)?blog(?:/.*)?|(?:hi/|mr/)?blog-feed.xml|blog-sitemap.xml)",
       "destination": "/api/guide?route=:route"
     }
+  ],
+  "buildCommand": "node --experimental-strip-types build.ts",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
   ]
 }
