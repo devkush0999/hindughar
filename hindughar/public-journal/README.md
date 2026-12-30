@@ -9,3 +9,7 @@ The launch form requests consent for one launch email. It does not send mail. Th
 Only the production Vercel project can obtain short-lived Google credentials via the hindughar-launch workload identity pool. The launch-list service account has only datastore.entities.create at project level. Never expose this identity or the CMS keys to clients. The website function creates launchSignups documents in hindughar-cms. The deterministic email digest deduplicates signups. Firestore rules block direct client access. Request throttling is per function instance.
 
 An authorized owner must review the private list in Firestore, honor removals, send only the agreed notice and clean up after launch. There is no newsletter subscription or automatic campaign. No staff or committee portals are served by this project.
+
+## Community submissions
+
+Homepages include five prompts for Jaunpur and a blank suggestion form for other districts. The public POST handler accepts a separate temple payload. Records in hindughar-cms → Firestore → templeSuggestions start with status pending. Filter by status and order by createdAt in Firebase Console. Access is limited to authorized project personnel. Review location and source details before using a lead. Treat free text as untrusted. Do not publish raw stories or pass them to an AI service. The form collects consent for private review only. The invitation link never contains a submission. Remove spam and personal details during review.

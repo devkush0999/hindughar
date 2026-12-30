@@ -1,30 +1,108 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import {readGuide} from "./api/guide.ts";
+import { readFileSync } from "node:fs";
+import { readGuide } from "./api/guide.ts";
 import launch from "./api/launch.ts";
 import "./build.ts";
 
-for (const [lang,home,blog] of [["hi","/","/hi/blog/"],["en","/en/","/blog/"],["mr","/mr/","/mr/blog/"]]){
- test(lang+" article and homepage promote the same app",async t=>{
- const html=readFileSync("public"+home+"index.html","utf8");
- for(const pattern of ['lang="'+lang+'"','href="'+blog+'"','id="launch"','id="app"','https://chat.whatsapp.com/','https://wa.me/','type="checkbox" required'])assert(html.includes(pattern),pattern);
- const url="https://hindughar.com"+blog+"story/";
- t.mock.method(globalThis,"fetch",async urlIn=>{
- assert.equal(urlIn,'https://admin.namobudh.com/read/hindughar'+blog+'story/');
- return new Response('<link rel="canonical" href="'+url+'"><style></style><main><article>Story</article></main>',{headers:{'content-type':'text/html'}})
- });
- const resp=await readGuide(new Request(url));
- assert.equal(resp.status,200);
- const body=await resp.text();
- for(const id of ['#app','#launch'])assert(body.includes('href="'+home+id+'"'))
- })
+for (const [lang, home, blog] of [
+  ["hi", "/", "/hi/blog/"],
+  ["en", "/en/", "/blog/"],
+  ["mr", "/mr/", "/mr/blog/"],
+]) {
+  test(lang + " article and homepage promote the same app", async (t) => {
+    const html = readFileSync("public" + home + "index.html", "utf8");
+    for (const pattern of [
+      'lang="' + lang + '"',
+      'href="' + blog + '"',
+      'id="launch"',
+      'id="app"',
+      "https://chat.whatsapp.com/",
+      "https://wa.me/",
+      'type="checkbox" required',
+    ])
+      assert(html.includes(pattern), pattern);
+    const url = "https://hindughar.com" + blog + "story/";
+    t.mock.method(globalThis, "fetch", async (urlIn) => {
+      assert.equal(
+        urlIn,
+        "https://admin.namobudh.com/read/hindughar" + blog + "story/",
+      );
+      return new Response(
+        '<link rel="canonical" href="' +
+          url +
+          '"><style></style><main><article>Story</article></main>',
+        { headers: { "content-type": "text/html" } },
+      );
+    });
+    const resp = await readGuide(new Request(url));
+    assert.equal(resp.status, 200);
+    const body = await resp.text();
+    for (const id of ["#app", "#launch"])
+      assert(body.includes('href="' + home + id + '"'));
+  });
 }
-test('signup requires consent, correct origin and valid input',async()=>{
- const send=(body,origin='https://hindughar.com')=>launch.fetch(new Request('https://hindughar.com/api/launch/',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)})).then(r=>r.status);
- const valid={email:'qa@example.invalid',lang:'hi',consent:true};
- assert.equal(await send({...valid,consent:false}),400);
- assert.equal(await send({...valid,email:'bad'}),400);
- assert.equal(await send(valid,'https://example.org'),403);
- assert.equal(await send({...valid,website:'trap'}),200)
-})
+test("signup requires consent, correct origin and valid input", async () => {
+  const send = (body, origin = "https://hindughar.com") =>
+    launch
+      .fetch(
+        new Request("https://hindughar.com/api/launch/", {
+          method: "POST",
+          headers: { origin, "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+      )
+      .then((r) => r.status);
+  const valid = { email: "qa@example.invalid", lang: "hi", consent: true };
+  assert.equal(await send({ ...valid, consent: false }), 400);
+  assert.equal(await send({ ...valid, email: "bad" }), 400);
+  assert.equal(await send(valid, "https://example.org"), 403);
+  assert.equal(await send({ ...valid, website: "trap" }), 200);
+});
+
+import { submission } from "./api/launch.ts";
+test("temple suggestions are private, separate and validated", async () => {
+  const data = {
+    kind: "temple",
+    temple: "त्रिलोचन महादेव",
+    village: "रेहटी",
+    district: "जौनपुर",
+    state: "उत्तर प्रदेश",
+    lang: "hi",
+    story: "याद",
+    consent: true,
+  };
+  const item = submission({
+    ...data,
+    status: "published",
+    email: "no@example.invalid",
+  });
+  assert.equal(item.collection, "templeSuggestions");
+  assert.equal(item.fields.status.stringValue, "pending");
+  assert(!item.fields.email);
+  assert.equal(
+    item.seed,
+    submission({ ...data, temple: "  " + data.temple }).seed,
+  );
+  assert.notEqual(item.seed, submission({ ...data, story: "" }).seed);
+  for (const patch of [
+    { temple: " " },
+    { district: "" },
+    { state: "123" },
+    { story: "a".repeat(1201) },
+    { consent: false },
+    { lang: "fr" },
+    { story: "Call 9988776655" },
+    { story: "https://example.org" },
+  ])
+    assert.equal(submission({ ...data, ...patch }), null);
+  const req = new Request("https://hindughar.com/api/launch/", {
+    method: "POST",
+    headers: {
+      origin: "https://hindughar.com",
+      "Content-Type": "application/json",
+    },
+    body: " ".repeat(17000),
+  });
+  assert.equal((await launch.fetch(req)).status, 413);
+});

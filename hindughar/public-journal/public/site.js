@@ -1,4 +1,4 @@
-const form = document.querySelector("form");
+const form = document.querySelector("#launch form");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button"),
@@ -65,3 +65,100 @@ async function stories() {
   if (cards.length) section.replaceChildren(...cards);
 }
 stories().catch(() => {});
+
+const modal = document.querySelector("#story-dialog");
+const story = modal.querySelector("form");
+const field = (name) => story.elements.namedItem(name);
+const places = document.querySelector(".places");
+const heading = modal.querySelector("h2");
+const thanks = modal.querySelector(".thanks");
+const note = story.querySelector("output");
+const question = story.querySelector("#question");
+const updateCount = () => {
+  story.querySelector("#limit").textContent =
+    field("story").value.length + " / 1200";
+};
+let topic;
+function contribute(place) {
+  if (topic !== place || story.hidden) {
+    story.reset();
+    note.textContent = "";
+    if (place) {
+      field("temple").value = place.querySelector("b").textContent;
+      field("village").value = place.querySelector("small").textContent;
+      field("district").value = places.dataset.district;
+      field("state").value = places.dataset.state;
+    }
+  }
+  topic = place;
+  story.hidden = false;
+  thanks.hidden = true;
+  heading.textContent = place
+    ? heading.dataset.memory
+    : heading.dataset.suggestTitle;
+  question.textContent = place?.dataset.question || question.dataset.prompt;
+  field("story").required = !!place;
+  story.querySelector("#optional").hidden = !!place;
+  updateCount();
+  modal.showModal();
+}
+document.querySelector("[data-suggest]").onclick = () => contribute(null);
+for (const place of places.querySelectorAll("button"))
+  place.onclick = () => contribute(place);
+modal.querySelector(".close").onclick = () => modal.close();
+thanks.querySelector('a[href="#launch"]').onclick = () => modal.close();
+story.addEventListener("input", () => {
+  updateCount();
+  note.textContent = "";
+  if (topic && field("temple").value !== topic.querySelector("b").textContent)
+    question.textContent = question.dataset.prompt;
+});
+story.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const submit = story.querySelector("button");
+  if (submit.disabled) return;
+  const data = Object.fromEntries(new FormData(story));
+  if (
+    [
+      "temple",
+      "village",
+      "district",
+      "state",
+      ...(topic ? ["story"] : []),
+    ].some((k) => !data[k].trim())
+  ) {
+    note.textContent = story.dataset.invalid;
+    return;
+  }
+  submit.disabled = true;
+  note.textContent = "…";
+  const current = topic;
+  try {
+    const res = await fetch(story.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        consent: field("consent").checked,
+        kind: "temple",
+        lang: document.documentElement.lang,
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (current !== topic) return;
+    if (res.status === 400) {
+      note.textContent = story.dataset.invalid;
+      return;
+    }
+    if (!res.ok || !(await res.json()).ok) throw Error();
+    story.hidden = true;
+    thanks.hidden = false;
+    heading.textContent = data.temple;
+    thanks.focus();
+    modal.scrollTop = 0;
+  } catch {
+    note.textContent = story.dataset.fail;
+  } finally {
+    submit.disabled = false;
+  }
+});

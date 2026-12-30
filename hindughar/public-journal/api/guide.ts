@@ -48,7 +48,13 @@ export async function readGuide(request: Request): Promise<Response> {
               "Preview the app",
               "Notify me at launch",
             ];
-      const promo = `<section class="hg-app"><strong>${title}</strong><div><a href="${home}#app">${preview} →</a><a href="${home}#launch">${notify}</a></div></section>`;
+      const contribute =
+        home === "/"
+          ? "अपना मंदिर सुझाएँ"
+          : home === "/mr/"
+            ? "मंदिर सुचवा"
+            : "Suggest a temple";
+      const promo = `<section class="hg-app"><strong>${title}</strong><div><a href="${home}#community">${contribute} →</a><a href="${home}#app">${preview} →</a><a href="${home}#launch">${notify}</a></div></section>`;
       body = body
         .replace(
           '<header><a href="https://hindughar.com/">HinduGhar',
