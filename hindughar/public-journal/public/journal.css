@@ -1,0 +1,151 @@
+@font-face {
+  font-family: Mukta;
+  src: url(/fonts/mukta-devanagari-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Mukta;
+  src: url(/fonts/mukta-devanagari-700-normal.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url(/fonts/lora.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/fonts/dm-sans.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+body {
+  font-family: DM, Mukta, sans-serif;
+  color: #371d28;
+  background: #fffbf2;
+}
+header,
+main,
+footer {
+  width: min(96%, 1120px);
+}
+header > a,
+h1,
+h2 {
+  font-family: Lora, Mukta, serif;
+  color: #61223b;
+  letter-spacing: normal;
+}
+header > a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+header > a:before {
+  content: "";
+  width: 34px;
+  height: 42px;
+  background: url(/mark.svg) center/contain no-repeat;
+}
+header nav a[aria-current] {
+  background: #772343;
+  color: #fff;
+  border-radius: 32px;
+  padding: 5px 13px;
+}
+main > h1 {
+  padding: 62px 5%;
+  background:
+    linear-gradient(90deg, #faead4 36%, transparent 69%),
+    url(/dawn.webp) right 36%/65% auto no-repeat;
+  border-radius: 22px;
+}
+.cards a {
+  background: white;
+  border: 1px solid #ebdccb;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #38122008;
+}
+.cards a:before {
+  content: "";
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 1.6;
+  background: url(/rituals.webp) right center/302% auto;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+.cards a:only-child:before {
+  float: left;
+  margin: 0 26px 8px 0;
+}
+.cards h2 {
+  margin-top: 6px;
+}
+.cards a:hover {
+  box-shadow: 0 10px 28px #38122014;
+}
+article p {
+  line-height: 1.82;
+}
+article h1 {
+  font-size: clamp(35px, 4vw, 52px);
+}
+.hg-app {
+  background: linear-gradient(115deg, #812846, #51152d);
+  color: #fff8ef;
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 44px);
+  margin: 36px auto 0;
+}
+.hg-app strong {
+  font-size: 1.4em;
+}
+.hg-app div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.hg-app a {
+  color: white;
+}
+.hg-app a:last-child {
+  background: #ffc371;
+  color: #42132b;
+  padding: 10px 18px;
+  border-radius: 32px;
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  header,
+  main,
+  footer {
+    padding-inline: 14px;
+  }
+  header {
+    padding-block: 14px;
+    gap: 8px;
+  }
+  header nav {
+    gap: 12px;
+    font-size: 16px;
+  }
+  main > h1 {
+    font-size: 30px;
+    padding: 30px 14px;
+    background:
+      linear-gradient(90deg, #faead4 30%, #faead49c 55%, transparent),
+      url(/dawn.webp) right 23% / cover;
+  }
+  .cards a:only-child:before {
+    float: none;
+    margin: 0 auto 15px;
+  }
+  .hg-app div {
+    gap: 10px 18px;
+  }
+}

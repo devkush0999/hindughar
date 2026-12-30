@@ -54,23 +54,34 @@ export async function readGuide(request: Request): Promise<Response> {
           : home === "/mr/"
             ? "मंदिर सुचवा"
             : "Suggest a temple";
-      const promo = `<section class="hg-app"><strong>${title}</strong><div><a href="${home}#community">${contribute} →</a><a href="${home}#app">${preview} →</a><a href="${home}#launch">${notify}</a></div></section>`;
+      const find =
+        home === "/"
+          ? "मंदिर खोजें"
+          : home === "/mr/"
+            ? "मंदिर शोधा"
+            : "Find a temple";
+      const promo = `<section class="hg-app"><strong>${title}</strong><div><a href="${home}#temples">${find} →</a><a href="${home}#community">${contribute} →</a><a href="${home}#app">${preview} →</a><a href="${home}#launch">${notify}</a></div></section>`;
       body = body
         .replace(
           '<header><a href="https://hindughar.com/">HinduGhar',
           '<header><a href="' + home + '">HinduGhar',
         )
+        .replace('href="https://hindughar.com/">', 'href="' + home + '">')
         .replace(
-          "</style>",
-          ".hg-app{background:#701e39;color:#fff8ef;border-radius:20px;padding:28px;margin:36px auto 0}.hg-app strong{font-size:1.4em}.hg-app div{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}.hg-app a{color:white}.hg-app a:last-child{background:#ffc371;color:#42132b;padding:10px 15px;border-radius:12px;text-decoration:none}</style>",
+          "</head>",
+          '<link rel="stylesheet" href="/journal.css"><link rel="icon" href="/mark.svg"></head>',
         )
         .replace("</main>", promo + "</main>");
     }
     const token = process.env.MIXPANEL_PROJECT_TOKEN ?? "";
     const project = /^[a-zA-Z0-9]{32}$/.test(token) ? token : "";
-    const content = mime === "text/html"
-      ? body.replace("</head>", `<script defer src="/visitor.js" data-project="${project}"></script></head>`)
-      : body;
+    const content =
+      mime === "text/html"
+        ? body.replace(
+            "</head>",
+            `<script defer src="/visitor.js" data-project="${project}"></script></head>`,
+          )
+        : body;
     return new Response(content, {
       headers: {
         "Content-Type": mime + "; charset=utf-8",
@@ -78,7 +89,7 @@ export async function readGuide(request: Request): Promise<Response> {
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Security-Policy":
-          "default-src 'none'; script-src 'self'; connect-src https://api.mixpanel.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          "default-src 'none'; script-src 'self'; connect-src https://api.mixpanel.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       },
     });
   } catch {

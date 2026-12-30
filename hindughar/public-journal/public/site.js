@@ -87,7 +87,7 @@ function contribute(place) {
     if (place) {
       field("temple").value = place.querySelector("b").textContent;
       field("village").value = place.querySelector("small").textContent;
-      field("district").value = places.dataset.district;
+      field("district").value = place.dataset.district;
       field("state").value = places.dataset.state;
     }
   }
@@ -103,9 +103,11 @@ function contribute(place) {
   updateCount();
   modal.showModal();
 }
-document.querySelector("[data-suggest]").onclick = () => contribute(null);
-for (const place of places.querySelectorAll("button"))
-  place.onclick = () => contribute(place);
+document
+  .querySelectorAll("[data-suggest]")
+  .forEach((b) => (b.onclick = () => contribute(null)));
+for (const place of places.querySelectorAll("article"))
+  place.querySelector("[data-memory]").onclick = () => contribute(place);
 modal.querySelector(".close").onclick = () => modal.close();
 thanks.querySelector('a[href="#launch"]').onclick = () => modal.close();
 story.addEventListener("input", () => {
@@ -164,3 +166,183 @@ story.addEventListener("submit", async (e) => {
     submit.disabled = false;
   }
 });
+
+const nav = document.querySelector("nav");
+const toggle = document.querySelector(".hamburger");
+function changeMenu(open) {
+  nav.classList.toggle("expanded", open);
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.onclick = () => changeMenu(!nav.classList.contains("expanded"));
+document.addEventListener("click", (e) => {
+  if (!toggle.contains(e.target)) changeMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("expanded")) {
+    changeMenu(false);
+    toggle.focus();
+  }
+});
+const tabs = [...document.querySelectorAll(".steps button")];
+tabs.forEach(
+  (tab) =>
+    (tab.onclick = () => {
+      for (const item of tabs) {
+        item.setAttribute("aria-pressed", String(item === tab));
+        document.getElementById(item.getAttribute("aria-controls")).hidden =
+          item !== tab;
+      }
+    }),
+);
+const cards = [...places.querySelectorAll("article")];
+const filters = [...document.querySelectorAll("[data-filter]")];
+const finder = document.querySelector("#find");
+const key = "hg.temples.v1";
+const normalize = (s) =>
+  s
+    .normalize("NFKD")
+    .replace(/\u093c/g, "")
+    .toLowerCase()
+    .trim();
+function readList() {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return new Set(
+      cards
+        .map((c) => c.dataset.id)
+        .filter((id) => Array.isArray(data) && data.includes(id)),
+    );
+  } catch {
+    return new Set();
+  }
+}
+let saved = readList(),
+  filter = "0";
+function update() {
+  const words = normalize(finder.value).split(/\s+/);
+  let count = 0;
+  for (const c of cards) {
+    const keep = saved.has(c.dataset.id);
+    const haystack = normalize(
+      [
+        c.dataset.key,
+        c.dataset.district,
+        c.querySelector("b").textContent,
+        c.querySelector("small").textContent,
+      ].join(" "),
+    );
+    c.hidden =
+      !(
+        filter === "0" ||
+        filter === c.dataset.area ||
+        (filter === "3" && keep)
+      ) || !words.every((w) => haystack.includes(w));
+    if (!c.hidden) count++;
+    c.querySelector(".save").setAttribute("aria-pressed", String(keep));
+  }
+  document.querySelector("#saved-count").textContent = saved.size;
+  document.querySelector("#results").textContent = count + " / " + cards.length;
+  document.querySelector("#no-results").hidden = count !== 0;
+}
+filters.forEach(
+  (b) =>
+    (b.onclick = () => {
+      filter = b.dataset.filter;
+      for (const f of filters) f.setAttribute("aria-pressed", String(f === b));
+      if (filter === "0") finder.value = "";
+      update();
+    }),
+);
+finder.oninput = update;
+window.addEventListener("storage", (e) => {
+  if (e.key === key || !e.key) {
+    saved = readList();
+    update();
+  }
+});
+const visit = document.querySelector("#visit"),
+  date = visit.querySelector("input");
+visit.querySelector(".close").onclick = () => visit.close();
+let selectedPlace;
+for (const card of cards) {
+  card.querySelector(".save").onclick = () => {
+    const id = card.dataset.id;
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    update();
+    try {
+      localStorage.setItem(key, JSON.stringify([...saved]));
+    } catch {
+      document.querySelector("#results").textContent = {
+        hi: "इस बार सूची सिर्फ़ पेज खुला रहने तक रहेगी।",
+        en: "Saved for this page only.",
+        mr: "यादी फक्त हे पान उघडे असेपर्यंत राहील.",
+      }[document.documentElement.lang];
+    }
+  };
+  card.querySelector("[data-plan]").onclick = () => {
+    selectedPlace = card;
+    visit.querySelector("h2").textContent = card.querySelector("b").textContent;
+    const now = new Date();
+    date.min = new Date(+now - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10);
+    date.value = date.min;
+    visit.showModal();
+  };
+}
+update();
+visit.querySelector("form").onsubmit = (e) => {
+  e.preventDefault();
+  const name = selectedPlace.querySelector("b").textContent;
+  const start = date.value.replaceAll("-", "");
+  const end = new Date(date.valueAsNumber + 86400000)
+    .toISOString()
+    .slice(0, 10)
+    .replaceAll("-", "");
+  const stamp =
+    new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//HinduGhar//Visit//EN",
+    "BEGIN:VEVENT",
+    "UID:" + selectedPlace.dataset.id + "-" + start + "@hindughar.com",
+    "DTSTAMP:" + stamp,
+    "DTSTART;VALUE=DATE:" + start,
+    "DTEND;VALUE=DATE:" + end,
+    "SUMMARY:" + name,
+    "LOCATION:" +
+      selectedPlace.querySelector("small").textContent +
+      " - " +
+      selectedPlace.dataset.district,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+  const encoder = new TextEncoder();
+  const ics =
+    lines
+      .map((line) => {
+        let out = "",
+          len = 0;
+        for (const char of line) {
+          const bytes = encoder.encode(char).length;
+          if (len + bytes > 75) {
+            out += "\r\n ";
+            len = 1;
+          }
+          out += char;
+          len += bytes;
+        }
+        return out;
+      })
+      .join("\r\n") + "\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([ics], { type: "text/calendar;charset=utf-8" }),
+  );
+  a.download = "HinduGhar-" + start + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  visit.close();
+};

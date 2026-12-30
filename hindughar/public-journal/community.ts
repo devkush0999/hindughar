@@ -1,12 +1,14 @@
+import { directory } from "./directory.ts";
 type Translate = (hi: string, en: string, mr: string) => string;
 export function communitySection(
   t: Translate,
   invite: string,
   home: string,
   share: string,
+  blog: string,
+  saved: string,
+  plan: string,
 ) {
-  const district = t("जौनपुर", "Jaunpur", "जौनपूर");
-  const state = t("उत्तर प्रदेश", "Uttar Pradesh", "उत्तर प्रदेश");
   const places = [
     [
       t(
@@ -73,12 +75,14 @@ export function communitySection(
   const send = `<a class="invite" href="https://wa.me/?text=${encodeURIComponent(invitation + " https://hindughar.com" + home + "#community")}" target="_blank" rel="noopener noreferrer">${share}${t("किसी अपने को बुलाएँ", "Invite friends and family", "आप्तांना आमंत्रण द्या")}</a>`;
   const field = (name: string, label: string, max = 80) =>
     `<label>${label}<input required maxlength="${max}" type="text" name="${name}" autocomplete="off"></label>`;
-  return `<section id="community" class="wrap gather"><div class="pitch">
+  return {
+    temples: directory(t, places, blog, saved, plan),
+    gather: `<section id="community" class="wrap gather"><div class="pitch">
  <strong class="kicker">${t("मंदिर कथाएँ · जौनपुर", "Temple stories · Jaunpur", "मंदिरांच्या कथा · जौनपूर")}</strong>
- <h2>${t("एक ज़िला, पाँच मंदिर।<br>आपको क्या याद है?", "One district, five temples.<br>What do you remember?", "एक जिल्हा, पाच मंदिरे.<br>तुम्हाला काय आठवतं?")}</h2>
+ <h2>${t("आपके मंदिर की कहानी कौन सुनाएगा?", "What do you remember about your temple?", "तुमच्या मंदिराची कोणती आठवण आहे?")}</h2>
  <p>${t("पहली बार मेले जाना, दादी के हाथ का प्रसाद या कोई पुरानी लोककथा। जौनपुर से शुरुआत कर रहे हैं। आप भारत के किसी भी ज़िले का मंदिर सुझा सकते हैं।", "A first visit to the fair, a family ritual or a legend you grew up with. We’re starting in Jaunpur and welcome suggestions from any district in India.", "पहिली जत्रा, आजीच्या हातचा प्रसाद किंवा एखादी जुनी लोककथा. सुरुवात जौनपूरपासून करतोय. भारताच्या कोणत्याही जिल्ह्यातील मंदिर सुचवा.")}</p>
  <button class="btn" type="button" data-suggest>＋ ${suggest}</button></div>
- <div class="places" data-state="${state}" data-district="${district}">${places.map(([name, village, question], i) => `<button type="button" data-question="${question}" aria-label="${name} · ${write}"><span>0${i + 1}</span><span><b>${name}</b><small>${village}</small></span><span aria-hidden="true">↗</span></button>`).join("")}</div>
+ <div class="art art1 family"></div>
  <div id="whatsapp" class="circle"><div><h3>${t("अपने गाँव की बात WhatsApp पर करें", "Meet other temple storytellers", "WhatsApp वर गावच्या गोष्टी सांगा")}</h3><p>${t("ग्रुप में अपने ज़िले का नाम लिखकर शुरुआत करें। आपका फ़ोन नंबर सदस्यों को दिख सकता है।", "Introduce yourself with your district. Members may see your phone number.", "गटात आपल्या जिल्ह्याचे नाव लिहून सुरुवात करा. सदस्यांना तुमचा फोन नंबर दिसू शकतो.")}</p></div><div>${invite}${send}</div></div>
  </section>
  <dialog aria-labelledby="story-heading" id="story-dialog">
@@ -96,5 +100,6 @@ export function communitySection(
  <output role="status"></output>
  <button type="submit" class="btn">${t("समीक्षा के लिए भेजें", "Send for review", "तपासणीसाठी पाठवा")} →</button>
  </form>
- <div hidden class="thanks" tabindex="-1"><p>${t("आपकी जानकारी टीम को मिल गई है। यह अपने आप सार्वजनिक नहीं होगी। अब किसी ऐसे व्यक्ति को बुलाएँ जिसे इस मंदिर की कहानी याद हो।", "Our team received your contribution. It won’t appear publicly by default. Invite someone who knows this temple’s story.", "तुमची माहिती आम्हाला मिळाली. ती आपोआप प्रकाशित होणार नाही. ही कथा माहीत असलेल्या व्यक्तीला आमंत्रण द्या.")}</p>${send}<a class="btn" href="#launch">${t("ऐप लॉन्च की सूचना पाएँ", "Get the launch email", "अ‍ॅपची सूचना मिळवा")}</a></div></dialog>`;
+ <div hidden class="thanks" tabindex="-1"><p>${t("आपकी जानकारी टीम को मिल गई है। यह अपने आप सार्वजनिक नहीं होगी। अब किसी ऐसे व्यक्ति को बुलाएँ जिसे इस मंदिर की कहानी याद हो।", "Our team received your contribution. It won’t appear publicly by default. Invite someone who knows this temple’s story.", "तुमची माहिती आम्हाला मिळाली. ती आपोआप प्रकाशित होणार नाही. ही कथा माहीत असलेल्या व्यक्तीला आमंत्रण द्या.")}</p>${send}<a class="btn" href="#launch">${t("ऐप लॉन्च की सूचना पाएँ", "Get the launch email", "अ‍ॅपची सूचना मिळवा")}</a></div></dialog>`,
+  };
 }

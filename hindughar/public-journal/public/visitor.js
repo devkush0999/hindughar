@@ -119,7 +119,7 @@
     const [notice, yes, no, change] =
       info.language === "hi"
         ? [
-            "पेज और क्लिक समझने के लिए Mixpanel को एक यादृच्छिक ब्राउज़र आईडी और गतिविधि भेजें?",
+            "पेज और क्लिक समझने के लिए Mixpanel को आपकी गतिविधि और एक रैंडम ब्राउज़र आईडी भेजें?",
             "अनुमति दें",
             "नहीं",
             "एनालिटिक्स बदलें",
@@ -169,7 +169,9 @@
     if (consent()) button(change, ask);
     else ask();
     const main = document.querySelector("main");
-    if (!consent() && main) main.prepend(panel);
+    const quick = document.querySelector(".quick");
+    if (!consent() && quick) quick.after(panel);
+    else if (!consent() && main) main.prepend(panel);
     else document.body.append(panel);
   }
   function navigate() {

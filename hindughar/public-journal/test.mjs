@@ -22,6 +22,11 @@ for (const [lang, home, blog] of [
       'type="checkbox" required',
     ])
       assert(html.includes(pattern), pattern);
+    assert.equal(html.match(/data-area=/g)?.length, 8);
+    assert.equal(html.match(/data-plan/g)?.length, 8);
+    assert.equal(html.match(/aria-controls="sample-/g)?.length, 4);
+    for (const asset of ["dawn.webp", "rituals.webp", "journal.css"])
+      assert(readFileSync("public/" + asset).length > 0);
     const url = "https://hindughar.com" + blog + "story/";
     t.mock.method(globalThis, "fetch", async (urlIn) => {
       assert.equal(
@@ -38,7 +43,7 @@ for (const [lang, home, blog] of [
     const resp = await readGuide(new Request(url));
     assert.equal(resp.status, 200);
     const body = await resp.text();
-    for (const id of ["#app", "#launch"])
+    for (const id of ["#temples", "#app", "#launch"])
       assert(body.includes('href="' + home + id + '"'));
   });
 }

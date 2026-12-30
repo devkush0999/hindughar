@@ -1,3 +1,4 @@
+import { experience } from "./experience.ts";
 import { communitySection } from "./community.ts";
 import { scene } from "./art.ts";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -29,7 +30,7 @@ writeFileSync("public/ghat.svg", scene);
 writeFileSync("public/mark.svg", icon);
 const write = (path: string, html: string) => {
   mkdirSync("public" + path, { recursive: true });
-  writeFileSync("public" + path + "index.html", html);
+  writeFileSync("public" + path + "index.html", html.replace(/ +$/gm, ""));
 };
 const entries = Object.entries(languages);
 for (const [i, [lang, [language, home, blog]]] of entries.entries()) {
@@ -40,9 +41,9 @@ for (const [i, [lang, [language, home, blog]]] of entries.entries()) {
     "तुमच्या जिल्ह्यातील मंदिरे आणि त्यांच्या कथा",
   );
   const desc = t(
-    "अपने गाँव के मंदिर की कहानी बताएं। जल्द ही HinduGhar ऐप पर आरती, मेले और स्थानीय कार्यक्रमों की जानकारी भी पाएँ।",
-    "Share the story of a local temple. Soon you’ll be able to follow aarti times, fairs and community events in the HinduGhar app.",
-    "तुमच्या गावच्या मंदिराची कथा सांगा. लवकरच HinduGhar अ‍ॅपवर आरतीच्या वेळा, जत्रा आणि स्थानिक कार्यक्रमांची माहिती मिळवा.",
+    "अपने ज़िले के मंदिर खोजें, उनकी कहानियाँ पढ़ें और परिवार के साथ अगली यात्रा की योजना बनाएँ।",
+    "Discover temples in your district, read their stories and plan your next visit with family.",
+    "तुमच्या जिल्ह्यातील मंदिरे शोधा, त्यांच्या कथा वाचा आणि कुटुंबासोबत पुढच्या भेटीचे नियोजन करा.",
   );
   const tour = t("ऐप की झलक", "App preview", "अ‍ॅपची झलक"),
     guides = t("मंदिर गाइड", "Temple guides", "मंदिर मार्गदर्शिका"),
@@ -54,59 +55,44 @@ for (const [i, [lang, [language, home, blog]]] of entries.entries()) {
       "WhatsApp गटात सामील व्हा",
     );
   const logo = `<a class="logo" href="${home}"><img alt="" src="/mark.svg" width="38" height="42">HinduGhar</a>`;
-  const list = [
-    [
-      ico("pin"),
-      t("अपने इलाके में खोजें", "Explore your neighbourhood", "आपल्या परिसरात शोधा"),
-      t(
-        "ज़िले, गाँव या मंदिर के नाम से खोजें और अपनी अगली यात्रा की योजना बनाएँ।",
-        "Find a temple by district, village or name and plan your next visit.",
-        "जिल्हा, गाव किंवा मंदिराच्या नावाने शोधा आणि पुढच्या भेटीचे नियोजन करा.",
-      ),
-    ],
-    [
-      ico("bell"),
-      t(
-        "आरती और मेले याद रखें",
-        "Keep track of local events",
-        "आरती आणि जत्रांची आठवण ठेवा",
-      ),
-      t(
-        "कार्यक्रम का समय बदलने पर मंदिर समिति का अपडेट देखें।",
-        "See updates from temple committees when an event changes time.",
-        "कार्यक्रमाची वेळ बदलल्यास मंदिर समितीची सूचना पाहा.",
-      ),
-    ],
-    [
-      ico("book"),
-      t("मनपसंद जगहें सहेजें", "Save places to revisit", "आवडती ठिकाणे जतन करा"),
-      t(
-        "जिन मंदिरों के दर्शन करना चाहते हैं उन्हें अपनी सूची में रखें।",
-        "Keep a personal list of temples you want to visit.",
-        "ज्या मंदिरांना भेट द्यायची आहे त्यांची यादी तयार करा.",
-      ),
-    ],
-  ];
-
+  const { find, plan, bookmarks, app, quick, faq } = experience(
+    t,
+    blog,
+    tour,
+    launch,
+  );
+  const nav = `<a href="#temples">${find}</a><a href="#app">${tour}</a><a href="${blog}">${guides}</a><a href="#community">${community}</a>`;
   const now = t("जल्द आ रहा है", "Coming soon", "लवकरच येत आहे");
   const email = t("आपका ईमेल", "Email address", "तुमचा ईमेल");
   const whatsapp = `<a class="btn green" rel="noopener noreferrer" target="_blank" href="${group}">${ico("chat")}${join} ↗</a>`;
+  const { temples, gather } = communitySection(
+    t,
+    whatsapp,
+    home,
+    ico("share"),
+    blog,
+    bookmarks,
+    plan,
+  );
   write(
     home,
-    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HinduGhar | ${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + home}">${entries.map(([l, [, url]]) => `<link rel="alternate" hreflang="${l}" href="${root + url}">`).join("")}<link rel="alternate" hreflang="x-default" href="${root}/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><meta property="og:title" content="HinduGhar · ${title}"><meta property="og:url" content="${root + home}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="theme-color" content="#fffaf1"><script defer src="/site.js"></script><script defer src="/visitor.js" data-project="${/^[a-zA-Z0-9]{32}$/.test(process.env.MIXPANEL_PROJECT_TOKEN ?? "") ? process.env.MIXPANEL_PROJECT_TOKEN : ""}"></script></head>
-<body><header><div class="wrap bar">${logo}<nav><a href="#app">${tour}</a><a href="#guides">${guides}</a><a href="#community">${community}</a></nav><details><summary>${ico("world")}${language}⌄</summary><div>${entries.map(([l, [name, path]]) => `<a lang="${l}" href="${path}">${name}</a>`).join("")}</div></details><a class="btn" href="#launch">${ico("bell")}${launch}</a></div></header>
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HinduGhar | ${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + home}">${entries.map(([l, [, url]]) => `<link rel="alternate" hreflang="${l}" href="${root + url}">`).join("")}<link rel="alternate" hreflang="x-default" href="${root}/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><meta property="og:image" content="https://hindughar.com/dawn.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="HinduGhar · ${title}"><meta property="og:url" content="${root + home}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="theme-color" content="#fffaf1"><script defer src="/site.js"></script><script defer src="/visitor.js" data-project="${/^[a-zA-Z0-9]{32}$/.test(process.env.MIXPANEL_PROJECT_TOKEN ?? "") ? process.env.MIXPANEL_PROJECT_TOKEN : ""}"></script></head>
+<body><header><div class="wrap bar">${logo}<nav id="navigation">${nav}<a class="mobile-notify" href="#launch">${launch}</a></nav><details><summary>${ico("world")}${language}⌄</summary><div>${entries.map(([l, [name, path]]) => `<a lang="${l}" href="${path}">${name}</a>`).join("")}</div></details><a class="btn" href="#launch">${ico("bell")}${launch}</a><button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="${t("मेनू", "Menu", "मेनू")}"><svg width="24" height="24" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <main><section class="hero"><div class="wrap"><div class="copy"><strong class="tag"><i></i>${t("HinduGhar ऐप जल्द आ रहा है", "HinduGhar app coming soon", "HinduGhar अ‍ॅप लवकरच येत आहे")}</strong>
-<h1>${t("अपने ज़िले के मंदिर।", "Local temples.", "आपली मंदिरे.")}<br><em>${t("अपनी कहानियाँ।", "Our stories.", "आपल्या कथा.")}</em></h1><p>${desc}</p><div class="actions"><a class="btn" href="#community">${ico("chat")}${t("अपनी कहानी जोड़ें", "Share a story", "तुमची कथा सांगा")}${ico("arrow")}</a><a class="btn outline" href="#app">${ico("phone")}${tour}</a></div><a href="#whatsapp" class="invite fast">${ico("chat")}${join} ↓</a></div></div><img fetchpriority="high" src="/ghat.svg" alt=""></section>
-${communitySection(t, whatsapp, home, ico("share"))}
-<section id="app" class="wrap tour"><div class="preview"><div class="device"><div class="notch"></div><div class="mini"><img src="/mark.svg" width="23" alt=""> HinduGhar</div><div class="search">${ico("pin")}${t("अयोध्या, उत्तर प्रदेश", "Ayodhya, Uttar Pradesh", "अयोध्या, उत्तर प्रदेश")}</div><img class="screen" src="/ghat.svg" loading="lazy" alt=""><div class="event">${t("भजन संध्या", "Bhajan evening", "भजन संध्या")}<small>${t("शाम ५ बजे · समय बदला", "5 pm · Time updated", "सायं. ५ वाजता · वेळ बदलली")}</small></div><b>${t("आने वाले कार्यक्रम", "Coming up", "आगामी कार्यक्रम")}</b><div class="sample">${ico("bell")}${t("सुबह की आरती", "Morning aarti", "सकाळची आरती")}</div></div><small>${t("ऐप का नमूना · कार्यक्रम उदाहरण हैं", "App preview · Illustrative events", "अ‍ॅपचा नमुना · कार्यक्रम उदाहरणे आहेत")}</small></div>
-<div><strong class="kicker">${tour}</strong><h2>${t("मंदिर से जुड़ें, घर बैठे।", "Stay close to your temple.", "घरूनही मंदिराशी जोडलेले रहा.")}</h2>${list.map(([symbol, name, detail]) => `<div class="feature"><span>${symbol}</span><div><h3>${name}</h3><p>${detail}</p></div></div>`).join("")}<a class="link" href="#launch">${launch} →</a></div></section>
+<h1>${t("घर से दूर भी,", "Far from home,", "घरापासून दूरही,")}<br><em>${t("मंदिर से जुड़े रहें।", "close to your temple.", "मंदिराशी जोडलेले.")}</em></h1><p>${desc}</p>
+<div class="actions"><a class="btn" href="#temples">${ico("pin")}${find}${ico("arrow")}</a><a class="btn outline" href="#app">${ico("phone")}${tour}</a></div>
+<a href="#whatsapp" class="invite fast">${ico("chat")}${join} ↗</a></div></div><img fetchpriority="high" src="/dawn.webp" width="1536" height="1024" alt=""></section>
+${quick}
+${temples}
+${app}
+${gather}
 <section id="guides"><div class="wrap"><strong class="kicker">${guides}</strong><h2>${t("कहानी अपने ज़िले से शुरू करें।", "Start with a story from home.", "आपल्या जिल्ह्यातून सुरुवात करा.")}</h2>
 <div class="stories" data-feed="${blog.replace(/blog\/$/, "blog-feed.xml")}"><div><h3>${t("जौनपुर, उत्तर प्रदेश", "Jaunpur, Uttar Pradesh", "जौनपूर, उत्तर प्रदेश")}</h3><p>${t("हम चौकियां धाम और त्रिलोचन महादेव से जुड़ी लोककथाओं पर काम कर रहे हैं। आपके गाँव में ये कहानियाँ कैसे सुनाई जाती हैं?", "We’re researching local accounts of Chaukiya Dham and Trilochan Mahadev. How do people in your village tell these stories?", "आम्ही चौकिया धाम आणि त्रिलोचन महादेव यांच्या लोककथा गोळा करत आहोत. तुमच्या गावात या कथा कशा सांगितल्या जातात?")}</p><a class="link" href="#community">${t("अपनी कहानी साझा करें", "Share your story", "तुमची कथा सांगा")} →</a></div></div>
 <a class="link" href="${blog}">${t("सभी गाइड देखें", "Browse all guides", "सर्व मार्गदर्शिका पाहा")} →</a></div></section>
-<section id="launch"><div class="wrap"><strong class="kicker">${now} · Android &amp; iOS</strong><h2>${launch}</h2><form method="post" action="/api/launch/" data-success="${t("ईमेल दर्ज हो गया। ऐप लॉन्च पर हम आपको लिखेंगे।", "You’re on the list. We’ll email you at launch.", "ईमेल नोंदवला. अ‍ॅप सुरू झाल्यावर कळवू.")}" data-fail="${t("अभी सेव नहीं हुआ। फिर कोशिश करें।", "Could not save. Please try again.", "नोंद झाली नाही. पुन्हा प्रयत्न करा.")}"><div><input name="email" type="email" aria-label="${email}" placeholder="${email}" required maxlength="254" autocomplete="email"><button class="btn">${ico("bell")}${launch}</button></div>
+${faq}<section id="launch"><div class="wrap"><strong class="kicker">${now} · Android &amp; iOS</strong><h2>${launch}</h2><form method="post" action="/api/launch/" data-success="${t("ईमेल दर्ज हो गया। ऐप लॉन्च पर हम आपको लिखेंगे।", "You’re on the list. We’ll email you at launch.", "ईमेल नोंदवला. अ‍ॅप सुरू झाल्यावर कळवू.")}" data-fail="${t("अभी सेव नहीं हुआ। फिर कोशिश करें।", "Could not save. Please try again.", "नोंद झाली नाही. पुन्हा प्रयत्न करा.")}"><div><input name="email" type="email" aria-label="${email}" placeholder="${email}" required maxlength="254" autocomplete="email"><button class="btn">${ico("bell")}${launch}</button></div>
 <input name="website" type="text" hidden tabindex="-1" autocomplete="off"><label><input name="consent" type="checkbox" required> ${t("मैं ऐप लॉन्च पर एक ईमेल पाने के लिए सहमत हूँ।", "I agree to receive one email when the app launches.", "अ‍ॅप सुरू झाल्यावर एक ईमेल मिळण्यास माझी संमती आहे.")}</label><output role="status"></output></form>
 <details><summary>${t("ईमेल का इस्तेमाल", "Email privacy", "ईमेलचा वापर")}</summary><p>${t("हम आपका ईमेल, भाषा और सहमति का समय केवल लॉन्च सूचना के लिए रखते हैं। सूची सार्वजनिक नहीं है।", "We store your email, language and consent time privately for the launch notice only.", "तुमचा ईमेल, भाषा आणि संमतीची वेळ फक्त अ‍ॅप सुरू झाल्याची सूचना देण्यासाठी खाजगी ठेवतो.")}</p></details></div></section></main>
-<footer class="wrap">${logo}<a href="${blog}">${guides}</a><a href="https://wa.me/?text=${encodeURIComponent(title + " · " + root + home)}" target="_blank" rel="noopener noreferrer">${ico("share")}${t("WhatsApp पर शेयर करें", "Share on WhatsApp", "WhatsApp वर शेअर करा")}</a></footer></body></html>`,
+<footer class="wrap">${logo}${nav}<a href="https://wa.me/?text=${encodeURIComponent(title + " · " + root + home)}" target="_blank" rel="noopener noreferrer">${ico("share")}${t("WhatsApp पर शेयर करें", "Share on WhatsApp", "WhatsApp वर शेअर करा")}</a></footer></body></html>`,
   );
 }
 writeFileSync(

@@ -13,3 +13,11 @@ An authorized owner must review the private list in Firestore, honor removals, s
 ## Community submissions
 
 Homepages include five prompts for Jaunpur and a blank suggestion form for other districts. The public POST handler accepts a separate temple payload. Records in hindughar-cms → Firestore → templeSuggestions start with status pending. Filter by status and order by createdAt in Firebase Console. Access is limited to authorized project personnel. Review location and source details before using a lead. Treat free text as untrusted. Do not publish raw stories or pass them to an AI service. The form collects consent for private review only. The invitation link never contains a submission. Remove spam and personal details during review.
+
+## Temple discovery and visit planning
+
+The discovery section renders five community research entries from Jaunpur and three Ayodhya entries linked to the district administration. Search uses local labels and transliterations. Keep directory IDs stable across all three languages and check the matching CMS guide before adding a link. The illustrations depict imagined scenes and do not identify a particular temple.
+
+Saved places use browser localStorage only. Calendar exports contain a user-selected all-day visit with an exclusive end date. They do not reserve access, publish events or assert temple hours. App screens are illustrative. Keep community submissions private and distinguish map searches from confirmed directions. Never send the search text, saved list or planned dates to analytics.
+
+Before release, run npm test, check each language at 320px through desktop, and exercise saved filters, calendar export, the story dialog, app preview and feed fallback. Keep public/visitor.js project configuration supplied only at build time. Check the public guide responses for the journal.css stylesheet and the corresponding language's home links.
