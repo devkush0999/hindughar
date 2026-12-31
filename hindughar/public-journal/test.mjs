@@ -25,7 +25,31 @@ for (const [lang, home, blog] of [
     assert.equal(html.match(/data-area=/g)?.length, 8);
     assert.equal(html.match(/data-plan/g)?.length, 8);
     assert.equal(html.match(/aria-controls="sample-/g)?.length, 4);
-    for (const asset of ["dawn.webp", "rituals.webp", "journal.css"])
+    for (const id of [
+      "sheetla",
+      "trilochan",
+      "gauri",
+      "jamadagni",
+      "maa",
+      "hanuman",
+      "kanak",
+      "nageshwar",
+    ]) {
+      assert(html.includes('id="temple-' + id + '"'));
+      assert(
+        html.includes(
+          encodeURIComponent("https://hindughar.com" + home + "#temple-" + id),
+        ),
+      );
+    }
+    assert(html.includes('id="saved-link"'));
+    assert(html.includes('class="pager"'));
+    for (const asset of [
+      "devotion.webp",
+      "dawn.webp",
+      "rituals.webp",
+      "journal.css",
+    ])
       assert(readFileSync("public/" + asset).length > 0);
     const url = "https://hindughar.com" + blog + "story/";
     t.mock.method(globalThis, "fetch", async (urlIn) => {

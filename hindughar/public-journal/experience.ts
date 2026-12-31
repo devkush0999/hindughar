@@ -132,8 +132,9 @@ export function experience(
 <div class="steps">${steps.map(([label, sub, , , step], i) => `<button aria-pressed="${i === 0}" aria-controls="sample-${i}"><span>${step}</span><span><b>${label}</b><small>${sub}</small></span></button>`).join("")}</div>
 <a class="link" href="#launch">${launch} →</a></div>
 <div class="preview"><div class="device"><div class="notch"></div><div class="mini"><img src="/mark.svg" width="25" alt=""> HinduGhar</div>
-${steps.map(([label, , title, detail, step], i) => `<div id="sample-${i}" ${i ? "hidden" : ""}><div class="screen-head">${label}</div><div class="art art${[1, 0, 2, 1][i]}"></div><div class="event"><strong>${title}</strong><small>${detail}</small></div><div class="dots" aria-hidden="true">${steps.map((_, j) => (i === j ? "●" : "○")).join("  ")}</div></div>`).join("")}</div>
-<small>${t("नमूना स्क्रीन · समय केवल उदाहरण हैं", "App preview · Illustrative events and times", "नमुना स्क्रीन · वेळा फक्त उदाहरणे आहेत")}</small></div></div></section>`,
+${steps.map(([label, , title, detail, step], i) => `<div id="sample-${i}" ${i ? "hidden" : ""}><div class="screen-head">${label}</div><div class="art art${[1, 0, 2, 1][i]}"></div><div class="event"><strong>${title}</strong><small>${detail}</small></div></div>`).join("")}
+<div class="pager"><button aria-label="${t("पिछली झलक", "Previous screen", "मागील झलक")}">←</button><span aria-live="polite">1 / 4</span><button aria-label="${t("अगली झलक", "Next screen", "पुढील झलक")}">→</button></div></div>
+<small>${t("नमूना स्क्रीन · समय केवल उदाहरण हैं", "App preview · Illustrative events and times", "नमुना स्क्रीन · वेळा फक्त उदाहरणे आहेत")}</small><a class="link mobile-launch" href="#launch">${launch} →</a></div></div></section>`,
     faq: `<section class="wrap faq"><h2>${t("अक्सर पूछे गए सवाल", "Common questions", "नेहमीचे प्रश्न")}</h2><div>${questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`,
   };
 }

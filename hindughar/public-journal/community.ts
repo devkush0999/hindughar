@@ -76,7 +76,7 @@ export function communitySection(
   const field = (name: string, label: string, max = 80) =>
     `<label>${label}<input required maxlength="${max}" type="text" name="${name}" autocomplete="off"></label>`;
   return {
-    temples: directory(t, places, blog, saved, plan),
+    temples: directory(t, places, blog, home, saved, plan),
     gather: `<section id="community" class="wrap gather"><div class="pitch">
  <strong class="kicker">${t("मंदिर कथाएँ · जौनपुर", "Temple stories · Jaunpur", "मंदिरांच्या कथा · जौनपूर")}</strong>
  <h2>${t("आपके मंदिर की कहानी कौन सुनाएगा?", "What do you remember about your temple?", "तुमच्या मंदिराची कोणती आठवण आहे?")}</h2>

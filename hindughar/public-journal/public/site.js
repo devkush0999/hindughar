@@ -184,19 +184,80 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const tabs = [...document.querySelectorAll(".steps button")];
-tabs.forEach(
-  (tab) =>
-    (tab.onclick = () => {
-      for (const item of tabs) {
-        item.setAttribute("aria-pressed", String(item === tab));
-        document.getElementById(item.getAttribute("aria-controls")).hidden =
-          item !== tab;
-      }
-    }),
+const phone = document.querySelector(".device");
+const pageNumber = phone.querySelector(".pager span");
+let slide = 0;
+function showSlide(index) {
+  slide = (index + tabs.length) % tabs.length;
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("aria-pressed", String(i === slide));
+    document.getElementById(tab.getAttribute("aria-controls")).hidden =
+      i !== slide;
+  });
+  pageNumber.textContent = slide + 1 + " / " + tabs.length;
+}
+tabs.forEach((tab, i) => (tab.onclick = () => showSlide(i)));
+phone
+  .querySelectorAll("button")
+  .forEach(
+    (button, i) => (button.onclick = () => showSlide(slide + (i ? 1 : -1))),
+  );
+document.querySelector(".showcase").addEventListener("keydown", (e) => {
+  if (
+    !["ArrowLeft", "ArrowRight"].includes(e.key) ||
+    !e.target.matches("button")
+  )
+    return;
+  e.preventDefault();
+  showSlide(slide + (e.key === "ArrowLeft" ? -1 : 1));
+  if (tabs.includes(e.target)) tabs[slide].focus();
+});
+let startTouch;
+phone.addEventListener(
+  "touchstart",
+  (e) => {
+    startTouch = e.touches.length === 1 ? e.touches[0] : null;
+  },
+  { passive: true },
 );
+phone.addEventListener(
+  "touchend",
+  (e) => {
+    if (!startTouch) return;
+    const dx = e.changedTouches[0].clientX - startTouch.clientX;
+    const dy = e.changedTouches[0].clientY - startTouch.clientY;
+    startTouch = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      showSlide(slide + (dx < 0 ? 1 : -1));
+  },
+  { passive: true },
+);
+phone.addEventListener("touchcancel", () => {
+  startTouch = null;
+});
 const cards = [...places.querySelectorAll("article")];
 const filters = [...document.querySelectorAll("[data-filter]")];
 const finder = document.querySelector("#find");
+const savedLink = document.querySelector("#saved-link");
+savedLink.onclick = () => {
+  finder.value = "";
+  filters[3].click();
+  document.querySelector("#temples").scrollIntoView();
+};
+menu.addEventListener("toggle", () => {
+  if (menu.open) {
+    const destination =
+      cards.some((c) => "#" + c.id === location.hash) ||
+      ["#temples", "#launch", "#guides", "#app", "#community"].includes(
+        location.hash,
+      )
+        ? location.hash
+        : "";
+    menu.querySelectorAll("a").forEach((link) => {
+      link.hash = destination;
+    });
+  }
+});
 const key = "hg.temples.v1";
 const normalize = (s) =>
   s
@@ -241,8 +302,19 @@ function update() {
     c.querySelector(".save").setAttribute("aria-pressed", String(keep));
   }
   document.querySelector("#saved-count").textContent = saved.size;
-  document.querySelector("#results").textContent = count + " / " + cards.length;
-  document.querySelector("#no-results").hidden = count !== 0;
+  savedLink.hidden = saved.size === 0;
+  savedLink.querySelector("span").textContent = saved.size;
+  savedLink.setAttribute("aria-label", savedLink.title + " · " + saved.size);
+  const summary = document.querySelector("#results");
+  summary.textContent =
+    count +
+    " " +
+    (count === 1 ? summary.dataset.single : summary.dataset.count);
+  const empty = filter === "3" && saved.size === 0;
+  document.querySelector("#empty-list").hidden = !empty;
+  document.querySelector("#no-results").hidden = empty || count !== 0;
+  document.querySelector("#reset-search").hidden =
+    filter === "0" && !finder.value;
 }
 filters.forEach(
   (b) =>
@@ -254,6 +326,17 @@ filters.forEach(
     }),
 );
 finder.oninput = update;
+document.querySelector("#reset-search").onclick = () => {
+  filters[0].click();
+  finder.focus();
+};
+function openSharedPlace() {
+  const target = cards.find((c) => "#" + c.id === location.hash);
+  if (!target) return;
+  filters[0].click();
+  target.scrollIntoView({ block: "center", behavior: "instant" });
+}
+window.addEventListener("hashchange", openSharedPlace);
 window.addEventListener("storage", (e) => {
   if (e.key === key || !e.key) {
     saved = readList();
@@ -264,21 +347,47 @@ const visit = document.querySelector("#visit"),
   date = visit.querySelector("input");
 visit.querySelector(".close").onclick = () => visit.close();
 let selectedPlace;
+const feedback = document.querySelector("#feedback");
+let dismiss;
+function setBookmark(card, keep) {
+  const id = card.dataset.id;
+  if (keep) saved.add(id);
+  else saved.delete(id);
+  update();
+  try {
+    localStorage.setItem(key, JSON.stringify([...saved]));
+  } catch {
+    document.querySelector("#results").textContent = {
+      hi: "इस बार सूची सिर्फ़ पेज खुला रहने तक रहेगी।",
+      en: "Saved for this page only.",
+      mr: "यादी फक्त हे पान उघडे असेपर्यंत राहील.",
+    }[document.documentElement.lang];
+  }
+}
 for (const card of cards) {
-  card.querySelector(".save").onclick = () => {
-    const id = card.dataset.id;
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
-    update();
-    try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
-    } catch {
-      document.querySelector("#results").textContent = {
-        hi: "इस बार सूची सिर्फ़ पेज खुला रहने तक रहेगी।",
-        en: "Saved for this page only.",
-        mr: "यादी फक्त हे पान उघडे असेपर्यंत राहील.",
-      }[document.documentElement.lang];
-    }
+  const button = card.querySelector(".save");
+  button.onclick = () => {
+    const keep = !saved.has(card.dataset.id);
+    setBookmark(card, keep);
+    clearTimeout(dismiss);
+    feedback.hidden = false;
+    feedback.querySelector("span").textContent =
+      card.querySelector("b").textContent +
+      " · " +
+      (keep ? feedback.dataset.added : feedback.dataset.removed);
+    const undo = feedback.querySelector("button");
+    undo.onclick = () => {
+      setBookmark(card, !keep);
+      feedback.hidden = true;
+      (card.hidden ? filters[3] : button).focus({ preventScroll: true });
+    };
+    if (card.hidden) filters[3].focus({ preventScroll: true });
+    dismiss = setTimeout(() => {
+      if (!feedback.matches(":focus-within")) feedback.hidden = true;
+    }, 4500);
+    feedback.onfocusout = () => {
+      feedback.hidden = true;
+    };
   };
   card.querySelector("[data-plan]").onclick = () => {
     selectedPlace = card;
@@ -292,6 +401,7 @@ for (const card of cards) {
   };
 }
 update();
+openSharedPlace();
 visit.querySelector("form").onsubmit = (e) => {
   e.preventDefault();
   const name = selectedPlace.querySelector("b").textContent;
