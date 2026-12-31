@@ -22,6 +22,12 @@ for (const [lang, home, blog] of [
       'type="checkbox" required',
     ])
       assert(html.includes(pattern), pattern);
+    for (const id of ["events", "jaap", "local", "seva"]) {
+      assert(html.includes('href="#' + id + '"'));
+      assert.equal(html.split('id="' + id + '"').length, 2);
+    }
+    assert(html.includes('id="beads"'));
+    assert(html.includes('id="venues"'));
     assert.equal(html.match(/data-area=/g)?.length, 8);
     assert.equal(html.match(/data-plan/g)?.length, 8);
     assert.equal(html.match(/aria-controls="sample-/g)?.length, 4);
@@ -46,6 +52,9 @@ for (const [lang, home, blog] of [
     assert(html.includes('class="pager"'));
     for (const asset of [
       "devotion.webp",
+      "pillars.webp",
+      "pillars.js",
+      "pillars.css",
       "dawn.webp",
       "rituals.webp",
       "journal.css",

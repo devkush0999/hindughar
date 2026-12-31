@@ -1,7 +1,7 @@
 type Translate = (hi: string, en: string, mr: string) => string;
 export function experience(
   t: Translate,
-  blog: string,
+
   preview: string,
   launch: string,
 ) {
@@ -54,23 +54,6 @@ export function experience(
       t("परिवार के साथ दर्शन", "Family visit", "कुटुंबासोबत दर्शन"),
       t("निमंत्रण का नमूना", "Sample invitation", "निमंत्रणाचा नमुना"),
       "04",
-    ],
-  ];
-  const links = [
-    [
-      "#temples",
-      find,
-      t("गाँव और ज़िले के अनुसार", "By village or district", "गाव आणि जिल्ह्यानुसार"),
-    ],
-    [
-      "#community",
-      t("कहानी साझा करें", "Share a memory", "आठवण सांगा"),
-      t("अपने मंदिर की परंपरा", "A tradition from home", "आपल्या मंदिराची परंपरा"),
-    ],
-    [
-      blog,
-      t("मंदिरों की कथाएँ", "Temple stories", "मंदिरांच्या कथा"),
-      t("इतिहास और लोककथाएँ", "History and local lore", "इतिहास आणि लोककथा"),
     ],
   ];
   const questions = [
@@ -127,7 +110,6 @@ export function experience(
     find,
     plan,
     bookmarks,
-    quick: `<div class="wrap quick">${links.map(([href, label, sub], i) => `<a href="${href}"><i class="art art${i}"></i><span><b>${label}</b><small>${sub}</small></span><span aria-hidden="true">→</span></a>`).join("")}</div>`,
     app: `<section id="app"><div class="wrap showcase"><div><strong class="kicker">${preview}</strong><h2>${t("आपके मंदिर की हर खबर", "Your temple, wherever you are", "तुमच्या मंदिराची प्रत्येक बातमी")}</h2>
 <div class="steps">${steps.map(([label, sub, , , step], i) => `<button aria-pressed="${i === 0}" aria-controls="sample-${i}"><span>${step}</span><span><b>${label}</b><small>${sub}</small></span></button>`).join("")}</div>
 <a class="link" href="#launch">${launch} →</a></div>

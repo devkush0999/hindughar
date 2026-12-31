@@ -248,9 +248,18 @@ menu.addEventListener("toggle", () => {
   if (menu.open) {
     const destination =
       cards.some((c) => "#" + c.id === location.hash) ||
-      ["#temples", "#launch", "#guides", "#app", "#community"].includes(
-        location.hash,
-      )
+      [
+        "#events",
+        "#jaap",
+        "#seva",
+        "#local",
+        "#explore",
+        "#temples",
+        "#launch",
+        "#guides",
+        "#app",
+        "#community",
+      ].includes(location.hash)
         ? location.hash
         : "";
     menu.querySelectorAll("a").forEach((link) => {
@@ -429,6 +438,10 @@ visit.querySelector("form").onsubmit = (e) => {
     "END:VEVENT",
     "END:VCALENDAR",
   ];
+  downloadCalendar(lines, start);
+  visit.close();
+};
+function downloadCalendar(lines, start) {
   const encoder = new TextEncoder();
   const ics =
     lines
@@ -454,5 +467,4 @@ visit.querySelector("form").onsubmit = (e) => {
   a.download = "HinduGhar-" + start + ".ics";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  visit.close();
-};
+}

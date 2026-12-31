@@ -169,7 +169,7 @@
     if (consent()) button(change, ask);
     else ask();
     const main = document.querySelector("main");
-    const quick = document.querySelector(".quick");
+    const quick = document.querySelector("#explore");
     if (!consent() && quick) quick.after(panel);
     else if (!consent() && main) main.prepend(panel);
     else document.body.append(panel);

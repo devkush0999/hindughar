@@ -598,40 +598,9 @@ em {
 .art2 {
   background-position: right center;
 }
-.quick {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: -50px;
-  background: #fffefa;
-  box-shadow: 0 14px 40px #79380f10;
-  border: 1px solid #eedcc3;
-  border-radius: 24px;
-  padding: 24px 0;
-}
-.quick a {
-  display: flex;
-  align-items: center;
-  padding: 0 clamp(14px, 2vw, 32px);
-  gap: 16px;
-}
-.quick a + a {
-  border-left: 1px solid var(--line);
-}
-.quick i {
-  flex: none;
-  width: clamp(55px, 5.4vw, 75px);
-  border-radius: 50%;
-}
-.quick b,
 .place-title b,
 .steps b {
   font-size: 1.17em;
-}
-.quick a span:last-child {
-  margin-left: auto;
-  color: var(--gold);
-  font-size: 24px;
 }
 small {
   display: block;
@@ -639,7 +608,7 @@ small {
   color: var(--muted);
   line-height: 1.45;
 }
-.quick a:hover b,
+
 .place-links button:hover,
 .place-links a:hover,
 .source:hover {
@@ -911,12 +880,12 @@ small {
 }
 @media (prefers-reduced-motion: no-preference) {
   .places article,
-  .devotion:after,
-  .quick i {
+  .devotion:after {
     transition:
-      box-shadow 0.22s ease,
-      transform 0.3s ease;
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
   }
+
   .device [id^="sample-"],
   #feedback span,
   dialog[open] {
@@ -937,8 +906,7 @@ small {
       box-shadow: 0 8px 24px #55251317;
       transform: translateY(-3px);
     }
-    .places article:hover .devotion:after,
-    .quick a:hover i {
+    .places article:hover .devotion:after {
       transform: scale(1.09);
     }
   }
@@ -1125,9 +1093,6 @@ footer {
   .logo {
     font-size: 25px;
   }
-  .quick a {
-    gap: 10px;
-  }
 }
 @media (max-width: 1030px) {
   .bar details {
@@ -1159,21 +1124,12 @@ footer {
   .actions .btn {
     padding: 13px 16px;
   }
-  .quick a span:last-child {
-    display: none;
-  }
+
   .places {
     grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 850px) {
-  .quick a {
-    flex-direction: column;
-    text-align: center;
-  }
-  .quick {
-    padding: 16px 0;
-  }
   .copy {
     max-width: 56%;
   }
@@ -1267,23 +1223,7 @@ footer {
   .fast {
     margin: 5px auto 0;
   }
-  .quick {
-    margin-top: -25px;
-    border-radius: 18px;
-  }
-  .quick a {
-    font-size: 14px;
-    padding-inline: 6px;
-  }
-  .quick small {
-    display: none;
-  }
-  .quick b {
-    font-size: 1.08em;
-  }
-  .quick i {
-    width: 48px;
-  }
+
   .directory,
   .showcase,
   .faq,
@@ -1382,7 +1322,7 @@ footer {
 .mobile-notify {
   display: none;
 }
-.quick + aside {
+#explore + aside {
   margin: 22px auto 0;
   width: min(91%, 980px);
   border-radius: 16px;

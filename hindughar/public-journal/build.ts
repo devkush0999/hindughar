@@ -1,3 +1,4 @@
+import { pillars } from "./pillars.ts";
 import { experience } from "./experience.ts";
 import { communitySection } from "./community.ts";
 import { scene } from "./art.ts";
@@ -56,13 +57,8 @@ for (const [i, [lang, [language, home, blog]]] of entries.entries()) {
       "WhatsApp गटात सामील व्हा",
     );
   const logo = `<a class="logo" href="${home}"><img alt="" src="/mark.svg" width="38" height="42">HinduGhar</a>`;
-  const { find, plan, bookmarks, app, quick, faq } = experience(
-    t,
-    blog,
-    tour,
-    launch,
-  );
-  const nav = `<a href="#temples">${find}</a><a href="#app">${tour}</a><a href="${blog}">${guides}</a><a href="#community">${community}</a>`;
+  const { find, plan, bookmarks, app, faq } = experience(t, tour, launch);
+  const nav = `<a href="#temples">${find}</a><a href="#explore">${t("कार्यक्रम व जाप", "Events & Jaap", "कार्यक्रम व जप")}</a><a href="${blog}">${guides}</a><a href="#community">${community}</a>`;
   const now = t("जल्द आ रहा है", "Coming soon", "लवकरच येत आहे");
   const email = t("आपका ईमेल", "Email address", "तुमचा ईमेल");
   const whatsapp = `<a class="btn green" rel="noopener noreferrer" target="_blank" href="${group}">${ico("chat")}${join} ↗</a>`;
@@ -77,13 +73,13 @@ for (const [i, [lang, [language, home, blog]]] of entries.entries()) {
   );
   write(
     home,
-    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HinduGhar | ${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + home}">${entries.map(([l, [, url]]) => `<link rel="alternate" hreflang="${l}" href="${root + url}">`).join("")}<link rel="alternate" hreflang="x-default" href="${root}/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><meta property="og:image" content="https://hindughar.com/dawn.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="HinduGhar · ${title}"><meta property="og:url" content="${root + home}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="theme-color" content="#fffaf1"><script defer src="/site.js"></script><script defer src="/visitor.js" data-project="${/^[a-zA-Z0-9]{32}$/.test(process.env.MIXPANEL_PROJECT_TOKEN ?? "") ? process.env.MIXPANEL_PROJECT_TOKEN : ""}"></script></head>
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HinduGhar | ${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + home}">${entries.map(([l, [, url]]) => `<link rel="alternate" hreflang="${l}" href="${root + url}">`).join("")}<link rel="alternate" hreflang="x-default" href="${root}/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pillars.css"><meta property="og:image" content="https://hindughar.com/dawn.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="HinduGhar · ${title}"><meta property="og:url" content="${root + home}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="theme-color" content="#fffaf1"><script defer src="/site.js"></script><script defer src="/pillars.js"></script><script defer src="/visitor.js" data-project="${/^[a-zA-Z0-9]{32}$/.test(process.env.MIXPANEL_PROJECT_TOKEN ?? "") ? process.env.MIXPANEL_PROJECT_TOKEN : ""}"></script></head>
 <body><header><div class="wrap bar">${logo}<nav id="navigation">${nav}<a class="mobile-notify" href="#launch">${launch}</a></nav><a id="saved-link" href="#temples" hidden aria-label="${bookmarks}" title="${bookmarks}">${ico("bookmark")}<span></span></a><details><summary>${ico("world")}${language}⌄</summary><div>${entries.map(([l, [name, path]]) => `<a lang="${l}" href="${path}" ${lang === l ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</div></details><a class="btn" href="#launch">${ico("bell")}${launch}</a><button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="${t("मेनू", "Menu", "मेनू")}"><svg width="24" height="24" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <main><section class="hero"><div class="wrap"><div class="copy"><strong class="tag"><i></i>${t("HinduGhar ऐप जल्द आ रहा है", "HinduGhar app coming soon", "HinduGhar अ‍ॅप लवकरच येत आहे")}</strong>
 <h1>${t("घर से दूर भी,", "Far from home,", "घरापासून दूरही,")}<br><em>${t("मंदिर से जुड़े रहें।", "close to your temple.", "मंदिराशी जोडलेले.")}</em></h1><p>${desc}</p>
 <div class="actions"><a class="btn" href="#temples">${ico("pin")}${find}${ico("arrow")}</a><a class="btn outline" href="#app">${ico("phone")}${tour}</a></div>
 <a href="#whatsapp" class="invite fast">${ico("chat")}${join} ↗</a></div></div><img fetchpriority="high" src="/dawn.webp" width="1536" height="1024" alt=""></section>
-${quick}
+${pillars(t, group)}
 ${temples}
 ${app}
 ${gather}

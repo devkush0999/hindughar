@@ -23,3 +23,9 @@ Saved places use browser localStorage only. Calendar exports contain a user-sele
 Before release, run npm test, check each language at 320px through desktop, and exercise saved filters, calendar export, the story dialog, app preview and feed fallback. Keep public/visitor.js project configuration supplied only at build time. Check the public guide responses for the journal.css stylesheet and the corresponding language's home links.
 
 Each temple has a stable fragment such as /en/#temple-hanuman. WhatsApp links include only the public name, district and localized fragment. A shared fragment clears filters to reveal its card. Keep existing IDs stable when editing the directory. The eight panels in devotion.webp are decorative illustrations. Check the saved shortcut and undo behaviour after reload and test the four preview screens with touch and keyboard.
+
+## Interactive home sections
+
+The four home fragments are #events, #jaap, #local and #seva. Event drafts are private and use India time. They support text sharing and calendar downloads without publishing anything. A chant counter stores only per-chant totals locally under hg.jaap.v1.*. Keep chant IDs stable when expanding the options. District introductions and offers or requests for volunteer help are drafts, with a shared WhatsApp invite for all districts. These actions do not match volunteers, verify recipients or submit to the CMS.
+
+When testing, intercept external navigation. Verify all four fragments on a mobile viewport, separate chant totals after reload, IST conversion, district filtering, and both help modes. Never capture venue, chant choices or message text in analytics.
