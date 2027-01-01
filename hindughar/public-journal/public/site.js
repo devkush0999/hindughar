@@ -1,3 +1,90 @@
+let verificationScript;
+const securityMessages =
+  {
+    en: [
+      "Checking your submission…",
+      "Verification failed. Please retry.",
+      "Too many attempts. Wait a minute and retry.",
+    ],
+    hi: [
+      "जाँच हो रही है…",
+      "सत्यापन नहीं हुआ। दोबारा कोशिश करें।",
+      "बहुत सारे प्रयास हुए। एक मिनट बाद फिर कोशिश करें।",
+    ],
+    mr: [
+      "पडताळणी सुरू आहे…",
+      "पडताळणी झाली नाही. पुन्हा प्रयत्न करा.",
+      "खूप प्रयत्न झाले. एका मिनिटानंतर पुन्हा प्रयत्न करा.",
+    ],
+  }[document.documentElement.lang] || [];
+function loadVerification() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (!verificationScript) {
+    verificationScript = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      const fail = () => {
+        script.remove();
+        verificationScript = null;
+        reject(new Error("verification"));
+      };
+      const timer = setTimeout(fail, 15000);
+      script.onerror = () => {
+        clearTimeout(timer);
+        fail();
+      };
+      script.onload = () => {
+        clearTimeout(timer);
+        window.turnstile ? resolve(window.turnstile) : fail();
+      };
+      document.head.append(script);
+    });
+  }
+  return verificationScript;
+}
+async function verifyForm(target, action, output) {
+  output.textContent = securityMessages[0];
+  const api = await loadVerification();
+  const dialog = target.closest("dialog");
+  if (dialog && !dialog.open) throw Error("verification");
+  const container = document.createElement("div");
+  target.querySelector("button").before(container);
+  let id, timer, abort;
+  try {
+    return await new Promise((resolve, reject) => {
+      abort = () => reject(Error("verification"));
+      timer = setTimeout(abort, 120000);
+      dialog?.addEventListener("close", abort, { once: true });
+      id = api.render(container, {
+        sitekey: "0x4AAAAAAHMx31OUhbmCmyHh",
+        action,
+        size: "flexible",
+        "response-field": false,
+        callback: resolve,
+        "error-callback": abort,
+        "expired-callback": abort,
+        "timeout-callback": abort,
+      });
+    });
+  } finally {
+    clearTimeout(timer);
+    dialog?.removeEventListener("close", abort);
+    if (id != null) api.remove(id);
+    container.remove();
+  }
+}
+function checkSecurity(response) {
+  if (response.status === 429) throw Error("rate");
+  if (response.status === 403) throw Error("verification");
+}
+function formError(error, fallback) {
+  return error.message === "rate"
+    ? securityMessages[2]
+    : error.message === "verification"
+      ? securityMessages[1]
+      : fallback;
+}
 const form = document.querySelector("#launch form");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -8,10 +95,12 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   out.textContent = "…";
   try {
+    const token = await verifyForm(form, "signup", out);
     const res = await fetch("/api/launch/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        token,
         email: fields.get("email"),
         lang: document.documentElement.lang,
         consent: fields.has("consent"),
@@ -19,12 +108,13 @@ form.addEventListener("submit", async (event) => {
       }),
       signal: AbortSignal.timeout(18000),
     });
+    checkSecurity(res);
     if (!res.ok || !(await res.json()).ok) throw Error();
     form.reset();
     window.dispatchEvent(new Event("hg:signup"));
     out.textContent = form.dataset.success;
-  } catch {
-    out.textContent = form.dataset.fail;
+  } catch (error) {
+    out.textContent = formError(error, form.dataset.fail);
   } finally {
     button.disabled = false;
   }
@@ -142,6 +232,7 @@ story.addEventListener("submit", async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
+        token: await verifyForm(story, "temple", note),
         consent: field("consent").checked,
         kind: "temple",
         lang: document.documentElement.lang,
@@ -149,6 +240,7 @@ story.addEventListener("submit", async (e) => {
       signal: AbortSignal.timeout(20000),
     });
     if (current !== topic) return;
+    checkSecurity(res);
     if (res.status === 400) {
       note.textContent = story.dataset.invalid;
       return;
@@ -160,8 +252,8 @@ story.addEventListener("submit", async (e) => {
     heading.textContent = data.temple;
     thanks.focus();
     modal.scrollTop = 0;
-  } catch {
-    note.textContent = story.dataset.fail;
+  } catch (error) {
+    note.textContent = formError(error, story.dataset.fail);
   } finally {
     submit.disabled = false;
   }

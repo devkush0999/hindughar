@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "build": "node --experimental-strip-types build.ts",
-    "test": "node --experimental-strip-types --test test.mjs"
+    "test": "node --experimental-strip-types --test test.mjs security.test.mjs"
   }
 }

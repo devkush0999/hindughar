@@ -19,3 +19,13 @@ After deploying, run python3 deploy/canonical/verify.py hindughar.com from the n
 ## Operations
 
 The Cloudflare website workflow uses a Worker-specific CLOUDFLARE_API_TOKEN secret and a public MIXPANEL_PROJECT_TOKEN variable. Neither DNS nor Worker routes are managed by this workflow. Use Workers & Pages → the site Worker → Metrics for request counts, errors and CPU distributions. Use Logs for exceptions or 5xx responses. Query strings are redacted. Avoid logging request bodies. Cloudflare Web Analytics is injected on the proxied domains. Workers request counts exclude static requests served without an invocation.
+
+## Public website security
+
+Cloudflare Custom Rules restrict unexpected write methods and private metadata paths on apex and www only. The deployed expression is in waf-expression.txt. Cloudflare-managed /cdn-cgi/ paths are excluded. Check Security → Events for WAF blocks. No site-wide CAPTCHA is enabled. Dynamic public reads use PAGE_LIMIT (240 per IP per 60 seconds per location). Verified bot exemptions rely on Cloudflare metadata when supplied. Static assets bypass Worker limits. Rate counters are approximate. Never use the User-Agent as an authentication signal.
+
+Review Workers Logs for the structured security event. From the Namo Budh repository, run npm run monitor:security -- 300 with a signed-in Wrangler CLI to watch both sites for five minutes. It reports only reason counts from the live stream and cannot recover past events. Review sustained rate_limit or token_rejected activity alongside form conversion. Check verification_unavailable immediately. No automatic outbound notifications are configured.
+
+Rollback through the Worker version history. Keep the Turnstile binding and DNS routes. Validate both blog indexes, feeds and analytics after changing the response policies.
+
+Managed Turnstile loads on form submission. The TURNSTILE_SECRET Worker secret must match the public site key in site.js. Validate hostname and signup or temple action before any Firestore write. Keep the burst limit of 5 per 10 seconds and sustained limit of 12 per minute independent of read traffic. Rotate the secret using Wrangler. No Google credentials belong in the browser or Git.

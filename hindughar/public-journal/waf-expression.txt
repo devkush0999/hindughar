@@ -1,0 +1,1 @@
+(http.host in {"hindughar.com" "www.hindughar.com"} and not starts_with(http.request.uri.path, "/cdn-cgi/") and ((not http.request.method in {"GET" "HEAD" "OPTIONS"} and not (http.request.method eq "POST" and http.request.uri.path in {"/api/launch" "/api/launch/"})) or starts_with(lower(http.request.uri.path), "/.git/") or starts_with(lower(http.request.uri.path), "/.env")))

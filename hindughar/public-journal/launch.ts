@@ -1,9 +1,12 @@
 import { createHash } from "node:crypto";
+import { limited, type Limit } from "./public-cache.ts";
 export interface SignupBindings {
+  TURNSTILE_SECRET: string;
+  FORM_BURST: Limit;
+  FORM_LIMIT: Limit;
   SIGNUP_DB: { fetch(url: string, init: RequestInit): Promise<Response> };
 }
-const clients = new Map<string, number>();
-let reset = 0;
+
 const reply = (status: number) =>
   Response.json(
     { ok: status === 200 },
@@ -75,6 +78,11 @@ export default {
     )
       return reply(403);
     if (Number(req.headers.get("content-length")) > 16384) return reply(413);
+    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+    if (!(await env.FORM_BURST.limit({ key: ip })).success)
+      return limited(10, "forms");
+    if (!(await env.FORM_LIMIT.limit({ key: ip })).success)
+      return limited(60, "forms");
     const reader = req.body?.getReader();
     if (!reader) return reply(400);
     const payload = new Uint8Array(16384);
@@ -97,15 +105,52 @@ export default {
     }
     const item = submission(data);
     if (!item) return reply(400);
-    if (data.website) return reply(200);
-    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
-    if (Date.now() >= reset) {
-      clients.clear();
-      reset = Date.now() + 60000;
+    if (data.website) {
+      console.warn({ event: "security", reason: "honeypot" });
+      return reply(200);
     }
-    const count = clients.get(ip) ?? 0;
-    if (count >= 6 || clients.size >= 1500) return reply(429);
-    clients.set(ip, count + 1);
+    const action = item.collection === "launchSignups" ? "signup" : "temple";
+    if (
+      typeof data.token !== "string" ||
+      !data.token.trim() ||
+      data.token.length > 2048
+    ) {
+      console.warn({ event: "security", reason: "token_missing", action });
+      return reply(403);
+    }
+    try {
+      if (!env.TURNSTILE_SECRET) throw Error();
+      const result = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+          method: "POST",
+          redirect: "error",
+          signal: AbortSignal.timeout(6000),
+          body: new URLSearchParams({
+            secret: env.TURNSTILE_SECRET,
+            response: data.token,
+            remoteip: ip,
+          }),
+        },
+      );
+      if (!result.ok) throw Error();
+      const check = (await result.json()) as {
+        success: boolean;
+        hostname: string;
+        action: string;
+      };
+      if (
+        check.success !== true ||
+        check.hostname !== "hindughar.com" ||
+        check.action !== action
+      ) {
+        console.warn({ event: "security", reason: "token_rejected", action });
+        return reply(403);
+      }
+    } catch {
+      console.error({ event: "security", reason: "verification_unavailable" });
+      return reply(503);
+    }
     // Deterministic ID prevents duplicate entries. No list reads or email delivery here.
     const id = createHash("sha256").update(item.seed).digest("hex");
     try {

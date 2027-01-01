@@ -80,6 +80,8 @@ for (const [lang, home, blog] of [
       assert(body.includes('href="' + home + id + '"'));
   });
 }
+const pass = { limit: async () => ({ success: true }) };
+const limits = { FORM_LIMIT: pass, FORM_BURST: pass };
 test("signup requires consent, correct origin and valid input", async () => {
   const send = (body, origin = "https://hindughar.com") =>
     launch
@@ -89,6 +91,7 @@ test("signup requires consent, correct origin and valid input", async () => {
           headers: { origin, "Content-Type": "application/json" },
           body: JSON.stringify(body),
         }),
+        limits,
       )
       .then((r) => r.status);
   const valid = { email: "qa@example.invalid", lang: "hi", consent: true };
@@ -142,10 +145,23 @@ test("temple suggestions are private, separate and validated", async () => {
     },
     body: " ".repeat(17000),
   });
-  assert.equal((await launch.fetch(req)).status, 413);
+  assert.equal((await launch.fetch(req, limits)).status, 413);
 });
 
-test("Worker writes only to createDocument, duplicates succeed and failures are retryable", async () => {
+test("Worker writes only to createDocument, duplicates succeed and failures are retryable", async (t) => {
+  let count = 0;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(
+      url,
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    );
+    assert.equal(init.body.get("response"), "test");
+    return Response.json({
+      success: true,
+      action: "signup",
+      hostname: "hindughar.com",
+    });
+  });
   const calls = [];
   const send = (status, host = "hindughar.com") =>
     launch.fetch(
@@ -160,9 +176,13 @@ test("Worker writes only to createDocument, duplicates succeed and failures are 
           lang: "en",
           consent: true,
           email: "User@example.invalid",
+          token: "test",
         }),
       }),
       {
+        ...limits,
+        TURNSTILE_SECRET: "mock",
+        FORM_LIMIT: { limit: async () => ({ success: ++count <= 6 }) },
         SIGNUP_DB: {
           fetch: async (url, init) => {
             calls.push({ url, init });
@@ -191,4 +211,55 @@ test("Worker writes only to createDocument, duplicates succeed and failures are 
   );
   for (let i = 0; i < 3; i++) await send(200);
   assert.equal((await send(200)).status, 429);
+});
+test("Turnstile rejects replay, wrong hostname or action and outages without storing data", async (t) => {
+  let check;
+  let writes = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    if (!check) throw Error();
+    return Response.json(check);
+  });
+  const send = async (token, bindings = {}) =>
+    launch.fetch(
+      new Request("https://hindughar.com/api/launch/", {
+        method: "POST",
+        headers: {
+          origin: "https://hindughar.com",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token,
+          lang: "hi",
+          consent: true,
+          email: "user@example.invalid",
+        }),
+      }),
+      {
+        ...limits,
+        TURNSTILE_SECRET: "mock",
+        SIGNUP_DB: {
+          fetch: async () => {
+            writes++;
+            return new Response();
+          },
+        },
+        ...bindings,
+      },
+    );
+  for (const token of ["", undefined, "x".repeat(2049)])
+    assert.equal((await send(token)).status, 403);
+  for (check of [
+    { success: false, "error-codes": ["timeout-or-duplicate"] },
+    { success: true, hostname: "other.example", action: "signup" },
+    { success: true, hostname: "hindughar.com", action: "temple" },
+  ])
+    assert.equal((await send("test")).status, 403);
+  check = null;
+  assert.equal((await send("test")).status, 503);
+  const burst = await send("test", {
+    FORM_BURST: { limit: async () => ({ success: false }) },
+  });
+  assert.equal(burst.status, 429);
+  assert.equal(burst.headers.get("Retry-After"), "10");
+  assert.equal(writes, 0);
 });
