@@ -89,7 +89,7 @@ export async function readGuide(request: Request): Promise<Response> {
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Security-Policy":
-          "default-src 'none'; script-src 'self'; connect-src https://api.mixpanel.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://api.mixpanel.com https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       },
     });
   } catch {

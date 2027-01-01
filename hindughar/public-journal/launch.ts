@@ -1,45 +1,6 @@
-import { getVercelOidcToken } from "@vercel/oidc";
 import { createHash } from "node:crypto";
-
-const provider =
-  "//iam.googleapis.com/projects/430939066855/locations/global/workloadIdentityPools/hindughar-launch/providers/vercel";
-const service = "launch-list@hindughar-cms.iam.gserviceaccount.com";
-async function post(url: string, data: object, token?: string) {
-  return fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: "Bearer " + token } : {}),
-    },
-    body: JSON.stringify(data),
-    signal: AbortSignal.timeout(8000),
-    redirect: "error",
-  });
-}
-let cached = "",
-  expires = 0;
-async function credential() {
-  if (cached && Date.now() < expires) return cached;
-  const exchange = await post("https://sts.googleapis.com/v1/token", {
-    audience: provider,
-    grantType: "urn:ietf:params:oauth:grant-type:token-exchange",
-    requestedTokenType: "urn:ietf:params:oauth:token-type:access_token",
-    scope: "https://www.googleapis.com/auth/cloud-platform",
-    subjectTokenType: "urn:ietf:params:oauth:token-type:jwt",
-    subjectToken: await getVercelOidcToken(),
-  });
-  if (!exchange.ok) throw Error("exchange " + exchange.status);
-  const grant = await post(
-    "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/" +
-      service +
-      ":generateAccessToken",
-    { scope: ["https://www.googleapis.com/auth/datastore"], lifetime: "600s" },
-    (await exchange.json()).access_token,
-  );
-  if (!grant.ok) throw Error("identity " + grant.status);
-  cached = (await grant.json()).accessToken;
-  expires = Date.now() + 540000;
-  return cached;
+export interface SignupBindings {
+  SIGNUP_DB: { fetch(url: string, init: RequestInit): Promise<Response> };
 }
 const clients = new Map<string, number>();
 let reset = 0;
@@ -105,9 +66,10 @@ export function submission(data: Record<string, unknown>) {
   return { collection: "launchSignups", seed: "hg-launch-v1/" + email, fields };
 }
 export default {
-  async fetch(req: Request) {
+  async fetch(req: Request, env: SignupBindings) {
     if (req.method !== "POST") return reply(405);
     if (
+      new URL(req.url).hostname !== "hindughar.com" ||
       req.headers.get("origin") !== "https://hindughar.com" ||
       req.headers.get("content-type") !== "application/json"
     )
@@ -136,10 +98,7 @@ export default {
     const item = submission(data);
     if (!item) return reply(400);
     if (data.website) return reply(200);
-    const ip =
-      req.headers.get("x-vercel-forwarded-for") ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
+    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
     if (Date.now() >= reset) {
       clients.clear();
       reset = Date.now() + 60000;
@@ -150,23 +109,23 @@ export default {
     // Deterministic ID prevents duplicate entries. No list reads or email delivery here.
     const id = createHash("sha256").update(item.seed).digest("hex");
     try {
-      const result = await post(
+      const result = await env.SIGNUP_DB.fetch(
         "https://firestore.googleapis.com/v1/projects/hindughar-cms/databases/(default)/documents/" +
           item.collection +
           "?documentId=" +
           id,
-        { fields: item.fields },
-        await credential(),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: item.fields }),
+          signal: AbortSignal.timeout(12000),
+          redirect: "error",
+        },
       );
       if (result.status === 409 || result.ok) return reply(200);
       console.error("Signup storage unavailable", result.status);
-    } catch (e) {
-      console.error(
-        "Signup unavailable",
-        e instanceof Error && /^(identity|exchange) \d+$/.test(e.message)
-          ? e.message
-          : "request failed",
-      );
+    } catch {
+      console.error("Signup storage request failed");
     }
     return reply(503);
   },

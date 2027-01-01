@@ -1,0 +1,48 @@
+name: Cloudflare website
+on:
+  push:
+    branches: [main]
+    paths: ['hindughar/public-journal/**', '.github/workflows/cloudflare-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-website
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hindughar/public-journal
+    env:
+      MIXPANEL_PROJECT_TOKEN: ${{ vars.MIXPANEL_PROJECT_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          [[ "$MIXPANEL_PROJECT_TOKEN" =~ ^[a-zA-Z0-9]{32}$ ]]
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/cloudflare" --no-audit --no-fund wrangler@4.177.0
+      - name: Deploy hindughar-web
+        env:
+          CLOUDFLARE_ACCOUNT_ID: '2015fe8621cdd80f52c51621f580734b'
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          cd .
+          "$RUNNER_TEMP/cloudflare/node_modules/.bin/wrangler" deploy --name hindughar-web --config wrangler.jsonc --var "MIXPANEL_PROJECT_TOKEN:$MIXPANEL_PROJECT_TOKEN"
+      - name: Verify public routes
+        run: |
+          for page in / /blog/ /sitemap.xml; do
+            curl --retry 3 --max-time 20 -fsS "https://hindughar.com$page" -o /dev/null
+          done

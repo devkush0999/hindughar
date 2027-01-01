@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readGuide } from "./api/guide.ts";
-import launch from "./api/launch.ts";
+import launch from "./launch.ts";
 import "./build.ts";
 
 for (const [lang, home, blog] of [
@@ -98,7 +98,7 @@ test("signup requires consent, correct origin and valid input", async () => {
   assert.equal(await send({ ...valid, website: "trap" }), 200);
 });
 
-import { submission } from "./api/launch.ts";
+import { submission } from "./launch.ts";
 test("temple suggestions are private, separate and validated", async () => {
   const data = {
     kind: "temple",
@@ -143,4 +143,52 @@ test("temple suggestions are private, separate and validated", async () => {
     body: " ".repeat(17000),
   });
   assert.equal((await launch.fetch(req)).status, 413);
+});
+
+test("Worker writes only to createDocument, duplicates succeed and failures are retryable", async () => {
+  const calls = [];
+  const send = (status, host = "hindughar.com") =>
+    launch.fetch(
+      new Request("https://" + host + "/api/launch/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          origin: "https://hindughar.com",
+          "CF-Connecting-IP": "192.0.2.5",
+        },
+        body: JSON.stringify({
+          lang: "en",
+          consent: true,
+          email: "User@example.invalid",
+        }),
+      }),
+      {
+        SIGNUP_DB: {
+          fetch: async (url, init) => {
+            calls.push({ url, init });
+            return new Response(null, { status });
+          },
+        },
+      },
+    );
+  assert.equal((await send(200, "preview.workers.dev")).status, 403);
+  for (const [result, expected] of [
+    [200, 200],
+    [409, 200],
+    [403, 503],
+  ])
+    assert.equal((await send(result)).status, expected);
+  assert.equal(calls.length, 3);
+  assert.match(
+    calls[0].url,
+    /^https:\/\/firestore\.googleapis\.com\/v1\/projects\/hindughar-cms\/databases\/\(default\)\/documents\/launchSignups\?documentId=[a-f0-9]{64}$/,
+  );
+  assert.equal(calls[0].url, calls[1].url);
+  assert.equal(calls[0].init.method, "POST");
+  assert.equal(
+    JSON.parse(calls[0].init.body).fields.email.stringValue,
+    "user@example.invalid",
+  );
+  for (let i = 0; i < 3; i++) await send(200);
+  assert.equal((await send(200)).status, 429);
 });

@@ -1,8 +1,24 @@
 {
   "name": "hindughar-web",
   "main": "edge.ts",
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1,
+    },
+  },
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
+  "federated_credentials": [
+    {
+      "binding": "SIGNUP_DB",
+      "provider": "gcp",
+      "workload_identity_provider": "projects/430939066855/locations/global/workloadIdentityPools/hg-cloudflare/providers/cloudflare",
+    },
+  ],
   "assets": {
     "directory": "./public",
     "html_handling": "force-trailing-slash",
