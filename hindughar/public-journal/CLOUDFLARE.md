@@ -8,6 +8,10 @@ Run inside hindughar/public-journal using Node 24 and npm ci. Set MIXPANEL_PROJE
 
 Static pages and assets bypass JS. Guides use the public Studio reader with a 60 second edge cache. The preview is noindex and rejects signup writes. Keep hindughar-journal.vercel.app available for /api/launch/ because Firestore trusts Vercel OIDC. Proxied submissions may share the upstream IP throttle. Verify a consented submission after cutover. Before retiring this endpoint, replace its identity with a restricted backend identity and enforce per-client limits at Cloudflare.
 
-## DNS handover
+## Live handover on 1 January 2027
 
-Export the full current zone and compare all records, including MX, TXT, CAA and service subdomains. Verify DNSSEC state. Preserve the existing origin while changing delegation. Check HTTPS and certificate readiness before attaching the apex Worker custom domain. Ensure www redirects to the apex with path and query preserved. Verify feeds, deep links, admin and API. Keep the Vercel project and domain aliases active for rollback. To revert, detach the Worker domain and restore the original DNS records from the backup.
+Cloudflare Free now serves DNS through alex.ns.cloudflare.com and saanvi.ns.cloudflare.com. Only the apex and www are proxied. The https://hindughar.com/* route uses the hindughar-web Worker. The http://hindughar.com/* and www.hindughar.com/* routes use the nb-hg-canonical Worker in the namobudh-website repository. Its 308 redirects preserve paths and queries. Leave all other DNS records unproxied.
+
+The current Vercel origin records and domain aliases are retained for rollback. To roll back the website, switch only the apex and www records to DNS-only and verify Vercel HTTPS. Keep the Workers deployed while caches drain. Do not change delegation for a web-only rollback.
+
+After deploying, run python3 deploy/canonical/verify.py hindughar.com from the namobudh-website branch. Both authoritative nameservers and public resolvers 1.1.1.1 and 8.8.8.8 returned the Cloudflare addresses at cutover. Verify API health independently. Code deployments use the manual commands above. Existing Vercel Git deployments do not update Cloudflare.
