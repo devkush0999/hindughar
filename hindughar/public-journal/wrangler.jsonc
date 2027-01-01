@@ -1,0 +1,11 @@
+{
+  "name": "hindughar-web",
+  "main": "edge.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "force-trailing-slash",
+  },
+  "preview_urls": false,
+}
